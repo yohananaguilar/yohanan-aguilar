@@ -1,0 +1,261 @@
+/* --- VARIÁVEIS GLOBAIS (:root) --- 
+   Facilita mudar o tema do site. Se quiser trocar o verde por roxo, mude apenas aqui. */
+:root {
+    --bg-dark: #050505;       /* Preto quase absoluto */
+    --neon-green: #00ff41;    /* Verde "Matrix" */
+    --neon-blue: #00f3ff;     /* Azul Ciano Cyberpunk */
+    --glass-bg: rgba(20, 20, 20, 0.6);      /* Fundo semi-transparente */
+    --glass-border: rgba(255, 255, 255, 0.1); /* Borda sutil de vidro */
+    --font-code: 'Fira Code', monospace;
+    --font-tech: 'Orbitron', sans-serif;
+}
+
+/* Reset básico para remover margens padrão dos navegadores */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-dark);
+    color: #fff;
+    font-family: var(--font-code);
+    overflow-x: hidden; /* Impede rolagem lateral se alguma animação sair da tela */
+}
+
+/* --- CANVAS DE FUNDO --- */
+#cyber-canvas {
+    position: fixed; /* Fica preso na tela, não rola */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Z-index negativo coloca atrás de todo o conteúdo do site */
+    background: radial-gradient(circle at center, #111 0%, #000 100%); /* Vinheta escura */
+}
+
+/* --- GLASSMORPHISM (Efeito Vidro) --- 
+   backdrop-filter: blur() é o que causa o desfoque do que está atrás. */
+.glass {
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.glass-panel {
+    background: rgba(20, 20, 20, 0.4);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5); /* Sombra suave */
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    display: flex; /* Alinha itens lado a lado */
+    justify-content: space-between; /* Espalha (Logo na esquerda, Links na direita) */
+    padding: 20px 50px;
+    position: fixed; /* Barra fixa no topo */
+    width: 100%;
+    z-index: 100; /* Garante que fique acima de tudo */
+}
+.logo { font-family: var(--font-tech); color: var(--neon-green); font-size: 1.5rem; letter-spacing: 2px; }
+.nav-links { display: flex; gap: 30px; list-style: none; }
+.nav-links a { color: #aaa; text-decoration: none; transition: 0.3s; }
+.nav-links a:hover { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
+
+/* --- HERO SECTION --- */
+.hero {
+    min-height: 100vh; /* Ocupa 100% da altura da janela */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10%;
+    gap: 50px;
+    position: relative;
+    padding-top: 80px; /* Espaço para não ficar embaixo da navbar */
+}
+
+.hero-text { flex: 1; }
+.hero-text h1 {
+    font-family: var(--font-tech);
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin: 10px 0;
+    text-transform: uppercase;
+}
+
+.highlight { color: var(--neon-green); }
+.subtitle { color: var(--neon-blue); font-size: 0.9rem; margin-bottom: 10px; }
+.description { margin: 20px 0; color: #ccc; min-height: 3em; font-size: 1rem; }
+
+/* Botões Customizados */
+.cta-group { display: flex; gap: 15px; margin-top: 30px; }
+.btn-cyber {
+    padding: 12px 30px;
+    background: var(--neon-green);
+    color: #000;
+    font-weight: bold;
+    text-decoration: none;
+    /* clip-path cria o recorte angular no botão */
+    clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+    transition: 0.3s;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+}
+.btn-cyber:hover { transform: translateY(-3px); box-shadow: 0 0 20px var(--neon-green); }
+
+.btn-outline {
+    padding: 12px 30px;
+    border: 1px solid var(--neon-blue);
+    color: var(--neon-blue);
+    text-decoration: none;
+    transition: 0.3s;
+    display: inline-block;
+}
+.btn-outline:hover { background: rgba(0, 243, 255, 0.1); box-shadow: 0 0 15px var(--neon-blue); }
+
+/* --- TERMINAL --- */
+.terminal-wrapper {
+    flex: 1;
+    height: 400px;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column; /* Organiza header, corpo e input verticalmente */
+}
+.terminal-header {
+    background: rgba(255,255,255,0.05);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--glass-border);
+}
+.buttons { display: flex; gap: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+.terminal-title { margin-left: auto; margin-right: auto; font-size: 0.8rem; opacity: 0.5; }
+
+.terminal-window { flex: 1; padding: 20px; color: #ddd; overflow-y: auto; font-size: 0.9rem; }
+.text-green { color: var(--neon-green); }
+.cmd { color: var(--neon-blue); font-weight: bold; }
+.prompt { color: var(--neon-green); margin-right: 10px; }
+
+.terminal-input-area {
+    padding: 15px;
+    background: rgba(0,0,0,0.3);
+    display: flex;
+    border-top: 1px solid var(--glass-border);
+}
+#cliInput { background: transparent; border: none; color: #fff; flex: 1; outline: none; font-family: var(--font-code); font-size: 1rem; }
+
+/* --- SEÇÕES E CARDS --- */
+.container { max-width: 1200px; margin: 0 auto; padding: 50px 20px; }
+.section { margin-bottom: 80px; padding: 40px; }
+.hash { color: var(--neon-blue); }
+h3 { font-size: 1.8rem; margin-bottom: 30px; font-family: var(--font-tech); color: #fff; }
+
+/* Grid Responsivo Automático:
+   Cria colunas que têm no mínimo 250px. Se a tela diminuir, as colunas caem para a linha de baixo. */
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+
+.tech-card {
+    padding: 15px;
+    border: 1px solid #333;
+    text-align: center;
+    color: #888;
+    transition: 0.3s;
+    background: rgba(10,10,10,0.5);
+}
+.tech-card:hover { border-color: var(--neon-green); color: #fff; box-shadow: 0 0 10px rgba(0,255,65,0.2); transform: scale(1.05); }
+
+.project-card { 
+    padding: 25px; 
+    transition: 0.3s; 
+    cursor: pointer; 
+    position: relative; 
+    overflow: hidden; 
+}
+.project-card:hover { transform: translateY(-5px); border-color: var(--neon-blue); }
+
+/* Efeito de "Varredura" brilhante ao passar o mouse no card */
+.project-card::before {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.1), transparent);
+    transition: 0.5s;
+}
+.project-card:hover::before { left: 100%; }
+
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.badge { font-size: 0.7rem; border: 1px solid var(--neon-green); padding: 2px 8px; color: var(--neon-green); border-radius: 4px; }
+.card-footer { margin-top: 20px; font-size: 0.8rem; color: var(--neon-blue); opacity: 0.8; }
+
+footer { text-align: center; padding: 30px; color: #444; border-top: 1px solid #222; margin-top: 50px; font-size: 0.8rem; }
+
+/* --- MODAL (JANELA FLUTUANTE) --- */
+.modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0; visibility: hidden; /* Invisível por padrão */
+    transition: all 0.3s ease;
+}
+.modal.show { opacity: 1; visibility: visible; } /* Visível quando tem a classe 'show' */
+
+.modal-content {
+    background: #0a0a0a; border: 1px solid var(--neon-green);
+    padding: 40px; width: 90%; max-width: 600px;
+    position: relative;
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.2);
+    transform: scale(0.7); transition: transform 0.3s ease;
+}
+.modal.show .modal-content { transform: scale(1); } /* Zoom in ao abrir */
+
+.close-btn {
+    position: absolute; top: 15px; right: 20px; font-size: 30px;
+    color: var(--neon-blue); cursor: pointer; transition: 0.3s;
+}
+.close-btn:hover { color: red; }
+.modal-techs { display: flex; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
+.tech-tag {
+    background: rgba(0, 255, 65, 0.1); border: 1px solid var(--neon-green);
+    color: var(--neon-green); padding: 5px 10px; font-size: 0.8rem; border-radius: 4px;
+}
+
+/* --- ANIMAÇÃO GLITCH (Efeito de falha no texto) --- */
+.glitch { position: relative; }
+/* Cria duas cópias do texto (before e after) */
+.glitch::before, .glitch::after {
+    content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+}
+/* Camada Vermelha */
+.glitch::before {
+    left: 2px; text-shadow: -1px 0 red; clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim-1 5s infinite linear alternate-reverse;
+}
+/* Camada Azul */
+.glitch::after {
+    left: -2px; text-shadow: -1px 0 blue; clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim-2 5s infinite linear alternate-reverse;
+}
+
+/* Define os cortes (clip) aleatórios para parecer falha */
+@keyframes glitch-anim-1 {
+    0% { clip: rect(30px, 9999px, 10px, 0); } 20% { clip: rect(60px, 9999px, 80px, 0); }
+    40% { clip: rect(10px, 9999px, 50px, 0); } 60% { clip: rect(80px, 9999px, 20px, 0); }
+    80% { clip: rect(40px, 9999px, 90px, 0); } 100% { clip: rect(70px, 9999px, 30px, 0); }
+}
+@keyframes glitch-anim-2 {
+    0% { clip: rect(10px, 9999px, 80px, 0); } 20% { clip: rect(80px, 9999px, 10px, 0); }
+    40% { clip: rect(30px, 9999px, 50px, 0); } 60% { clip: rect(70px, 9999px, 20px, 0); }
+    80% { clip: rect(20px, 9999px, 60px, 0); } 100% { clip: rect(60px, 9999px, 40px, 0); }
+}
+
+/* Responsividade para Celulares */
+@media (max-width: 768px) {
+    .hero { flex-direction: column; padding-top: 100px; text-align: center; }
+    .hero-text h1 { font-size: 2.5rem; }
+    .cta-group { justify-content: center; }
+    .terminal-wrapper { width: 100%; }
+    .nav-links { display: none; } /* Esconde o menu no mobile por enquanto */
+}
