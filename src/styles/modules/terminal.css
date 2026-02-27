@@ -1,0 +1,57 @@
+/* terminal.css - estilos específicos do painel de terminal */
+
+.sidebar-terminal {
+    width: 35%;
+    min-width: 300px;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.terminal-header {
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.8);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+}
+
+.buttons { display: flex; gap: 8px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+.terminal-title { margin-left: auto; color: #666; font-size: 0.85rem; }
+
+.terminal-output {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    font-size: 0.9rem;
+    color: #a0aec0;
+    line-height: 1.6;
+}
+
+.sys-msg { color: #888; }
+.highlight { color: var(--neon-blue); font-weight: bold; }
+.cmd-success { color: var(--neon-green); }
+.cmd-error { color: #ff5f56; }
+
+.terminal-input-line {
+    display: flex;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.9);
+    border-top: 1px solid var(--border-color);
+}
+
+.prompt { color: var(--neon-green); margin-right: 10px; font-weight: bold; }
+#term-input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-family: var(--font-code);
+    font-size: 1rem;
+    flex: 1;
+    outline: none;
+}

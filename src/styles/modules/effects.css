@@ -1,0 +1,65 @@
+/* effects.css - estilos de efeitos visuais e temas extras */
+
+/* modo hacker visual */
+body.hackmode {
+    background-color: #000;
+    color: var(--neon-green);
+    filter: contrast(150%) hue-rotate(90deg);
+}
+body.hackmode .terminal-output { color: var(--neon-green); }
+body.hackmode .prompt { color: var(--neon-blue); }
+body.hackmode .btn-cyber { background: var(--neon-blue); color: #000; }
+
+/* terminal posicionado à direita */
+.os-container.terminal-right { flex-direction: row-reverse; }
+.os-container.terminal-right .sidebar-terminal { border-right: none; border-left: 1px solid var(--border-color); }
+
+/* Scrollbar customizado */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.6);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--neon-green);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-blue);
+}
+
+/* Cursor piscante */
+.prompt::after {
+    content: '_';
+    animation: blink 1s step-end infinite;
+    margin-left: 2px;
+}
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Glow nos textos */
+.cmd-success, .status-online { 
+    text-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
+}
+.view-title {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* Scanlines CRT */
+.os-container {
+    position: relative;
+}
+
+.os-container::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%);
+    background-size: 100% 4px;
+    z-index: 10;
+    pointer-events: none;
+}

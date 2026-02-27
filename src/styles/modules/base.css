@@ -1,0 +1,54 @@
+/* base.css - variáveis e regras globais */
+
+/* Variáveis de tema */
+:root {
+    --bg-dark: #050505;
+    --panel-bg: rgba(12, 12, 15, 0.85);
+    --border-color: rgba(0, 255, 65, 0.2);
+    --neon-green: #00ff41;
+    --neon-blue: #00f3ff;
+    --text-main: #e2e8f0;
+    --font-code: 'Fira Code', monospace;
+    --font-tech: 'Orbitron', sans-serif;
+}
+
+/* Reset básico */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Layout base do body e canvas */
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-code);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2vh 2vw;
+}
+
+#cyber-canvas {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at center, #0a0a0a 0%, #000 100%);
+}
+
+/* Painel de vidro/glassmorphism usado em vários lugares */
+.glass-panel {
+    background: var(--panel-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 255, 65, 0.1);
+}
+
+/* Contêiner principal flexível */
+.os-container {
+    display: flex;
+    width: 100%;
+    max-width: 1400px;
+    height: 100%;
+    overflow: hidden;
+}

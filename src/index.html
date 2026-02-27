@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecOS Dashboard | Yohanan Aguilar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <canvas id="cyber-canvas"></canvas>
+
+    <div class="os-container glass-panel">
+        
+        <aside class="sidebar-terminal">
+            <div class="terminal-header">
+                <div class="buttons">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <span class="terminal-title">sec-admin@os:~</span>
+            </div>
+            
+            <div class="terminal-output" id="term-output">
+                <div class="sys-msg">SecOS v2.0 carregado.</div>
+                <div class="sys-msg">Conexão segura estabelecida.</div>
+                <div class="sys-msg">Dica: digite <span class="highlight">help</span> pra ver o que dá pra fazer.</div>
+            </div>
+            
+            <div class="terminal-input-line">
+                <span class="prompt">$&gt;</span>
+                <input type="text" id="term-input" autocomplete="off" autofocus>
+            </div>
+        </aside>
+
+        <main class="main-display">
+            <div class="top-bar">
+                <span id="current-path">/root/home</span>
+                <span class="status-online">STATUS: SECURE</span>
+            </div>
+            
+            <div id="display-screen" class="screen-content">
+            </div>
+        </main>
+
+    </div>
+
+    <!-- carregamos os módulos JavaScript como ES modules -->
+    <!-- entrada principal: script.js importa os outros em ordem -->
+    <script type="module" src="scripts/script.js"></script>
+    <!-- (opcional) caso queira ver ou depurar cada componente separadamente você
+         poderia também inserir tags para os módulos individuais abaixo. -->
+    <!--
+    <script type="module" src="scripts/state.js"></script>
+    <script type="module" src="scripts/effects.js"></script>
+    <script type="module" src="scripts/router.js"></script>
+    <script type="module" src="scripts/terminal.js"></script>
+    -->
+</body>
+</html>

@@ -1,0 +1,5 @@
+/* master stylesheet: importa m�dulos de estilo separados */
+@import url('modules/base.css');
+@import url('modules/terminal.css');
+@import url('modules/main.css');
+@import url('modules/effects.css');
