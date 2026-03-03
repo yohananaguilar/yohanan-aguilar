@@ -3,14 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="github-username" content="yohananaguilar">
+    <meta name="github-pinned-repos" content="algoritmos-e-logica-de-programacao-udemy,projeto-organizacao-de-eventos,projeto-android,devsecops-pathway-python-udemy,javascript-typescript-udemy">
     <title>SecOS Dashboard | Yohanan Aguilar</title>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/index.css">
 </head>
 <body>
     <canvas id="cyber-canvas"></canvas>
 
-    <div class="os-container glass-panel">
+    <section id="boot-screen" class="boot-screen" aria-live="polite">
+        <div class="boot-content">
+            <h1 class="boot-title">SecOS Bootloader v2.0</h1>
+            <div id="boot-logs" class="boot-logs">
+                <div class="boot-log-line">[INIT] Inicializando ambiente seguro...</div>
+            </div>
+            <div id="boot-hint" class="boot-hint">Pressione Enter ou Esc para avançar</div>
+        </div>
+    </section>
+
+    <div class="os-container glass-panel is-hidden-before-boot">
         
         <aside class="sidebar-terminal">
             <div class="terminal-header">
@@ -25,7 +37,7 @@
             <div class="terminal-output" id="term-output">
                 <div class="sys-msg">SecOS v2.0 carregado.</div>
                 <div class="sys-msg">Conexão segura estabelecida.</div>
-                <div class="sys-msg">Dica: digite <span class="highlight">help</span> pra ver o que dá pra fazer.</div>
+                <div class="sys-msg">Dica: digite <span class="highlight">help</span> para listar os comandos disponíveis.</div>
             </div>
             
             <div class="terminal-input-line">
@@ -46,16 +58,7 @@
 
     </div>
 
-    <!-- carregamos os módulos JavaScript como ES modules -->
-    <!-- entrada principal: script.js importa os outros em ordem -->
-    <script type="module" src="scripts/script.js"></script>
-    <!-- (opcional) caso queira ver ou depurar cada componente separadamente você
-         poderia também inserir tags para os módulos individuais abaixo. -->
-    <!--
-    <script type="module" src="scripts/state.js"></script>
-    <script type="module" src="scripts/effects.js"></script>
-    <script type="module" src="scripts/router.js"></script>
-    <script type="module" src="scripts/terminal.js"></script>
-    -->
+    <!-- Entrada principal da aplicação (ES Modules). -->
+    <script type="module" src="scripts/app.js"></script>
 </body>
 </html>

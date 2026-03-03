@@ -1,8 +1,6 @@
 import { matrixMode } from './state.js';
 
-// ---------------------------------------------------------------------
-// decrypt effect usada em vários títulos
-// ---------------------------------------------------------------------
+// Efeitos visuais globais: decrypt nos títulos e canvas animado.
 export function applyDecryptEffect() {
     const charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&";
     
@@ -11,7 +9,6 @@ export function applyDecryptEffect() {
             let progress = 0;
             const targetText = event.target.dataset.value;
             
-            // Animação de reveal: embaralha caracteres até revelar texto original
             const animationInterval = setInterval(() => {
                 event.target.innerText = event.target.innerText
                     .split("")
@@ -28,24 +25,30 @@ export function applyDecryptEffect() {
     });
 }
 
-// ---------------------------------------------------------------------
-// Canvas animado (partículas + conexões) com chuva Matrix opcional
-// ---------------------------------------------------------------------
 const canvas = document.getElementById('cyber-canvas');
 const canvasContext = canvas.getContext('2d');
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 
 const particleSystem = [];
-const PARTICLE_COUNT = 60;
-const CONNECTION_DISTANCE = 150;
+// Ajustes finos de densidade e interação (equilíbrio entre estética e custo de render).
+const PARTICLE_COUNT = 44;
+const CONNECTION_DISTANCE = 130;
+const POINTER_INFLUENCE_RADIUS = 170;
+const POINTER_FORCE = 0.014;
+
+const pointer = {
+    x: 0,
+    y: 0,
+    active: false
+};
 
 class Particle {
     constructor(canvasWidth, canvasHeight) {
         this.x = Math.random() * canvasWidth;
         this.y = Math.random() * canvasHeight;
-        this.velocityX = (Math.random() - 0.5) * 0.4;
-        this.velocityY = (Math.random() - 0.5) * 0.4;
+        this.velocityX = (Math.random() - 0.5) * 0.24;
+        this.velocityY = (Math.random() - 0.5) * 0.24;
         this.radius = Math.random() * 2 + 1;
         this.canvasWidth = canvasWidth;
         this.canvasHeight = canvasHeight;
@@ -54,12 +57,33 @@ class Particle {
     update() {
         this.x += this.velocityX;
         this.y += this.velocityY;
+
+        if (pointer.active) {
+            const dx = pointer.x - this.x;
+            const dy = pointer.y - this.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance > 0 && distance < POINTER_INFLUENCE_RADIUS) {
+                // Força proporcional à proximidade para efeito responsivo sem "saltos" bruscos.
+                const intensity = 1 - (distance / POINTER_INFLUENCE_RADIUS);
+                this.velocityX += (dx / distance) * POINTER_FORCE * intensity;
+                this.velocityY += (dy / distance) * POINTER_FORCE * intensity;
+            }
+        }
+
+        // Clamp + amortecimento evitam aceleração acumulada e jitter visual.
+        this.velocityX = Math.max(Math.min(this.velocityX, 0.55), -0.55);
+        this.velocityY = Math.max(Math.min(this.velocityY, 0.55), -0.55);
+
+        this.velocityX *= 0.995;
+        this.velocityY *= 0.995;
+
         if (this.x < 0 || this.x > this.canvasWidth) this.velocityX *= -1;
         if (this.y < 0 || this.y > this.canvasHeight) this.velocityY *= -1;
     }
     
     draw(context) {
-        context.fillStyle = 'rgba(0, 255, 65, 0.3)';
+        context.fillStyle = 'rgba(226, 232, 240, 0.18)';
         context.beginPath();
         context.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
         context.fill();
@@ -70,8 +94,8 @@ class Particle {
         const dy = this.y - otherParticle.y;
         const distance = Math.sqrt(dx * dx + dy * dy);
         if (distance < CONNECTION_DISTANCE) {
-            const opacity = 0.8 - (distance / CONNECTION_DISTANCE);
-            context.strokeStyle = `rgba(0, 255, 65, ${opacity})`;
+            const opacity = 0.45 - (distance / (CONNECTION_DISTANCE * 1.3));
+            context.strokeStyle = `rgba(203, 213, 225, ${Math.max(opacity, 0.05)})`;
             context.lineWidth = 0.5;
             context.beginPath();
             context.moveTo(this.x, this.y);
@@ -88,10 +112,10 @@ for (let i = 0; i < PARTICLE_COUNT; i++) {
 function drawMatrixRain() {
     const cols = Math.floor(canvas.width / 20);
     const drops = new Array(cols).fill(0);
-    canvasContext.fillStyle = 'rgba(0, 0, 0, 0.05)';
+    canvasContext.fillStyle = 'rgba(10, 10, 12, 0.1)';
     canvasContext.fillRect(0, 0, canvas.width, canvas.height);
     canvasContext.font = '16px monospace';
-    canvasContext.fillStyle = 'rgba(0, 255, 65, 0.8)';
+    canvasContext.fillStyle = 'rgba(209, 213, 219, 0.68)';
     for (let i = 0; i < drops.length; i++) {
         const text = String.fromCharCode(0x30A0 + Math.random() * 96);
         canvasContext.fillText(text, i * 20, drops[i] * 20);
@@ -116,6 +140,16 @@ export function animateParticles() {
 }
 
 animateParticles();
+
+window.addEventListener('mousemove', (event) => {
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+    pointer.active = true;
+});
+
+window.addEventListener('mouseleave', () => {
+    pointer.active = false;
+});
 
 window.addEventListener('resize', () => {
     canvas.width = window.innerWidth;

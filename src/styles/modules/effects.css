@@ -1,38 +1,38 @@
-/* effects.css - estilos de efeitos visuais e temas extras */
+/* Efeitos visuais: modos, brilho, scanlines e ajustes de interface. */
 
-/* modo hacker visual */
+/* Modo hacker */
 body.hackmode {
-    background-color: #000;
-    color: var(--neon-green);
-    filter: contrast(150%) hue-rotate(90deg);
+    background-color: #09090b;
+    color: #e5e7eb;
+    filter: contrast(106%) grayscale(15%);
 }
-body.hackmode .terminal-output { color: var(--neon-green); }
-body.hackmode .prompt { color: var(--neon-blue); }
-body.hackmode .btn-cyber { background: var(--neon-blue); color: #000; }
+body.hackmode .terminal-output { color: #e5e7eb; }
+body.hackmode .prompt { color: #f5f7fa; }
+body.hackmode .btn-cyber { background: #d1d5db; color: #111318; }
 
-/* terminal posicionado à direita */
+/* Terminal à direita */
 .os-container.terminal-right { flex-direction: row-reverse; }
 .os-container.terminal-right .sidebar-terminal { border-right: none; border-left: 1px solid var(--border-color); }
 
-/* Scrollbar customizado */
+/* Scrollbar */
 ::-webkit-scrollbar {
     width: 8px;
 }
 ::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(18, 19, 22, 0.72);
 }
 ::-webkit-scrollbar-thumb {
-    background: var(--neon-green);
+    background: rgba(167, 175, 189, 0.5);
     border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--neon-blue);
+    background: rgba(229, 231, 235, 0.75);
 }
 
-/* Cursor piscante */
+/* Cursor do prompt */
 .prompt::after {
     content: '_';
-    animation: blink 1s step-end infinite;
+    animation: blink 1.1s step-end infinite;
     margin-left: 2px;
 }
 @keyframes blink {
@@ -40,15 +40,15 @@ body.hackmode .btn-cyber { background: var(--neon-blue); color: #000; }
     50% { opacity: 0; }
 }
 
-/* Glow nos textos */
+/* Glow */
 .cmd-success, .status-online { 
-    text-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
+    text-shadow: 0 0 4px rgba(229, 231, 235, 0.2);
 }
 .view-title {
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    text-shadow: 0 0 10px rgba(245, 247, 250, 0.12);
 }
 
-/* Scanlines CRT */
+/* Scanlines */
 .os-container {
     position: relative;
 }
@@ -58,8 +58,8 @@ body.hackmode .btn-cyber { background: var(--neon-blue); color: #000; }
     display: block;
     position: absolute;
     top: 0; left: 0; bottom: 0; right: 0;
-    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%);
-    background-size: 100% 4px;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.06) 50%);
+    background-size: 100% 6px;
     z-index: 10;
     pointer-events: none;
 }

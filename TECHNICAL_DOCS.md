@@ -1,221 +1,185 @@
-# Terminal SecOS - Guia do Código
+# Terminal SecOS - Guia Técnico
 
-## 📋 O que há neste projeto
+## 🗂️ Estrutura de pastas (atual)
 
-Terminal SecOS é um portfólio interativo estilo terminal/hacker. O usuário digita comandos e a página muda de conteúdo. Tem também uma animação legal de partículas que se conectam no fundo.
+```text
+src/
+    index.html
+    scripts/
+        app.js
+        modules/
+            core/
+                boot.js
+                effects.js
+                router.js
+                state.js
+                views.js
+            terminal/
+                index.js
+                commands/
+                    github.js
+                    help.js
+                    index.js
+                    output.js
+                features/
+                    filesystem.js
+                    mode.js
+                    projects.js
+                    theme.js
+                input/
+                    autocomplete.js
+                    history.js
+            services/
+                github.js
+    styles/
+        index.css
+        modules/
+            base.css
+            effects.css
+            main.css
+            terminal.css
+```
 
-## 📦 Como o código funciona
+## 🧭 Padrão de comentários (projeto)
 
-### Elementos selecionados do HTML
+Objetivo: manter comentários úteis, curtos e consistentes, sem poluir o código.
 
-No começo do arquivo, a gente pega os elementos que vão ser usados:
+### Quando comentar
+
+- Explique **decisões** e **trade-offs** (o porquê), não o óbvio.
+- Documente regras implícitas (prioridade, fallback, limites, idempotência).
+- Descreva riscos de manutenção (ex.: cache, timeout, rate limit, performance).
+
+### Quando não comentar
+
+- Não descreva linha óbvia (`i++`, `return`, `if` trivial).
+- Não duplique o que o nome da função já explica.
+- Não mantenha comentários desatualizados após refactor.
+
+### Estilo adotado
+
+- Um comentário curto acima do bloco/função crítica.
+- Linguagem direta em PT-BR técnico.
+- Preferir frases de 1 linha; no máximo 2 quando necessário.
+
+## 📋 Visão geral da aplicação
+
+O Terminal SecOS é um portfólio interativo em JavaScript modular. A navegação principal acontece via comandos no terminal e também por interações de UI (cards/botões).
+
+Fluxo macro:
+
+1. `app.js` inicializa estado, efeitos e terminal.
+2. `core/boot.js` executa a sequência de boot.
+3. Ao terminar boot, `core/router.js` renderiza a view inicial (`home`).
+4. `terminal/index.js` escuta teclado e delega comandos para `terminal/commands/index.js`.
+
+## 📦 Núcleo (`scripts/modules/core`)
+
+- `state.js`: referências de DOM e flags globais (`hackMode`, `matrixMode`, posição do terminal).
+- `views.js`: catálogo de templates HTML das seções.
+- `router.js`: troca de views com fade e atualização do breadcrumb.
+- `boot.js`: sequência de logs de inicialização com skip via `Enter`/`Esc`.
+- `effects.js`: decrypt effect nos títulos e render de partículas no canvas.
+
+## ⌨️ Terminal (`scripts/modules/terminal`)
+
+### Orquestração de entrada
+
+`terminal/index.js` trata:
+
+- `Tab` → autocomplete (`input/autocomplete.js`)
+- `ArrowUp/ArrowDown` → histórico (`input/history.js`)
+- `Enter` → execução (`commands/index.js`)
+
+Também expõe `window.executeCommand(...)` para uso em `onclick` dos cards.
+
+### Dispatcher de comandos
+
+`commands/index.js` centraliza parsing e roteamento de comandos:
+
+- navegação: `whoami`, `about`, `stack`, `projects`, `contact`
+- utilitários: `help`, `clear`, `mode`, `theme`
+- sistema virtual: `ls`, `cd`, `cat`, `pwd`
+- visuais: `swap-terminal`, `hackmode`, `matrix`, `secret`
+- GitHub: `ghuser`, `ghpins`, atualização dinâmica de projetos
+
+### Modos de operação
+
+`features/mode.js` define dois níveis:
+
+- `basic`: experiência simplificada
+- `pro`: comandos avançados de terminal
+
+`commands/help.js` e autocomplete adaptam-se dinamicamente ao modo.
+
+### Sistema de arquivos virtual
+
+`features/filesystem.js` mantém uma árvore virtual e o caminho atual, com suporte a:
+
+- caminhos absolutos e relativos
+- `.` e `..`
+- proteção de raiz (não sobe acima de `/root`)
+- sincronização do breadcrumb sem navegação forçada (`syncVirtualPath`)
+
+## 🌐 Serviço GitHub (`scripts/modules/services/github.js`)
+
+Responsabilidades principais:
+
+- resolver usuário alvo (`localStorage` > meta tag > fallback)
+- resolver repositórios fixados (`localStorage` > meta tag)
+- validar entradas (`ghuser`, `ghpins`)
+- buscar dados da API com timeout e tratamento de erro
+- cache em `sessionStorage` com TTL
+
+Regras importantes:
+
+- se há repositórios fixados, eles têm prioridade sobre lista de recentes
+- forks são filtrados para priorizar projetos autorais
+- `404` de repo fixado não derruba a sincronização inteira
+
+## 🎨 Efeitos visuais (`core/effects.js` + `styles/modules/effects.css`)
+
+- `applyDecryptEffect()`: animação de "revelação" de títulos com charset randômico.
+- `animateParticles()`: loop contínuo com partículas e conexões.
+- modo Matrix opcional controlado por flag global.
+
+Constantes de ajuste atuais (JS):
 
 ```javascript
-const terminalInput = document.getElementById('term-input');    // Campo onde digita
-const terminalOutput = document.getElementById('term-output');  // Histórico de comandos
-const mainDisplay = document.getElementById('display-screen');  // Onde mostra o conteúdo
-const breadcrumb = document.getElementById('current-path');     // Path no topo
+const PARTICLE_COUNT = 44;
+const CONNECTION_DISTANCE = 130;
+const POINTER_INFLUENCE_RADIUS = 170;
+const POINTER_FORCE = 0.014;
 ```
 
-### Objeto `views`
+## 🔄 Fluxos de evento (resumo)
 
-Guarda o HTML de cada página em um objeto JavaScript. Só tem as 5 principais:
+### Inicialização
 
-```javascript
-const views = {
-    home: `<h1>Terminal SecOS</h1>...`,
-    about: `<h1>Dossiê: Perfil</h1>...`,
-    stack: `<h1>Arsenal Tecnológico</h1>...`,
-    projects: `<h1>Arquivos: Projetos</h1>...`,
-    contact: `<h1>Estabelecer Conexão</h1>...`
-};
+```text
+app.js -> initBoot(...) -> initRouter() -> view home
 ```
 
-Isso evita ter vários arquivos HTML. Tudo fica em um JS.
+### Comando no terminal
 
-### Navegação entre páginas (`navigateToView`)
-
-Quando o usuário clica em um botão ou digita um comando, essa função troca a página:
-
-```javascript
-function navigateToView(viewName) {
-    if (!views[viewName]) return;  // Se a página não existe, não faz nada
-    
-    mainDisplay.style.opacity = 0;  // Desaparece lentamente
-    
-    setTimeout(() => {
-        mainDisplay.innerHTML = views[viewName];  // Coloca o HTML novo
-        breadcrumb.innerText = `/root/${viewName}`;
-        mainDisplay.style.opacity = 1;  // Reaparece
-        applyDecryptEffect();  // Aplica animação das letras
-    }, 200);  // Espera 200ms para o efeito
-}
+```text
+keydown Enter -> processCommand(raw)
+-> parse command + args
+-> execute handler (view/system/github/etc)
+-> update terminal output + scroll
 ```
 
-A transição de fade faz parecer mais profissional.
+### Navegação de view
 
-### Terminal - Receber comandos (`executeCommand`)
-
-Quando o usuário digita Enter, essa função processa o comando:
-
-```javascript
-window.executeCommand = function(command) {
-    terminalOutput.innerHTML += `<div>$ ${command}</div>`;
-    
-    if (command === 'help') {
-        // Mostra a lista de comandos
-    } 
-    else if (views[command]) {
-        // Se o comando é uma página válida, muda para lá
-        navigateToView(command);
-    } 
-    else if (command === 'clear') {
-        terminalOutput.innerHTML = '';  // Limpa tudo
-    }
-    else if (command !== '') {
-        // Comando não encontrado
-        terminalOutput.innerHTML += `<div class="error">bash: ${command}: command not found</div>`;
-    }
-    
-    terminalInput.value = '';  // Limpa o campo de entrada
-}
+```text
+navigateToView(key)
+-> fade-out
+-> render template + breadcrumb
+-> fade-in + applyDecryptEffect()
 ```
 
-### Efeito das letras embaralhadas (`applyDecryptEffect`)
+## ✅ Observações de manutenção
 
-Quando você passa o mouse sobre um título, as letras ficarão aleatórias e depois lentamente revelarão a palavra original:
-
-```javascript
-function applyDecryptEffect() {
-    const charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&";
-    
-    document.querySelectorAll(".decrypt-effect").forEach(element => {
-        element.onmouseover = (event) => {
-            let progress = 0;
-            const targetText = event.target.dataset.value;  // O texto original
-            
-            const animationInterval = setInterval(() => {
-                // A cada iteração, revela um caractere a mais
-                event.target.innerText = event.target.innerText
-                    .split("")
-                    .map((char, index) => {
-                        if (index < progress) {
-                            return targetText[index];  // Mostra a letra original
-                        }
-                        return charset[Math.floor(Math.random() * 26)];  // Aleatória
-                    })
-                    .join("");
-
-                progress += 1 / 3;  // Velocidade da animação
-                if (progress >= targetText.length) clearInterval(animationInterval);
-            }, 30);  // A cada 30 milissegundos
-        }
-    });
-}
-```
-
-## 🎨 Animação das Partículas
-
-### A classe Particle
-
-Cada bolinha que se move é um objeto da classe `Particle`:
-
-```javascript
-class Particle {
-    constructor(canvasWidth, canvasHeight) {
-        this.x = Math.random() * canvasWidth;      // Posição X aleatória
-        this.y = Math.random() * canvasHeight;     // Posição Y aleatória
-        this.velocityX = (Math.random() - 0.5) * 0.4;  // Velocidade em X
-        this.velocityY = (Math.random() - 0.5) * 0.4;  // Velocidade em Y
-        this.radius = Math.random() * 2 + 1;       // Tamanho da bolinha
-    }
-    
-    update() {
-        this.x += this.velocityX;  // Move pra direita/esquerda
-        this.y += this.velocityY;  // Move pra cima/baixo
-        
-        // Se bater na parede, muda de direção
-        if (this.x < 0 || this.x > this.canvasWidth) this.velocityX *= -1;
-        if (this.y < 0 || this.y > this.canvasHeight) this.velocityY *= -1;
-    }
-    
-    draw(context) {
-        context.fillStyle = 'rgba(0, 255, 65, 0.3)';  // Verde neon com transparência
-        context.beginPath();
-        context.arc(this.x, this.y, this.radius, 0, Math.PI * 2);  // Desenha círculo
-        context.fill();
-    }
-    
-    // Desenha uma linha conectando duas partículas se estiverem perto
-    drawConnectionTo(otherParticle, context) {
-        const dx = this.x - otherParticle.x;
-        const dy = this.y - otherParticle.y;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-        
-        if (distance < 150) {  // Se tiver menos de 150 pixels de distância
-            // A linha fica mais fraca quanto mais longe as bolinhas estão
-            const opacity = 0.8 - (distance / 150);
-            context.strokeStyle = `rgba(0, 255, 65, ${opacity})`;
-            context.lineWidth = 0.5;
-            context.beginPath();
-            context.moveTo(this.x, this.y);
-            context.lineTo(otherParticle.x, otherParticle.y);
-            context.stroke();
-        }
-    }
-}
-```
-
-### Loop de animação
-
-```javascript
-function animateParticles() {
-    canvasContext.clearRect(0, 0, canvas.width, canvas.height);  // Limpa a tela
-    
-    particleSystem.forEach((particle, index) => {
-        particle.update();  // Move a partícula
-        particle.draw(canvasContext);  // Desenha a partícula
-        
-        // Compara com as outras bolinhas pra desenhar linhas
-        for (let j = index + 1; j < particleSystem.length; j++) {
-            particle.drawConnectionTo(particleSystem[j], canvasContext);
-        }
-    });
-    
-    requestAnimationFrame(animateParticles);  // Próximo frame
-}
-```
-
-## 🎛️ Constantes
-
-Você pode mudar esses valores para customizar:
-
-```javascript
-const PARTICLE_COUNT = 60;           // Quantas bolinhas (aumenta tira FPS)
-const CONNECTION_DISTANCE = 150;     // Quando duas bolinhas se conectam (pixels)
-```
-
-Aumentar `PARTICLE_COUNT` deixa bonito mas a página fica mais lenta.
-
-## 🔄 Como os eventos funcionam
-
-### 1. Usuário digita algo e pressiona Enter
-```
-keydown event → executeCommand(texto)
-```
-
-### 2. executeCommand processa e valida
-```
-Se for um comando válido → chama função apropriada
-Se não → mostra erro no terminal
-```
-
-### 3. Se for navegar de página
-```
-navigateToView(nomeDaPagina) → fade-out → muda HTML → fade-in → aplica efeitos
-```
-
-### 4. Animação de partículas roda o tempo todo
-```
-requestAnimationFrame chama animateParticles a cada 16ms (60 FPS)
-```
+- Ao mover arquivos de `terminal`, revisar imports relativos entre `commands`, `features` e `input`.
+- Ao alterar mensagens do terminal, manter consistência entre modo `basic` e `pro`.
+- Ao ajustar GitHub API, preservar validações e estratégia de fallback/cache.

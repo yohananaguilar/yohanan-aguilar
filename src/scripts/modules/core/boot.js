@@ -1,0 +1,70 @@
+// Sequência de boot inicial com opção de pulo por teclado.
+export function initBoot(onReady) {
+    const bootScreen = document.getElementById('boot-screen');
+    const bootLogs = document.getElementById('boot-logs');
+    const bootHint = document.getElementById('boot-hint');
+    const osContainer = document.querySelector('.os-container');
+    const terminalInput = document.getElementById('term-input');
+
+    const bootMessages = [
+        '[OK] Iniciando kernel SecOS...',
+        '[OK] Montando sistema de arquivos...',
+        '[OK] Carregando módulos de segurança...',
+        '[OK] Validando credenciais de acesso...',
+        '[OK] Inicializando interface operacional...'
+    ];
+
+    let bootFinished = false;
+    let bootSkipRequested = false;
+
+    function finishBoot() {
+        // Garante finalização única, mesmo com corrida entre sequência e tecla de skip.
+        if (bootFinished) return;
+        bootFinished = true;
+
+        bootScreen.classList.add('boot-hidden');
+        osContainer.classList.remove('is-hidden-before-boot');
+        osContainer.classList.add('boot-ready');
+        onReady();
+
+        window.setTimeout(() => {
+            terminalInput.focus();
+        }, 250);
+    }
+
+    function wait(milliseconds) {
+        return new Promise(resolve => {
+            window.setTimeout(resolve, milliseconds);
+        });
+    }
+
+    async function startBootSequence() {
+        for (const message of bootMessages) {
+            // Interrupção cooperativa para permitir pulo imediato durante a animação.
+            if (bootSkipRequested) break;
+
+            bootLogs.innerHTML += `<div class="boot-log-line">${message}</div>`;
+            bootLogs.scrollTop = bootLogs.scrollHeight;
+            await wait(350);
+        }
+
+        if (!bootSkipRequested) {
+            bootLogs.innerHTML += '<div class="boot-log-line boot-log-final">[READY] Sistema pronto.</div>';
+            await wait(450);
+        }
+
+        finishBoot();
+    }
+
+    window.addEventListener('keydown', (event) => {
+        if (bootFinished) return;
+
+        if (event.key === 'Escape' || event.key === 'Enter') {
+            bootSkipRequested = true;
+            bootHint.textContent = '[SKIP] Inicialização acelerada...';
+            finishBoot();
+        }
+    });
+
+    startBootSequence();
+}

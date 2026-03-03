@@ -1,23 +1,28 @@
-/* base.css - variáveis e regras globais */
+/* Base global: tokens visuais e estrutura primária do layout. */
 
-/* Variáveis de tema */
+/* Tokens de tema */
 :root {
-    --bg-dark: #050505;
-    --panel-bg: rgba(12, 12, 15, 0.85);
-    --border-color: rgba(0, 255, 65, 0.2);
-    --neon-green: #00ff41;
-    --neon-blue: #00f3ff;
-    --text-main: #e2e8f0;
+    --bg-dark: #0b0b0c;
+    --panel-bg: rgba(18, 19, 22, 0.82);
+    --panel-bg-strong: rgba(15, 16, 19, 0.92);
+    --border-color: rgba(71, 76, 87, 0.65);
+    --neon-green: #4ade80;
+    --neon-blue: #e5e7eb;
+    --accent-purple: #9ca3af;
+    --accent-green-soft: #22c55e;
+    --accent-green-border: rgba(74, 222, 128, 0.35);
+    --text-main: #f5f7fa;
+    --text-muted: #a7afbd;
     --font-code: 'Fira Code', monospace;
     --font-tech: 'Orbitron', sans-serif;
 }
 
-/* Reset básico */
+/* Reset */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-/* Layout base do body e canvas */
+/* Layout base */
 body {
-    background-color: var(--bg-dark);
+    background: radial-gradient(circle at top, #17181d 0%, var(--bg-dark) 60%);
     color: var(--text-main);
     font-family: var(--font-code);
     height: 100vh;
@@ -32,23 +37,101 @@ body {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
     z-index: -1;
-    background: radial-gradient(circle at center, #0a0a0a 0%, #000 100%);
+    background: radial-gradient(circle at center, #181a1f 0%, #0b0b0c 100%);
 }
 
-/* Painel de vidro/glassmorphism usado em vários lugares */
+/* Painel reutilizável */
 .glass-panel {
     background: var(--panel-bg);
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(10px);
     border: 1px solid var(--border-color);
     border-radius: 12px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 255, 65, 0.1);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(245, 247, 250, 0.03) inset;
 }
 
-/* Contêiner principal flexível */
+/* Estrutura principal */
 .os-container {
     display: flex;
     width: 100%;
     max-width: 1400px;
     height: 100%;
     overflow: hidden;
+}
+
+.os-container.is-hidden-before-boot {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.os-container.boot-ready {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.35s ease;
+}
+
+.boot-screen {
+    position: fixed;
+    inset: 0;
+    background: #0a0a0b;
+    color: var(--neon-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.boot-screen.boot-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.boot-content {
+    width: min(760px, 92vw);
+    border: 1px solid var(--border-color);
+    background: var(--panel-bg-strong);
+    padding: 28px;
+    border-radius: 8px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+}
+
+.boot-title {
+    font-family: var(--font-tech);
+    color: #f5f7fa;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.boot-logs {
+    border: 1px solid var(--border-color);
+    background: rgba(10, 10, 12, 0.82);
+    min-height: 190px;
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 14px;
+}
+
+.boot-log-line {
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.boot-log-final {
+    color: #86efac;
+}
+
+.boot-hint {
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
 }
