@@ -51,6 +51,35 @@
     margin-top: 6px;
 }
 
+/* Chips de comandos: alternativa ao Tab (mobile), com rolagem horizontal. */
+.command-chips {
+    display: flex;
+    gap: 6px;
+    padding: 8px 20px;
+    overflow-x: auto;
+    background: rgba(18, 19, 22, 0.95);
+    border-top: 1px solid var(--border-color);
+}
+
+.command-chip {
+    flex: 0 0 auto;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-family: var(--font-code);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: color 180ms ease-out, border-color 180ms ease-out;
+}
+
+.command-chip:hover,
+.command-chip:focus-visible {
+    color: var(--neon-green);
+    border-color: var(--accent-green-border);
+}
+
 .terminal-input-line {
     display: flex;
     padding: 20px;

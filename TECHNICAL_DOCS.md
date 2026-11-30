@@ -13,6 +13,7 @@ src/
                 effects.js
                 router.js
                 state.js
+                status.js
                 views.js
             terminal/
                 index.js
@@ -68,7 +69,7 @@ O Terminal SecOS é um portfólio interativo em JavaScript modular. A navegaçã
 
 Fluxo macro:
 
-1. `app.js` inicializa estado, efeitos e terminal.
+1. `app.js` inicializa estado, efeitos, status de conexão e terminal.
 2. `core/boot.js` executa a sequência de boot.
 3. Ao terminar boot, `core/router.js` renderiza a view inicial (`home`).
 4. `terminal/index.js` escuta teclado e delega comandos para `terminal/commands/index.js`.
@@ -79,7 +80,8 @@ Fluxo macro:
 - `views.js`: catálogo de templates HTML das seções.
 - `router.js`: troca de views com fade e atualização do breadcrumb.
 - `boot.js`: sequência de logs de inicialização com skip via `Enter`/`Esc`.
-- `effects.js`: decrypt effect nos títulos e render de partículas no canvas.
+- `effects.js`: decrypt effect nos títulos e render de partículas no canvas (ambos respeitam `prefers-reduced-motion`).
+- `status.js`: status real de conexão (`online`/`offline`) no top-bar.
 
 ## ⌨️ Terminal (`scripts/modules/terminal`)
 
@@ -87,9 +89,11 @@ Fluxo macro:
 
 `terminal/index.js` trata:
 
-- `Tab` → autocomplete (`input/autocomplete.js`)
+- `Tab` → autocomplete (`input/autocomplete.js`); com campo vazio lista todos os comandos
 - `ArrowUp/ArrowDown` → histórico (`input/history.js`)
 - `Enter` → execução (`commands/index.js`)
+- `Ctrl+L` → limpa a saída do terminal
+- chips clicáveis de comandos (alternativa ao `Tab` no mobile), re-renderizados após cada comando porque o modo altera a lista
 
 Também expõe `window.executeCommand(...)` para uso em `onclick` dos cards.
 
@@ -97,11 +101,13 @@ Também expõe `window.executeCommand(...)` para uso em `onclick` dos cards.
 
 `commands/index.js` centraliza parsing e roteamento de comandos:
 
-- navegação: `whoami`, `about`, `stack`, `projects`, `contact`
-- utilitários: `help`, `clear`, `mode`, `theme`
+- navegação: `home`, `whoami`, `about`, `stack`, `projects`, `contact` (aliases `/sobre`, `/projetos`, `/contato`)
+- utilitários: `help [comando]`, `clear`, `mode`, `theme`
 - sistema virtual: `ls`, `cd`, `cat`, `pwd`
 - visuais: `swap-terminal`, `hackmode`, `matrix`, `secret`
 - GitHub: `ghuser`, `ghpins`, atualização dinâmica de projetos
+
+Comandos "pro" são bloqueados no modo `basic` (`isProOnlyCommand`). Comando desconhecido sugere o mais próximo ("Você quis dizer...?").
 
 ### Modos de operação
 
@@ -110,7 +116,7 @@ Também expõe `window.executeCommand(...)` para uso em `onclick` dos cards.
 - `basic`: experiência simplificada
 - `pro`: comandos avançados de terminal
 
-`commands/help.js` e autocomplete adaptam-se dinamicamente ao modo.
+O modo atual aparece no título do terminal. `commands/help.js` e autocomplete adaptam-se dinamicamente ao modo.
 
 ### Sistema de arquivos virtual
 
@@ -140,8 +146,8 @@ Regras importantes:
 ## 🎨 Efeitos visuais (`core/effects.js` + `styles/modules/effects.css`)
 
 - `applyDecryptEffect()`: animação de "revelação" de títulos com charset randômico.
-- `animateParticles()`: loop contínuo com partículas e conexões.
-- modo Matrix opcional controlado por flag global.
+- `animateParticles()`: loop contínuo com partículas e conexões; com `prefers-reduced-motion` desenha um quadro estático.
+- modo Matrix opcional controlado por flag global (não anima com movimento reduzido).
 
 Constantes de ajuste atuais (JS):
 
@@ -164,7 +170,8 @@ app.js -> initBoot(...) -> initRouter() -> view home
 
 ```text
 keydown Enter -> processCommand(raw)
--> parse command + args
+-> parse command + args (remove "/" inicial, resolve aliases)
+-> bloqueia comandos pro no modo basic
 -> execute handler (view/system/github/etc)
 -> update terminal output + scroll
 ```
@@ -178,8 +185,26 @@ navigateToView(key)
 -> fade-in + applyDecryptEffect()
 ```
 
+## 🧩 Heurísticas de usabilidade (Nielsen)
+
+| Heurística | Onde é atendida |
+|---|---|
+| 1. Visibilidade do status | `core/status.js` (conexão), `features/mode.js` (modo no título), breadcrumb |
+| 2. Mundo real | aliases `/sobre`, `/projetos`, `/contato` em `commands/index.js` |
+| 3. Controle e liberdade | skip do boot, `Ctrl+L`, `cd ..` |
+| 4. Consistência | `isProOnlyCommand` (`commands/help.js`) bloqueia comandos pro no modo basic |
+| 5. Prevenção de erros | `suggestCommand` ("Você quis dizer...?") em `input/autocomplete.js` |
+| 6. Reconhecimento | `Tab` com campo vazio e chips clicáveis (`terminal/index.js`) |
+| 7. Flexibilidade | modos basic/pro, histórico, atalhos |
+| 8. Minimalismo | `prefers-reduced-motion` no CSS e em `core/effects.js` |
+| 9. Recuperação de erros | mensagens com orientação e saída sempre escapada (`escapeHtml`) |
+| 10. Ajuda | `help` e `help <comando>`; `cat docs/usability.txt` |
+
+Regra de manutenção: `commandDetails` em `commands/help.js` é a fonte única do que é "pro". Ao criar um comando, registre-o lá.
+
 ## ✅ Observações de manutenção
 
 - Ao mover arquivos de `terminal`, revisar imports relativos entre `commands`, `features` e `input`.
 - Ao alterar mensagens do terminal, manter consistência entre modo `basic` e `pro`.
 - Ao ajustar GitHub API, preservar validações e estratégia de fallback/cache.
+- Todo texto digitado pelo usuário que entra em `innerHTML` deve passar por `escapeHtml`.

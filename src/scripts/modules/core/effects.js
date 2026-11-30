@@ -1,7 +1,13 @@
 import { matrixMode } from './state.js';
 
 // Efeitos visuais globais: decrypt nos títulos e canvas animado.
+
+// Preferência do SO: canvas e decrypt (JS) também precisam respeitá-la, não só o CSS.
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 export function applyDecryptEffect() {
+    if (reducedMotion.matches) return;
+
     const charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&";
     
     document.querySelectorAll(".decrypt-effect").forEach(element => {
@@ -124,22 +130,40 @@ function drawMatrixRain() {
     }
 }
 
+let isAnimating = false;
+
 export function animateParticles() {
-    canvasContext.clearRect(0, 0, canvas.width, canvas.height);
-    if (matrixMode) {
-        drawMatrixRain();
-    }
-    particleSystem.forEach((particle, index) => {
-        particle.update();
-        particle.draw(canvasContext);
-        for (let j = index + 1; j < particleSystem.length; j++) {
-            particle.drawConnectionTo(particleSystem[j], canvasContext);
+    // Evita dois loops concorrentes quando a preferência muda em runtime.
+    if (isAnimating) return;
+    isAnimating = true;
+
+    const renderFrame = () => {
+        canvasContext.clearRect(0, 0, canvas.width, canvas.height);
+        if (matrixMode) {
+            drawMatrixRain();
         }
-    });
-    requestAnimationFrame(animateParticles);
+        particleSystem.forEach((particle, index) => {
+            particle.update();
+            particle.draw(canvasContext);
+            for (let j = index + 1; j < particleSystem.length; j++) {
+                particle.drawConnectionTo(particleSystem[j], canvasContext);
+            }
+        });
+
+        // Com reduced-motion, desenha um quadro estático e encerra o loop.
+        if (reducedMotion.matches) {
+            isAnimating = false;
+            return;
+        }
+        requestAnimationFrame(renderFrame);
+    };
+
+    renderFrame();
 }
 
 animateParticles();
+
+reducedMotion.addEventListener('change', () => animateParticles());
 
 window.addEventListener('mousemove', (event) => {
     pointer.x = event.clientX;
@@ -158,4 +182,6 @@ window.addEventListener('resize', () => {
         particle.canvasWidth = canvas.width;
         particle.canvasHeight = canvas.height;
     });
+    // Redimensionar limpa o canvas; com o loop parado, redesenha um quadro estático.
+    animateParticles();
 });

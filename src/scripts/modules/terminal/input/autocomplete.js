@@ -1,6 +1,7 @@
-// Autocomplete de comandos com TAB e sugestão de prefixo comum.
+// Autocomplete de comandos com TAB, sugestão de prefixo comum e "Você quis dizer...?".
 function getMatches(currentValue, availableCommands) {
-    if (!currentValue) return [];
+    // Campo vazio lista todos os comandos (reconhecimento em vez de memorização).
+    if (!currentValue) return [...availableCommands];
     return availableCommands.filter(command => command.startsWith(currentValue));
 }
 
@@ -16,6 +17,40 @@ function getCommonPrefix(words) {
     }
 
     return prefix;
+}
+
+function editDistance(a, b) {
+    const row = Array.from({ length: b.length + 1 }, (_, index) => index);
+
+    for (let i = 1; i <= a.length; i++) {
+        let previous = row[0];
+        row[0] = i;
+        for (let j = 1; j <= b.length; j++) {
+            const current = row[j];
+            row[j] = Math.min(row[j] + 1, row[j - 1] + 1, previous + (a[i - 1] === b[j - 1] ? 0 : 1));
+            previous = current;
+        }
+    }
+
+    return row[b.length];
+}
+
+export function suggestCommand(input, candidates) {
+    if (!input) return null;
+
+    const byPrefix = candidates.find(candidate => candidate.startsWith(input));
+    if (byPrefix) return byPrefix;
+
+    // Tolerância proporcional ao tamanho evita sugerir "cd" para qualquer termo curto.
+    const maxDistance = Math.min(2, Math.max(1, Math.floor(input.length / 3)));
+    let best = { name: null, distance: Infinity };
+
+    for (const candidate of candidates) {
+        const distance = editDistance(input, candidate);
+        if (distance < best.distance) best = { name: candidate, distance };
+    }
+
+    return best.distance <= maxDistance ? best.name : null;
 }
 
 export function handleAutocomplete(terminalInput, terminalOutput, availableCommands) {

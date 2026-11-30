@@ -15,12 +15,23 @@ src/
 				effects.js
 				router.js
 				state.js
+				status.js
+				views.js
 			terminal/
 				index.js
-				commands.js
-				history.js
-				autocomplete.js
-				mode.js
+				commands/
+					github.js
+					help.js
+					index.js
+					output.js
+				features/
+					filesystem.js
+					mode.js
+					projects.js
+					theme.js
+				input/
+					autocomplete.js
+					history.js
 			services/
 				github.js
 	styles/
@@ -34,7 +45,11 @@ src/
 
 ## Organização por responsabilidade
 
-- `scripts/modules/core`: inicialização, estado global, roteamento e efeitos visuais.
-- `scripts/modules/terminal`: input, execução de comandos, histórico, autocomplete e comandos avançados.
+- `scripts/modules/core`: inicialização, estado global, roteamento, status de conexão e efeitos visuais.
+- `scripts/modules/terminal`: entrada (`input`), comandos (`commands`) e recursos do terminal (`features`: tema, modo, arquivos virtuais e projetos).
 - `scripts/modules/services`: integrações externas (ex.: API do GitHub).
 - `styles/modules`: módulos de estilo do layout e efeitos visuais.
+
+## Usabilidade
+
+A interface foi revisada com base nas 10 heurísticas de Nielsen. O mapeamento por módulo está em `TECHNICAL_DOCS.md`.

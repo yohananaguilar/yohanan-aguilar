@@ -1,5 +1,6 @@
 import { breadcrumb } from '../../core/state.js';
 import { navigateToView } from '../../core/router.js';
+import { escapeHtml } from '../commands/output.js';
 
 const ROOT_SEGMENT = 'root';
 
@@ -8,6 +9,8 @@ const fileSystemTree = {
     root: {
         type: 'dir',
         children: {
+            home: { type: 'dir', view: 'home' },
+            whoami: { type: 'dir', view: 'whoami' },
             about: { type: 'dir', view: 'about' },
             stack: { type: 'dir', view: 'stack' },
             projects: { type: 'dir', view: 'projects' },
@@ -26,6 +29,10 @@ const fileSystemTree = {
                     'about.txt': {
                         type: 'file',
                         content: `Yohanan Aguilar\nEspecialista em Cibersegurança e DevSecOps, com foco em automação segura e confiabilidade em produção.`
+                    },
+                    'usability.txt': {
+                        type: 'file',
+                        content: `Heurísticas de Nielsen no SecOS:\n- Status: breadcrumb, modo no título, STATUS de conexão\n- Mundo real: aliases /sobre, /projetos, /contato\n- Controle: skip do boot, Ctrl+L, cd ..\n- Erros: "Você quis dizer...?" e saída escapada\n- Reconhecimento: Tab com campo vazio e chips de comandos\n- Ajuda: help + nome do comando\n- Minimalismo: reduced-motion também no canvas`
                     }
                 }
             }
@@ -133,7 +140,7 @@ export function changeDirectory(pathInput, options = {}) {
     const targetNode = getNodeFromSegments(resolvedSegments);
 
     if (!targetNode || targetNode.type !== 'dir') {
-        return { ok: false, message: `cd: ${pathInput}: diretório inexistente` };
+        return { ok: false, message: `cd: ${escapeHtml(pathInput)}: diretório inexistente` };
     }
 
     currentPathSegments.splice(0, currentPathSegments.length, ...resolvedSegments);
@@ -170,7 +177,7 @@ export function readVirtualFile(pathInput) {
     const targetNode = getNodeFromSegments(resolvedSegments);
 
     if (!targetNode || targetNode.type !== 'file') {
-        return { ok: false, message: `cat: ${pathInput}: arquivo não encontrado` };
+        return { ok: false, message: `cat: ${escapeHtml(pathInput)}: arquivo não encontrado` };
     }
 
     return {

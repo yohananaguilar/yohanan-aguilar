@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="styles/index.css">
 </head>
 <body>
-    <canvas id="cyber-canvas"></canvas>
+    <canvas id="cyber-canvas" aria-hidden="true"></canvas>
 
     <section id="boot-screen" class="boot-screen" aria-live="polite">
         <div class="boot-content">
@@ -34,22 +34,24 @@
                 <span class="terminal-title">sec-admin@os:~</span>
             </div>
             
-            <div class="terminal-output" id="term-output">
+            <div class="terminal-output" id="term-output" role="log" aria-live="polite" aria-label="Saída do terminal">
                 <div class="sys-msg">SecOS v2.0 carregado.</div>
                 <div class="sys-msg">Conexão segura estabelecida.</div>
                 <div class="sys-msg">Dica: digite <span class="highlight">help</span> para listar os comandos disponíveis.</div>
             </div>
+
+            <div class="command-chips" id="command-chips" role="toolbar" aria-label="Atalhos de comandos"></div>
             
             <div class="terminal-input-line">
                 <span class="prompt">$&gt;</span>
-                <input type="text" id="term-input" autocomplete="off" autofocus>
+                <input type="text" id="term-input" autocomplete="off" autofocus aria-label="Entrada de comandos do terminal">
             </div>
         </aside>
 
         <main class="main-display">
             <div class="top-bar">
                 <span id="current-path">/root/home</span>
-                <span class="status-online">STATUS: SECURE</span>
+                <span id="status-indicator" class="status-online" role="status">STATUS: ONLINE</span>
             </div>
             
             <div id="display-screen" class="screen-content">

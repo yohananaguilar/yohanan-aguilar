@@ -2,6 +2,8 @@
 
 export const terminalInput = document.getElementById('term-input');
 export const terminalOutput = document.getElementById('term-output');
+export const terminalTitle = document.querySelector('.terminal-title');
+export const commandChips = document.getElementById('command-chips');
 export const mainDisplay = document.getElementById('display-screen');
 export const breadcrumb = document.getElementById('current-path');
 export const osContainer = document.querySelector('.os-container');
