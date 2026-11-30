@@ -17,6 +17,7 @@
 }
 
 .status-online { color: var(--neon-green); letter-spacing: 1px; }
+.status-offline { color: #fca5a5; letter-spacing: 1px; }
 
 .screen-content {
     flex: 1;

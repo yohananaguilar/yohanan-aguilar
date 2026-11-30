@@ -23,8 +23,10 @@ import { isProMode } from '../features/mode.js';
 import {
     showHelp,
     handleModeCommand,
+    isProOnlyCommand,
     getAutocompleteCommands as getModeAwareAutocompleteCommands
 } from './help.js';
+import { suggestCommand } from '../input/autocomplete.js';
 import {
     appendTerminalMessage,
     appendErrorMessage,
@@ -60,6 +62,9 @@ export const terminalCommandCatalog = [
     'clear'
 ];
 
+// Os cards da home exibem /sobre, /projetos e /contato; aliases tornam o rótulo digitável.
+const commandAliases = { sobre: 'about', projetos: 'projects', contato: 'contact' };
+
 initTerminalFileSystem();
 
 export function getAutocompleteCommands() {
@@ -83,7 +88,7 @@ function handleThemeCommand(themeArg) {
     if (!applied) {
         appendErrorMessage(
             terminalOutput,
-            `theme: ${themeArg}: tema inválido. Use <span class="highlight">theme list</span>.`
+            `theme: ${escapeHtml(themeArg)}: tema inválido. Use <span class="highlight">theme list</span>.`
         );
         return;
     }
@@ -101,11 +106,19 @@ export async function processCommand(rawCommand) {
     );
 
     const [commandName, ...rawArguments] = command.split(/\s+/);
-    const normalizedCommand = commandName.toLowerCase();
+    // Remove "/" inicial e resolve aliases antes do roteamento ("/" sozinho cai no erro).
+    const typedName = commandName.toLowerCase().replace(/^\/+/, '') || commandName.toLowerCase();
+    const normalizedCommand = Object.hasOwn(commandAliases, typedName) ? commandAliases[typedName] : typedName;
     const commandArgument = rawArguments.join(' ').trim();
 
-    if (normalizedCommand === 'help') {
-        showHelp(terminalOutput);
+    if (isProOnlyCommand(normalizedCommand) && !isProMode()) {
+        appendErrorMessage(
+            terminalOutput,
+            `<span class="highlight">${normalizedCommand}</span> está disponível apenas no modo pro. Use <span class="highlight">mode pro</span>.`
+        );
+    }
+    else if (normalizedCommand === 'help') {
+        showHelp(terminalOutput, commandArgument);
     }
     else if (normalizedCommand === 'ls') {
         const result = listDirectory();
@@ -165,7 +178,7 @@ export async function processCommand(rawCommand) {
     else if (normalizedCommand === 'secret') {
         showSecret(terminalOutput);
     }
-    else if (views[normalizedCommand]) {
+    else if (Object.hasOwn(views, normalizedCommand)) {
         syncVirtualPath(`/root/${normalizedCommand}`);
         appendSuccessMessage(terminalOutput, `Carregando seção ${normalizedCommand}...`);
         navigateToView(normalizedCommand);
@@ -174,15 +187,18 @@ export async function processCommand(rawCommand) {
         terminalOutput.innerHTML = '';
     }
     else if (normalizedCommand !== '') {
+        const suggestion = suggestCommand(normalizedCommand, getAutocompleteCommands());
+        const hint = suggestion ? ` Você quis dizer <span class="highlight">${suggestion}</span>?` : '';
+
         if (isProMode()) {
             appendErrorMessage(
                 terminalOutput,
-                `bash: ${escapeHtml(normalizedCommand)}: comando não encontrado. Use <span class="highlight">help</span> para ver as opções.`
+                `bash: ${escapeHtml(normalizedCommand)}: comando não encontrado.${hint} Use <span class="highlight">help</span> para ver as opções.`
             );
         } else {
             appendErrorMessage(
                 terminalOutput,
-                `Comando inválido. Digite <span class="highlight">help</span>.`
+                `Comando inválido.${hint} Digite <span class="highlight">help</span>.`
             );
         }
     }
