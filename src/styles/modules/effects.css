@@ -4,7 +4,6 @@
 body.hackmode {
     background-color: #09090b;
     color: #e5e7eb;
-    filter: contrast(106%) grayscale(15%);
 }
 body.hackmode .terminal-output { color: #e5e7eb; }
 body.hackmode .prompt { color: #f5f7fa; }

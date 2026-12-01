@@ -32,7 +32,7 @@ canvas.height = window.innerHeight;
 
 const particleSystem = [];
 // Ajustes finos de densidade e interação (equilíbrio entre estética e custo de render).
-const PARTICLE_COUNT = 44;
+const PARTICLE_COUNT = 36;
 const CONNECTION_DISTANCE = 130;
 const POINTER_INFLUENCE_RADIUS = 170;
 const POINTER_FORCE = 0.014;
@@ -124,7 +124,14 @@ function drawMatrixRain() {
     }
 }
 
-export function animateParticles() {
+const FRAME_INTERVAL_MS = 1000 / 30;
+const SCROLL_IDLE_MS = 150;
+let lastFrameTime = 0;
+let isScrolling = false;
+let scrollIdleTimer = null;
+let frameRequestId = null;
+
+function renderFrame() {
     canvasContext.clearRect(0, 0, canvas.width, canvas.height);
     if (matrixMode) {
         drawMatrixRain();
@@ -136,10 +143,43 @@ export function animateParticles() {
             particle.drawConnectionTo(particleSystem[j], canvasContext);
         }
     });
-    requestAnimationFrame(animateParticles);
 }
 
-animateParticles();
+function shouldAnimate() {
+    return !isScrolling && !document.hidden;
+}
+
+function scheduleFrame() {
+    if (frameRequestId === null && shouldAnimate()) {
+        frameRequestId = requestAnimationFrame(animateParticles);
+    }
+}
+
+// Limita a 30fps e para totalmente durante scroll ou aba oculta, liberando a main thread/GPU.
+export function animateParticles(timestamp = performance.now()) {
+    frameRequestId = null;
+    if (!shouldAnimate()) return;
+
+    if (timestamp - lastFrameTime >= FRAME_INTERVAL_MS) {
+        lastFrameTime = timestamp;
+        renderFrame();
+    }
+    scheduleFrame();
+}
+
+// O evento scroll não propaga; a captura pega qualquer contêiner rolável.
+window.addEventListener('scroll', () => {
+    isScrolling = true;
+    clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = setTimeout(() => {
+        isScrolling = false;
+        scheduleFrame();
+    }, SCROLL_IDLE_MS);
+}, { capture: true, passive: true });
+
+document.addEventListener('visibilitychange', scheduleFrame);
+
+scheduleFrame();
 
 window.addEventListener('mousemove', (event) => {
     pointer.x = event.clientX;
