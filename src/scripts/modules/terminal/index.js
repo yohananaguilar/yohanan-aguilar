@@ -34,6 +34,15 @@ terminalInput.addEventListener('keydown', async (event) => {
     }
 });
 
+// Atalhos clicáveis: executam o comando como se tivesse sido digitado.
+document.querySelector('.quick-actions').addEventListener('click', async (event) => {
+    const chip = event.target.closest('[data-command]');
+    if (!chip) return;
+    commandHistory.save(chip.dataset.command);
+    await processCommand(chip.dataset.command);
+    terminalInput.focus();
+});
+
 // Expõe execução de comando para ações de UI (cards e botões).
 window.executeCommand = async (command) => {
     await processCommand(command);
