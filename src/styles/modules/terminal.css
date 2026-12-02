@@ -80,7 +80,7 @@
 .quick-chip:focus-visible {
     color: var(--neon-green);
     border-color: var(--accent-green-border);
-    background: rgba(74, 222, 128, 0.08);
+    background: color-mix(in srgb, var(--neon-green) 8%, transparent);
     outline: none;
 }
 

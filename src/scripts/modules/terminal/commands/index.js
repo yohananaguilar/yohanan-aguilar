@@ -2,11 +2,7 @@
 import {
     terminalOutput,
     terminalOnLeft,
-    hackMode,
-    matrixMode,
-    toggleTerminalPosition,
-    toggleHackMode,
-    toggleMatrixMode
+    toggleTerminalPosition
 } from '../../core/state.js';
 import { views } from '../../core/views.js';
 import { navigateToView } from '../../core/router.js';
@@ -32,11 +28,7 @@ import {
     escapeHtml,
     showSecret
 } from './output.js';
-import {
-    handleGitHubUserCommand,
-    handleGitHubPinnedCommand,
-    loadProjectsFromGitHub
-} from './github.js';
+import { loadProjectsFromGitHub } from './github.js';
 
 export const terminalCommandCatalog = [
     'help',
@@ -45,20 +37,20 @@ export const terminalCommandCatalog = [
     'cat',
     'pwd',
     'theme',
-    'ghuser',
-    'ghpins',
     'mode',
     'whoami',
     'about',
-    'stack',
     'projects',
     'contact',
     'swap-terminal',
-    'hackmode',
-    'matrix',
     'secret',
     'clear'
 ];
+
+// Aliases resolvidos antes do dispatch; whoami abre a mesma seção que about.
+const commandAliases = {
+    whoami: 'about'
+};
 
 initTerminalFileSystem();
 
@@ -101,7 +93,7 @@ export async function processCommand(rawCommand) {
     );
 
     const [commandName, ...rawArguments] = command.split(/\s+/);
-    const normalizedCommand = commandName.toLowerCase();
+    const normalizedCommand = commandAliases[commandName.toLowerCase()] ?? commandName.toLowerCase();
     const commandArgument = rawArguments.join(' ').trim();
 
     if (normalizedCommand === 'help') {
@@ -137,12 +129,6 @@ export async function processCommand(rawCommand) {
     else if (normalizedCommand === 'theme') {
         handleThemeCommand(commandArgument.toLowerCase());
     }
-    else if (normalizedCommand === 'ghuser') {
-        handleGitHubUserCommand(terminalOutput, commandArgument);
-    }
-    else if (normalizedCommand === 'ghpins') {
-        handleGitHubPinnedCommand(terminalOutput, commandArgument);
-    }
     else if (normalizedCommand === 'mode') {
         handleModeCommand(terminalOutput, commandArgument);
     }
@@ -153,14 +139,6 @@ export async function processCommand(rawCommand) {
         toggleTerminalPosition();
         const side = terminalOnLeft ? 'esquerdo' : 'direito';
         appendSuccessMessage(terminalOutput, `Terminal movido para o lado ${side}.`);
-    }
-    else if (normalizedCommand === 'hackmode') {
-        toggleHackMode();
-        appendSuccessMessage(terminalOutput, `Modo hacker ${hackMode ? 'ativado' : 'desativado'}.`);
-    }
-    else if (normalizedCommand === 'matrix') {
-        toggleMatrixMode();
-        appendSuccessMessage(terminalOutput, `Efeito Matrix ${matrixMode ? 'ativado' : 'desativado'}.`);
     }
     else if (normalizedCommand === 'secret') {
         showSecret(terminalOutput);

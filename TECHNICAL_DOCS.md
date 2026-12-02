@@ -75,7 +75,7 @@ Fluxo macro:
 
 ## 📦 Núcleo (`scripts/modules/core`)
 
-- `state.js`: referências de DOM e flags globais (`hackMode`, `matrixMode`, posição do terminal).
+- `state.js`: referências de DOM e flag de posição do terminal.
 - `views.js`: catálogo de templates HTML das seções.
 - `router.js`: troca de views com fade e atualização do breadcrumb.
 - `boot.js`: sequência de logs de inicialização com skip via `Enter`/`Esc`.
@@ -91,17 +91,17 @@ Fluxo macro:
 - `ArrowUp/ArrowDown` → histórico (`input/history.js`)
 - `Enter` → execução (`commands/index.js`)
 
-Também expõe `window.executeCommand(...)` para uso em `onclick` dos cards.
+Os atalhos clicáveis (`[data-command]`, na barra do terminal e nos botões das views) são tratados por um listener de clique delegado; a barra inclui `[home]` para retornar à página inicial.
 
 ### Dispatcher de comandos
 
 `commands/index.js` centraliza parsing e roteamento de comandos:
 
-- navegação: `whoami`, `about`, `stack`, `projects`, `contact`
-- utilitários: `help`, `clear`, `mode`, `theme`
+- navegação: `about` (alias `whoami`; inclui a stack tecnológica), `projects`, `contact`
+- utilitários: `help`, `clear`, `mode`, `theme` (inclui o tema `hacker`)
 - sistema virtual: `ls`, `cd`, `cat`, `pwd`
-- visuais: `swap-terminal`, `hackmode`, `matrix`, `secret`
-- GitHub: `ghuser`, `ghpins`, atualização dinâmica de projetos
+- visuais: `swap-terminal`, `secret`
+- GitHub: atualização dinâmica de projetos (`projects`)
 
 ### Modos de operação
 
@@ -125,9 +125,9 @@ Também expõe `window.executeCommand(...)` para uso em `onclick` dos cards.
 
 Responsabilidades principais:
 
-- resolver usuário alvo (`localStorage` > meta tag > fallback)
-- resolver repositórios fixados (`localStorage` > meta tag)
-- validar entradas (`ghuser`, `ghpins`)
+- resolver usuário alvo (meta tag > fallback)
+- resolver repositórios fixados (meta tag)
+- validar nomes de repositórios fixados
 - buscar dados da API com timeout e tratamento de erro
 - cache em `sessionStorage` com TTL
 
@@ -140,13 +140,12 @@ Regras importantes:
 ## 🎨 Efeitos visuais (`core/effects.js` + `styles/modules/effects.css`)
 
 - `applyDecryptEffect()`: animação de "revelação" de títulos com charset randômico.
-- `animateParticles()`: loop contínuo com partículas e conexões.
-- modo Matrix opcional controlado por flag global.
+- `animateParticles()`: loop de partículas e conexões a 30 fps, pausado durante scroll e com a aba oculta.
 
 Constantes de ajuste atuais (JS):
 
 ```javascript
-const PARTICLE_COUNT = 44;
+const PARTICLE_COUNT = 36;
 const CONNECTION_DISTANCE = 130;
 const POINTER_INFLUENCE_RADIUS = 170;
 const POINTER_FORCE = 0.014;

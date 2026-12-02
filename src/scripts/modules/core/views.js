@@ -2,61 +2,46 @@
 export const views = {
     home: `
         <h1 class="view-title decrypt-effect" data-value="Terminal SecOS">Terminal SecOS</h1>
-        <p class="view-kicker">Engenharia de Software • Cibersegurança • DevSecOps</p>
-        <p class="view-text">Acesso concedido. Desenvolvo soluções seguras com foco em automação, cloud e confiabilidade em produção.</p>
+        <p class="view-kicker">Estudante • Desenvolvimento de Software • Segurança Digital</p>
         <div class="hero-badges">
-            <span>SAST</span>
-            <span>IaC</span>
-            <span>CI/CD</span>
-            <span>Cloud Security</span>
-            <span>Threat Modeling</span>
+            <span>Desenvolvimento</span>
+            <span>Segurança Digital</span>
+            <span>Python</span>
+            <span>JavaScript</span>
+            <span>Aprendizado contínuo</span>
         </div>
-        <a href="#" class="btn-cyber" onclick="executeCommand('projects')">Ver Projetos em Destaque</a>
-        
-        <div class="card" style="margin-bottom: 30px; border-color: var(--neon-blue); background: rgba(148, 163, 184, 0.08);">
-            <h3 style="color: var(--neon-green); margin-bottom: 10px;">> Resumo Operacional</h3>
-            <p style="color: var(--text-main); font-size: 0.95rem; line-height: 1.6;">
-                Sou <strong>Yohanan Aguilar</strong>, especialista em Cibersegurança e DevSecOps.
-                Atuo na proteção de infraestruturas em nuvem e na automação de segurança
-                desde a codificação até o deploy em produção.
+
+        <div class="card card-highlight">
+            <h3>> Quem sou eu</h3>
+            <p>
+                Sou <strong>Yohanan Aguilar</strong>, estudante de tecnologia. Gosto de desenvolver
+                aplicações e também me interesso muito por segurança digital. Uso projetos
+                práticos para aprender e evoluir nas duas áreas.
             </p>
         </div>
 
-        <p class="view-text">Seções disponíveis (clique nos cards ou use comandos no terminal):</p>
-        
-        <div class="grid">
-            <div class="card" style="cursor: pointer;" onclick="executeCommand('about')">
-                <h3>/sobre</h3>
-                <p style="font-size:0.9rem; color:var(--text-muted);">Acessa perfil profissional, foco técnico e experiência.</p>
-            </div>
-            <div class="card" style="cursor: pointer;" onclick="executeCommand('stack')">
-                <h3>/stack</h3>
-                <p style="font-size:0.9rem; color:var(--text-muted);">Lista tecnologias, ferramentas e trilhas de atuação.</p>
-            </div>
-            <div class="card" style="cursor: pointer;" onclick="executeCommand('projects')">
-                <h3>/projetos</h3>
-                <p style="font-size:0.9rem; color:var(--text-muted);">Exibe projetos e automações com foco em segurança.</p>
-            </div>
-            <div class="card" style="cursor: pointer;" onclick="executeCommand('contact')">
-                <h3>/contato</h3>
-                <p style="font-size:0.9rem; color:var(--text-muted);">Mostra canais para contato profissional direto.</p>
-            </div>
+        <div class="cta-group">
+            <button type="button" class="btn-cyber" data-command="projects">Ver Projetos</button>
+            <button type="button" class="btn-cyber btn-secondary" data-command="contact">Contato</button>
+            <a class="btn-cyber btn-secondary" href="https://www.linkedin.com/in/yohanan-aguilar-772350277" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn-cyber btn-secondary" href="https://github.com/yohananaguilar" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
+
+        <p class="view-text view-hint">Explore também pelos atalhos ou digite <span class="highlight">help</span> no terminal.</p>
     `,
 
     about: `
         <h1 class="view-title decrypt-effect" data-value="Dossiê: Perfil Completo">Dossiê: Perfil Completo</h1>
-        <p class="view-text">Atuo na interseção entre desenvolvimento, operações e segurança. Segurança é tratada como camada contínua em toda a esteira de CI/CD.</p>
-        <p class="view-text">Especialidades: testes de intrusão (Pentest), análise de vulnerabilidades em containers e infraestrutura como código (IaC).</p>
+        <p class="view-text">Estudante com interesse em desenvolver aplicações e em segurança digital, buscando unir as duas áreas na prática.</p>
+        <p class="view-text">Áreas de interesse: desenvolvimento de aplicações, segurança digital e automação.</p>
+        <p class="view-text">Mantenho aprendizado contínuo e evolução prática por meio de projetos aplicados.</p>
         <div class="card" style="margin-top: 20px;">
-            <h3>Certificações & Treinamentos</h3>
-            <p style="color: var(--text-muted); margin-top: 10px;">> [Exemplo: CompTIA Security+]</p>
-            <p style="color: var(--text-muted); margin-top: 5px;">> [Exemplo: AWS Certified Security - Specialty]</p>
+            <h3>Status Atual</h3>
+            <p style="color: var(--text-muted); margin-top: 10px;">> Estudante em evolução contínua</p>
+            <p style="color: var(--text-muted); margin-top: 5px;">> Foco em desenvolvimento de software e segurança</p>
+            <p style="color: var(--text-muted); margin-top: 5px;">> Projetos práticos para aprender na prática</p>
         </div>
-    `,
-
-    stack: `
-        <h1 class="view-title decrypt-effect" data-value="Arsenal Tecnológico">Arsenal Tecnológico</h1>
+        <h2 class="view-subtitle">Arsenal Tecnológico</h2>
         <p class="view-text">Conjunto de ferramentas para automação, defesa e entrega segura.</p>
         <div class="grid">
             <div class="card">
@@ -78,6 +63,11 @@ export const views = {
                 <span class="tech-tag">Python</span>
                 <span class="tech-tag">JavaScript</span>
             </div>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+            <h3>Certificações & Treinamentos</h3>
+            <p style="color: var(--text-muted); margin-top: 10px;">> [Exemplo: CompTIA Security+]</p>
+            <p style="color: var(--text-muted); margin-top: 5px;">> [Exemplo: AWS Certified Security - Specialty]</p>
         </div>
     `,
 
@@ -111,18 +101,6 @@ export const views = {
             <p style="margin-top:10px;"><strong>GitHub:</strong> github.com/yohananaguilar</p>
             <br>
             <a href="mailto:sec-admin@seudominio.com" class="btn-cyber">INICIAR TRANSMISSÃO</a>
-        </div>
-    `,
-
-    whoami: `
-        <h1 class="view-title decrypt-effect" data-value="Usuário: Sec-Admin">Usuário: Sec-Admin</h1>
-        <p class="view-text">Sou um desenvolvedor com foco em engenharia de software e cibersegurança.</p>
-        <p class="view-text">Mantenho aprendizado contínuo e evolução prática por meio de projetos aplicados.</p>
-        <div class="card" style="margin-top: 20px;">
-            <h3>Status Atual</h3>
-            <p style="color: var(--text-muted); margin-top: 10px;">> Evolução contínua em desenvolvimento</p>
-            <p style="color: var(--text-muted); margin-top: 5px;">> Foco em engenharia full stack e segurança</p>
-            <p style="color: var(--text-muted); margin-top: 5px;">> Projetos práticos com aplicação real</p>
         </div>
     `
 };

@@ -7,8 +7,6 @@ export const breadcrumb = document.getElementById('current-path');
 export const osContainer = document.querySelector('.os-container');
 
 export let terminalOnLeft = true;
-export let hackMode = false;
-export let matrixMode = false;
 
 export function toggleTerminalPosition() {
     terminalOnLeft = !terminalOnLeft;
@@ -17,13 +15,4 @@ export function toggleTerminalPosition() {
     } else {
         osContainer.classList.add('terminal-right');
     }
-}
-
-export function toggleHackMode() {
-    hackMode = !hackMode;
-    document.body.classList.toggle('hackmode', hackMode);
-}
-
-export function toggleMatrixMode() {
-    matrixMode = !matrixMode;
 }

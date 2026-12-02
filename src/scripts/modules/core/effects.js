@@ -1,5 +1,3 @@
-import { matrixMode } from './state.js';
-
 // Efeitos visuais globais: decrypt nos títulos e canvas animado.
 export function applyDecryptEffect() {
     const charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&";
@@ -109,21 +107,6 @@ for (let i = 0; i < PARTICLE_COUNT; i++) {
     particleSystem.push(new Particle(canvas.width, canvas.height));
 }
 
-function drawMatrixRain() {
-    const cols = Math.floor(canvas.width / 20);
-    const drops = new Array(cols).fill(0);
-    canvasContext.fillStyle = 'rgba(10, 10, 12, 0.1)';
-    canvasContext.fillRect(0, 0, canvas.width, canvas.height);
-    canvasContext.font = '16px monospace';
-    canvasContext.fillStyle = 'rgba(209, 213, 219, 0.68)';
-    for (let i = 0; i < drops.length; i++) {
-        const text = String.fromCharCode(0x30A0 + Math.random() * 96);
-        canvasContext.fillText(text, i * 20, drops[i] * 20);
-        if (drops[i] * 20 > canvas.height && Math.random() > 0.975) drops[i] = 0;
-        drops[i]++;
-    }
-}
-
 const FRAME_INTERVAL_MS = 1000 / 30;
 const SCROLL_IDLE_MS = 150;
 let lastFrameTime = 0;
@@ -133,9 +116,6 @@ let frameRequestId = null;
 
 function renderFrame() {
     canvasContext.clearRect(0, 0, canvas.width, canvas.height);
-    if (matrixMode) {
-        drawMatrixRain();
-    }
     particleSystem.forEach((particle, index) => {
         particle.update();
         particle.draw(canvasContext);

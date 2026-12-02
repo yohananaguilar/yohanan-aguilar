@@ -20,6 +20,13 @@ const themes = {
         '--neon-blue': '#fef3c7',
         '--accent-green-soft': '#fb923c',
         '--accent-green-border': 'rgba(245, 158, 11, 0.35)'
+    },
+    hacker: {
+        '--bg-dark': '#09090b',
+        '--neon-green': '#d1d5db',
+        '--neon-blue': '#f5f7fa',
+        '--accent-green-soft': '#9ca3af',
+        '--accent-green-border': 'rgba(209, 213, 219, 0.35)'
     }
 };
 
@@ -42,6 +49,8 @@ export function applyTheme(themeName) {
         rootStyle.setProperty(variable, value);
     });
 
+    // Permite que o CSS ajuste detalhes específicos de cada tema (ex.: botões do tema hacker).
+    document.body.dataset.theme = themeName;
     localStorage.setItem(storageKey, themeName);
     return true;
 }

@@ -2,8 +2,6 @@
 const CACHE_KEY = 'github-repos-cache-v1';
 const CACHE_TTL_MS = 1000 * 60 * 30;
 const REQUEST_TIMEOUT_MS = 8000;
-const GITHUB_USERNAME_STORAGE_KEY = 'github-username';
-const GITHUB_PINNED_REPOS_STORAGE_KEY = 'github-pinned-repos';
 
 const FALLBACK_GITHUB_USERNAME = 'yohananaguilar';
 const FALLBACK_PINNED_REPOSITORIES = [];
@@ -26,58 +24,18 @@ function getMetaPinnedRepositories() {
 }
 
 export function getGitHubUsername() {
-    // Ordem de prioridade: configuração do usuário > meta do HTML > fallback fixo.
-    const saved = (localStorage.getItem(GITHUB_USERNAME_STORAGE_KEY) || '').trim();
-    if (saved) return saved;
-
+    // Ordem de prioridade: meta do HTML > fallback fixo.
     const fromMeta = getMetaGitHubUsername();
     if (fromMeta) return fromMeta;
 
     return FALLBACK_GITHUB_USERNAME;
 }
 
-export function setGitHubUsername(username) {
-    const normalized = (username || '').trim();
-    // Regra alinhada ao formato do GitHub username (até 39 chars, sem símbolos inválidos).
-    const isValid = /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37})$/.test(normalized);
-
-    if (!isValid) return false;
-
-    localStorage.setItem(GITHUB_USERNAME_STORAGE_KEY, normalized);
-    return true;
-}
-
 export function getPinnedRepositories() {
-    const savedRaw = (localStorage.getItem(GITHUB_PINNED_REPOS_STORAGE_KEY) || '').trim();
-    if (savedRaw) {
-        return [...new Set(savedRaw
-            .split(',')
-            .map(item => item.trim())
-            .filter(Boolean)
-            .filter(item => /^[A-Za-z0-9._-]+$/.test(item)))];
-    }
-
     const fromMeta = getMetaPinnedRepositories();
     if (fromMeta.length > 0) return fromMeta;
 
     return [...FALLBACK_PINNED_REPOSITORIES];
-}
-
-export function setPinnedRepositories(repositories) {
-    if (!Array.isArray(repositories)) return false;
-
-    // Distingue "entrada vazia" de "entrada inválida" para permitir limpeza da lista.
-    const hasInput = repositories.some(item => String(item).trim().length > 0);
-
-    const normalized = [...new Set(repositories
-        .map(item => String(item).trim())
-        .filter(Boolean)
-        .filter(item => /^[A-Za-z0-9._-]+$/.test(item)))];
-
-    if (hasInput && normalized.length === 0) return false;
-
-    localStorage.setItem(GITHUB_PINNED_REPOS_STORAGE_KEY, normalized.join(','));
-    return true;
 }
 
 function buildCacheKey(username, limit) {

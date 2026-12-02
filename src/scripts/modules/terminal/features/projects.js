@@ -47,9 +47,6 @@ export function renderGitHubProjectsView(repositories, username = '') {
             <p style="color: var(--text-muted); font-size: 0.92rem;">
                 O perfil consultado não retornou repositórios públicos no momento.
             </p>
-            <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 10px;">
-                Você pode ajustar o usuário com <span class="highlight">ghuser &lt;usuario&gt;</span>.
-            </p>
         </div>
     `;
 

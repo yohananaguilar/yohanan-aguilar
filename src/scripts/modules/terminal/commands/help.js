@@ -15,17 +15,14 @@ const basicModeCommands = [
     'help',
     'whoami',
     'about',
-    'stack',
     'projects',
     'contact',
     'theme',
-    'ghuser',
-    'ghpins',
     'mode',
     'clear'
 ];
 
-const basicModeViewCommands = ['home', 'whoami', 'about', 'stack', 'projects', 'contact'];
+const basicModeViewCommands = ['home', 'about', 'projects', 'contact'];
 
 export function getAutocompleteCommands(baseCommands, views) {
     const isBasic = !isProMode();
@@ -45,11 +42,9 @@ export function showHelp(terminalOutput) {
         appendTerminalMessage(terminalOutput, `
             <div class="cmd-success">
                 <b>> Comandos disponíveis (modo básico):</b><br>
-                <b>whoami/about/stack/contact</b> - Navegação rápida do portfólio<br>
+                <b>home/about/contact</b>  - Navegação rápida do portfólio (whoami = about)<br>
                 <b>projects</b>                  - Carrega projetos do GitHub<br>
-                <b>ghuser &lt;usuario&gt;</b>            - Define usuário do GitHub<br>
-                <b>ghpins &lt;repos&gt;</b>             - Define lista de repositórios fixados<br>
-                <b>theme &lt;nome&gt;</b>              - Troca tema (green/dracula/retro)<br>
+                <b>theme &lt;nome&gt;</b>              - Troca tema (green/dracula/retro/hacker)<br>
                 <b>mode pro</b>                  - Ativa comandos avançados<br>
                 <b>clear</b>                     - Limpa o terminal
             </div>
@@ -61,19 +56,15 @@ export function showHelp(terminalOutput) {
     appendTerminalMessage(terminalOutput, `
         <div class="cmd-success">
             <b>> Comandos disponíveis (modo pro):</b><br>
-            <b>whoami/about/stack/contact</b> - Navegação rápida do portfólio<br>
+            <b>home/about/contact</b>  - Navegação rápida do portfólio (whoami = about)<br>
             <b>projects</b>                  - Carrega projetos do GitHub<br>
             <b>ls</b>                        - Lista arquivos e diretórios do terminal virtual<br>
             <b>cd &lt;dir&gt;</b>                 - Navega entre diretórios (ex.: cd docs)<br>
             <b>cat &lt;arquivo&gt;</b>             - Lê arquivo de texto (ex.: cat docs/about.txt)<br>
             <b>pwd</b>                       - Mostra caminho atual<br>
-            <b>ghuser &lt;usuario&gt;</b>            - Define usuário do GitHub<br>
-            <b>ghpins &lt;repos&gt;</b>             - Define lista de repositórios fixados<br>
-            <b>theme &lt;nome&gt;</b>              - Troca tema (green/dracula/retro)<br>
+            <b>theme &lt;nome&gt;</b>              - Troca tema (green/dracula/retro/hacker)<br>
             <b>mode basic|pro</b>            - Alterna o nível de comandos<br>
             <b>swap-terminal</b>             - Inverte posição do terminal esquerda/direita<br>
-            <b>hackmode</b>                  - Ativa o modo hacker visual<br>
-            <b>matrix</b>                    - Liga/desliga chuva Matrix no fundo<br>
             <b>secret</b>                    - Exibe mensagem oculta<br>
             <b>clear</b>                     - Limpa o terminal
         </div>

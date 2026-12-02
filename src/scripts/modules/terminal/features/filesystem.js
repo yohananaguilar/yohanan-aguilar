@@ -9,7 +9,6 @@ const fileSystemTree = {
         type: 'dir',
         children: {
             about: { type: 'dir', view: 'about' },
-            stack: { type: 'dir', view: 'stack' },
             projects: { type: 'dir', view: 'projects' },
             contact: { type: 'dir', view: 'contact' },
             docs: {

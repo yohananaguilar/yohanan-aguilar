@@ -1,13 +1,12 @@
 /* Efeitos visuais: modos, brilho, scanlines e ajustes de interface. */
 
-/* Modo hacker */
-body.hackmode {
+/* Tema hacker */
+body[data-theme="hacker"] {
     background-color: #09090b;
     color: #e5e7eb;
 }
-body.hackmode .terminal-output { color: #e5e7eb; }
-body.hackmode .prompt { color: #f5f7fa; }
-body.hackmode .btn-cyber { background: #d1d5db; color: #111318; }
+body[data-theme="hacker"] .terminal-output { color: #e5e7eb; }
+body[data-theme="hacker"] .prompt { color: #f5f7fa; }
 
 /* Terminal à direita */
 .os-container.terminal-right { flex-direction: row-reverse; }
