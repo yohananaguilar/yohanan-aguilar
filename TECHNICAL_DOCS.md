@@ -14,6 +14,7 @@ src/
                 router.js
                 state.js
                 views.js
+                projects.js
             terminal/
                 index.js
                 commands/
@@ -77,8 +78,9 @@ Fluxo macro:
 
 - `state.js`: referências de DOM e flag de posição do terminal.
 - `views.js`: catálogo de templates HTML das seções.
+- `projects.js`: projetos selecionados, contexto e links públicos; os cards também funcionam sem a API.
 - `router.js`: troca de views com fade e atualização do breadcrumb.
-- `boot.js`: sequência de logs de inicialização com skip via `Enter`/`Esc`.
+- `boot.js`: sequência de logs com skip via botão, `Enter` ou `Esc`; não bloqueia a entrada quando movimento reduzido está ativado.
 - `effects.js`: decrypt effect nos títulos e render de partículas no canvas.
 
 ## ⌨️ Terminal (`scripts/modules/terminal`)
@@ -101,7 +103,7 @@ Os atalhos clicáveis (`[data-command]`, na barra do terminal e nos botões das 
 - utilitários: `help`, `clear`, `mode`, `theme` (inclui o tema `hacker`)
 - sistema virtual: `ls`, `cd`, `cat`, `pwd`
 - visuais: `swap-terminal`, `secret`
-- GitHub: atualização dinâmica de projetos (`projects`)
+- GitHub: atualização opcional dos dados dos projetos selecionados (`projects`); em falha, os cards locais continuam disponíveis
 
 ### Modos de operação
 
@@ -134,13 +136,15 @@ Responsabilidades principais:
 Regras importantes:
 
 - se há repositórios fixados, eles têm prioridade sobre lista de recentes
+- repositórios fixados aceitam `nome` para o usuário configurado ou `proprietário/nome` para outra conta
 - forks são filtrados para priorizar projetos autorais
 - `404` de repo fixado não derruba a sincronização inteira
+- manter os nomes fixados em `index.html` alinhados ao catálogo em `core/projects.js`
 
 ## 🎨 Efeitos visuais (`core/effects.js` + `styles/modules/effects.css`)
 
 - `applyDecryptEffect()`: animação de "revelação" de títulos com charset randômico.
-- `animateParticles()`: loop de partículas e conexões a 30 fps, pausado durante scroll e com a aba oculta.
+- `animateParticles()`: loop de partículas e conexões a 30 fps, pausado durante scroll e com a aba oculta. Com movimento reduzido, as partículas ficam estáticas e o efeito de título é desativado.
 
 Constantes de ajuste atuais (JS):
 
@@ -179,6 +183,7 @@ navigateToView(key)
 
 ## ✅ Observações de manutenção
 
+- Testes dos projetos e da integração GitHub: `node --experimental-default-type=module --test tests\*.test.mjs`.
 - Ao mover arquivos de `terminal`, revisar imports relativos entre `commands`, `features` e `input`.
 - Ao alterar mensagens do terminal, manter consistência entre modo `basic` e `pro`.
 - Ao ajustar GitHub API, preservar validações e estratégia de fallback/cache.

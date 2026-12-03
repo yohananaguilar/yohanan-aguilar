@@ -8,6 +8,7 @@ const fileSystemTree = {
     root: {
         type: 'dir',
         children: {
+            home: { type: 'dir', view: 'home' },
             about: { type: 'dir', view: 'about' },
             projects: { type: 'dir', view: 'projects' },
             contact: { type: 'dir', view: 'contact' },
@@ -24,7 +25,7 @@ const fileSystemTree = {
                     },
                     'about.txt': {
                         type: 'file',
-                        content: `Yohanan Aguilar\nEspecialista em Cibersegurança e DevSecOps, com foco em automação segura e confiabilidade em produção.`
+                        content: `Yohanan Aguilar\nEstudante de tecnologia com interesse em desenvolvimento de software, automação e segurança digital.`
                     }
                 }
             }

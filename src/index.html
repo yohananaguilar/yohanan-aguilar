@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="github-username" content="yohananaguilar">
-    <meta name="github-pinned-repos" content="algoritmos-e-logica-de-programacao-udemy,projeto-organizacao-de-eventos,projeto-android,devsecops-pathway-python-udemy,javascript-typescript-udemy">
+    <meta name="github-pinned-repos" content="jp4inbr/LogCoach,soccer-robots,yohanan-aguilar,projeto-android">
     <title>SecOS Dashboard | Yohanan Aguilar</title>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/index.css">
@@ -19,6 +19,7 @@
                 <div class="boot-log-line">[INIT] Inicializando ambiente seguro...</div>
             </div>
             <div id="boot-hint" class="boot-hint">Pressione Enter ou Esc para avançar</div>
+            <button type="button" id="boot-skip" class="btn-cyber">Pular introdução</button>
         </div>
     </section>
 
@@ -50,7 +51,7 @@
             
             <div class="terminal-input-line">
                 <span class="prompt">$&gt;</span>
-                <input type="text" id="term-input" autocomplete="off" autofocus>
+                <input type="text" id="term-input" aria-label="Comando do terminal" autocomplete="off">
             </div>
         </aside>
 
@@ -60,7 +61,7 @@
                 <span class="status-online">STATUS: SECURE</span>
             </div>
             
-            <div id="display-screen" class="screen-content">
+            <div id="display-screen" class="screen-content" aria-live="polite">
             </div>
         </main>
 

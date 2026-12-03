@@ -1,5 +1,5 @@
 // Serviço de integração com GitHub API (cache, validação e fallback).
-const CACHE_KEY = 'github-repos-cache-v1';
+const CACHE_KEY = 'github-repos-cache-v2';
 const CACHE_TTL_MS = 1000 * 60 * 30;
 const REQUEST_TIMEOUT_MS = 8000;
 
@@ -20,7 +20,7 @@ function getMetaPinnedRepositories() {
         .split(',')
         .map(item => item.trim())
         .filter(Boolean)
-        .filter(item => /^[A-Za-z0-9._-]+$/.test(item));
+        .filter(item => /^[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)?$/.test(item));
 }
 
 export function getGitHubUsername() {
@@ -70,6 +70,7 @@ function setCachedRepositories(cacheKey, data) {
 function normalizeRepository(repository) {
     return {
         name: repository.name,
+        fullName: repository.full_name,
         description: repository.description || 'Sem descrição informada.',
         htmlUrl: repository.html_url,
         language: repository.language || 'N/A',
@@ -109,8 +110,11 @@ async function fetchPinnedGitHubRepositories(username, pinnedRepositories) {
         return { username, repositories: cached, source: 'pinned' };
     }
 
-    const requests = pinnedRepositories.map(async repositoryName => {
-        const endpoint = `https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repositoryName)}`;
+    const requests = pinnedRepositories.map(async pinnedRepository => {
+        const parts = pinnedRepository.split('/');
+        const owner = parts.length === 2 ? parts[0] : username;
+        const repositoryName = parts.length === 2 ? parts[1] : parts[0];
+        const endpoint = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repositoryName)}`;
         const response = await fetchWithTimeout(endpoint);
 
         if (response.status === 404) {

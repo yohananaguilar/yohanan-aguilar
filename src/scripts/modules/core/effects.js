@@ -1,13 +1,21 @@
 // Efeitos visuais globais: decrypt nos títulos e canvas animado.
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 export function applyDecryptEffect() {
     const charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&";
     
     document.querySelectorAll(".decrypt-effect").forEach(element => {
         element.onmouseover = (event) => {
+            if (reducedMotion.matches) return;
             let progress = 0;
             const targetText = event.target.dataset.value;
             
             const animationInterval = setInterval(() => {
+                if (reducedMotion.matches) {
+                    event.target.innerText = targetText;
+                    clearInterval(animationInterval);
+                    return;
+                }
                 event.target.innerText = event.target.innerText
                     .split("")
                     .map((char, index) => {
@@ -126,7 +134,7 @@ function renderFrame() {
 }
 
 function shouldAnimate() {
-    return !isScrolling && !document.hidden;
+    return !reducedMotion.matches && !isScrolling && !document.hidden;
 }
 
 function scheduleFrame() {
@@ -159,7 +167,21 @@ window.addEventListener('scroll', () => {
 
 document.addEventListener('visibilitychange', scheduleFrame);
 
-scheduleFrame();
+reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) {
+        if (frameRequestId !== null) cancelAnimationFrame(frameRequestId);
+        frameRequestId = null;
+        renderFrame();
+    } else {
+        scheduleFrame();
+    }
+});
+
+if (reducedMotion.matches) {
+    renderFrame();
+} else {
+    scheduleFrame();
+}
 
 window.addEventListener('mousemove', (event) => {
     pointer.x = event.clientX;

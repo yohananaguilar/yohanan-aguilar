@@ -43,5 +43,4 @@ document.addEventListener('click', async (event) => {
     commandHistory.save(command);
     await processCommand(command);
 
-    if (trigger.closest('.quick-actions')) terminalInput.focus();
 });

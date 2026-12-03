@@ -20,6 +20,9 @@ secrets.json
 credentials.json
 service-account*.json
 
+# Certificados pessoais
+/04_Certificados_das_UCs/
+
 # ============================================================
 # Dependências
 # ============================================================

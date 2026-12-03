@@ -3,8 +3,8 @@ export function initBoot(onReady) {
     const bootScreen = document.getElementById('boot-screen');
     const bootLogs = document.getElementById('boot-logs');
     const bootHint = document.getElementById('boot-hint');
+    const bootSkip = document.getElementById('boot-skip');
     const osContainer = document.querySelector('.os-container');
-    const terminalInput = document.getElementById('term-input');
 
     const bootMessages = [
         '[OK] Iniciando kernel SecOS...',
@@ -27,9 +27,9 @@ export function initBoot(onReady) {
         osContainer.classList.add('boot-ready');
         onReady();
 
-        window.setTimeout(() => {
-            terminalInput.focus();
-        }, 250);
+        if (document.activeElement === bootSkip) {
+            document.querySelector('.quick-chip').focus();
+        }
     }
 
     function wait(milliseconds) {
@@ -56,15 +56,24 @@ export function initBoot(onReady) {
         finishBoot();
     }
 
+    function skipBoot() {
+        bootSkipRequested = true;
+        bootHint.textContent = '[SKIP] Inicialização acelerada...';
+        finishBoot();
+    }
+
+    bootSkip.addEventListener('click', skipBoot);
     window.addEventListener('keydown', (event) => {
         if (bootFinished) return;
 
         if (event.key === 'Escape' || event.key === 'Enter') {
-            bootSkipRequested = true;
-            bootHint.textContent = '[SKIP] Inicialização acelerada...';
-            finishBoot();
+            skipBoot();
         }
     });
 
-    startBootSequence();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        finishBoot();
+    } else {
+        startBootSequence();
+    }
 }

@@ -1,106 +1,84 @@
 // Catálogo de templates HTML das views da aplicação.
+import { renderProjectCards } from './projects.js';
+
+export function createProjectsView(repositories = []) {
+    return `
+        <h1 class="view-title decrypt-effect" data-value="Projetos">Projetos</h1>
+        <p class="view-text">Uma seleção de projetos e estudos, com contexto e código disponível no GitHub.</p>
+        <div class="grid">${renderProjectCards(repositories)}</div>
+    `;
+}
+
 export const views = {
     home: `
-        <h1 class="view-title decrypt-effect" data-value="Terminal SecOS">Terminal SecOS</h1>
-        <p class="view-kicker">Estudante • Desenvolvimento de Software • Segurança Digital</p>
+        <p class="view-kicker">Terminal SecOS // Portfólio</p>
+        <h1 class="view-title decrypt-effect" data-value="Yohanan Aguilar">Yohanan Aguilar</h1>
+        <p class="view-text">Estudante de tecnologia interessado em desenvolvimento de software, automação e segurança digital.</p>
         <div class="hero-badges">
-            <span>Desenvolvimento</span>
-            <span>Segurança Digital</span>
             <span>Python</span>
             <span>JavaScript</span>
-            <span>Aprendizado contínuo</span>
+            <span>HTML &amp; CSS</span>
+            <span>Segurança digital</span>
         </div>
 
         <div class="card card-highlight">
-            <h3>> Quem sou eu</h3>
+            <h2>> Aprender construindo</h2>
             <p>
-                Sou <strong>Yohanan Aguilar</strong>, estudante de tecnologia. Gosto de desenvolver
-                aplicações e também me interesso muito por segurança digital. Uso projetos
-                práticos para aprender e evoluir nas duas áreas.
+                Desenvolvo meus conhecimentos em estudos e projetos práticos, incluindo aplicações web
+                e iniciativas acadêmicas em equipe.
             </p>
         </div>
 
         <div class="cta-group">
             <button type="button" class="btn-cyber" data-command="projects">Ver Projetos</button>
+            <button type="button" class="btn-cyber btn-secondary" data-command="about">Sobre mim</button>
             <button type="button" class="btn-cyber btn-secondary" data-command="contact">Contato</button>
             <a class="btn-cyber btn-secondary" href="https://www.linkedin.com/in/yohanan-aguilar-772350277" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a class="btn-cyber btn-secondary" href="https://github.com/yohananaguilar" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
 
-        <p class="view-text view-hint">Explore também pelos atalhos ou digite <span class="highlight">help</span> no terminal.</p>
+        <p class="view-text view-hint">Use os atalhos para navegar ou explore o terminal com <span class="highlight">help</span>.</p>
     `,
 
     about: `
-        <h1 class="view-title decrypt-effect" data-value="Dossiê: Perfil Completo">Dossiê: Perfil Completo</h1>
-        <p class="view-text">Estudante com interesse em desenvolver aplicações e em segurança digital, buscando unir as duas áreas na prática.</p>
-        <p class="view-text">Áreas de interesse: desenvolvimento de aplicações, segurança digital e automação.</p>
-        <p class="view-text">Mantenho aprendizado contínuo e evolução prática por meio de projetos aplicados.</p>
-        <div class="card" style="margin-top: 20px;">
-            <h3>Status Atual</h3>
-            <p style="color: var(--text-muted); margin-top: 10px;">> Estudante em evolução contínua</p>
-            <p style="color: var(--text-muted); margin-top: 5px;">> Foco em desenvolvimento de software e segurança</p>
-            <p style="color: var(--text-muted); margin-top: 5px;">> Projetos práticos para aprender na prática</p>
+        <h1 class="view-title decrypt-effect" data-value="Sobre mim">Sobre mim</h1>
+        <p class="view-text">Sou Yohanan Aguilar, estudante de tecnologia interessado em desenvolvimento de software, automação e segurança digital.</p>
+        <p class="view-text">Meus projetos incluem estudos de programação, aplicações web e uma iniciativa acadêmica de robótica em equipe.</p>
+        <h2 class="view-subtitle">Formação</h2>
+        <div class="card">
+            <h3>Centro Universitário UNA</h3>
+            <p>Unidades curriculares concluídas incluem análise de dados e big data, inteligência artificial, sistemas computacionais e organização de computadores e sistemas operacionais.</p>
         </div>
-        <h2 class="view-subtitle">Arsenal Tecnológico</h2>
-        <p class="view-text">Conjunto de ferramentas para automação, defesa e entrega segura.</p>
+        <h2 class="view-subtitle">Tecnologias nos projetos e estudos</h2>
+        <p class="view-text">Tecnologias presentes nos repositórios destacados, sem indicação de nível de domínio.</p>
         <div class="grid">
             <div class="card">
-                <h3>Security & Pentest</h3>
-                <span class="tech-tag">Burp Suite</span>
-                <span class="tech-tag">OWASP ZAP</span>
-                <span class="tech-tag">Nmap</span>
-                <span class="tech-tag">Metasploit</span>
-            </div>
-            <div class="card">
-                <h3>Cloud & DevOps</h3>
-                <span class="tech-tag">Docker</span>
-                <span class="tech-tag">Kubernetes</span>
-                <span class="tech-tag">AWS / Azure</span>
-                <span class="tech-tag">GitHub Actions</span>
-            </div>
-            <div class="card">
-                <h3>Linguagens</h3>
-                <span class="tech-tag">Python</span>
+                <h3>Desenvolvimento web</h3>
+                <span class="tech-tag">HTML</span>
+                <span class="tech-tag">CSS</span>
                 <span class="tech-tag">JavaScript</span>
             </div>
+            <div class="card">
+                <h3>Programação e robótica</h3>
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">C++</span>
+                <span class="tech-tag">ESP32</span>
+            </div>
         </div>
-        <div class="card" style="margin-top: 20px;">
-            <h3>Certificações & Treinamentos</h3>
-            <p style="color: var(--text-muted); margin-top: 10px;">> [Exemplo: CompTIA Security+]</p>
-            <p style="color: var(--text-muted); margin-top: 5px;">> [Exemplo: AWS Certified Security - Specialty]</p>
-        </div>
+        <button type="button" class="btn-cyber" data-command="projects">Conhecer projetos</button>
     `,
 
-    projects: `
-        <h1 class="view-title decrypt-effect" data-value="Arquivos: Projetos">Arquivos: Projetos</h1>
-        <p class="view-text">Exemplos de projetos e arquiteturas aplicados em cenários reais e de laboratório.</p>
-        <div class="grid">
-            <div class="card">
-                <h3>WAF Autogerenciado</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem;">Firewall de aplicação web em Python para inspeção e bloqueio de tráfego malicioso em tempo real (SQLi/XSS).</p>
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">Redes</span>
-                <a href="#" class="btn-cyber" style="padding: 8px 15px; font-size: 0.8rem; margin-top: 15px;">Ver Código Fonte</a>
-            </div>
-            <div class="card">
-                <h3>Pipeline DevSecOps</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem;">Esteira CI/CD no GitHub Actions com análise estática (SAST), varredura de imagens e gates de segurança.</p>
-                <span class="tech-tag">CI/CD</span>
-                <span class="tech-tag">SAST</span>
-                <a href="#" class="btn-cyber" style="padding: 8px 15px; font-size: 0.8rem; margin-top: 15px;">Ver Arquitetura</a>
-            </div>
-        </div>
-    `,
+    projects: createProjectsView(),
 
     contact: `
-        <h1 class="view-title decrypt-effect" data-value="Estabelecer Conexão">Estabelecer Conexão</h1>
-        <p class="view-text">Canais disponíveis para consultoria, auditoria e colaboração técnica.</p>
+        <h1 class="view-title decrypt-effect" data-value="Contato">Contato</h1>
+        <p class="view-text">Entre em contato ou acompanhe meus projetos pelos canais abaixo.</p>
         <div class="card">
-            <p><strong>Email:</strong> sec-admin@seudominio.com</p>
-            <p style="margin-top:10px;"><strong>LinkedIn:</strong> https://www.linkedin.com/in/yohanan-aguilar-772350277</p>
-            <p style="margin-top:10px;"><strong>GitHub:</strong> github.com/yohananaguilar</p>
-            <br>
-            <a href="mailto:sec-admin@seudominio.com" class="btn-cyber">INICIAR TRANSMISSÃO</a>
+            <p>E-mail: <a class="contact-link" href="mailto:yohan007aguilar@gmail.com">yohan007aguilar@gmail.com</a></p>
+            <div class="cta-group">
+                <a href="https://www.linkedin.com/in/yohanan-aguilar-772350277" target="_blank" rel="noopener noreferrer" class="btn-cyber">LinkedIn</a>
+                <a href="https://github.com/yohananaguilar" target="_blank" rel="noopener noreferrer" class="btn-cyber btn-secondary">GitHub</a>
+            </div>
         </div>
     `
 };
