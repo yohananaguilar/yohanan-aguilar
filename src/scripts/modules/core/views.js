@@ -36,6 +36,7 @@ export const views = {
             <button type="button" class="btn-cyber btn-secondary" data-command="contact">Contato</button>
             <a class="btn-cyber btn-secondary" href="${profile.linkedinUrl}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a class="btn-cyber btn-secondary" href="${profile.githubUrl}" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn-cyber btn-secondary" href="${profile.resumeUrl}" download>Currículo (PDF)</a>
         </div>
 
         <p class="view-text view-hint">Use os atalhos para navegar ou explore o terminal com <span class="highlight">help</span>.</p>
@@ -79,6 +80,7 @@ export const views = {
             <div class="cta-group">
                 <a href="${profile.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="btn-cyber">LinkedIn</a>
                 <a href="${profile.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn-cyber btn-secondary">GitHub</a>
+                <a href="${profile.resumeUrl}" download class="btn-cyber btn-secondary">Currículo (PDF)</a>
             </div>
         </div>
     `

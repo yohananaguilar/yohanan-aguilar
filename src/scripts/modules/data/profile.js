@@ -4,7 +4,9 @@ export const profile = {
     email: 'yohan007aguilar@gmail.com',
     githubUsername: 'yohananaguilar',
     githubUrl: 'https://github.com/yohananaguilar',
-    linkedinUrl: 'https://www.linkedin.com/in/yohanan-aguilar-772350277'
+    linkedinUrl: 'https://www.linkedin.com/in/yohanan-aguilar-772350277',
+    // Relativo a src/index.html; o PDF fica em src/assets/.
+    resumeUrl: 'assets/curriculo-yohanan-aguilar.pdf'
 };
 
 export const projects = [
