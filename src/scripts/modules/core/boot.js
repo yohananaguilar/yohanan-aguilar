@@ -43,13 +43,13 @@ export function initBoot(onReady) {
             // Interrupção cooperativa para permitir pulo imediato durante a animação.
             if (bootSkipRequested) break;
 
-            bootLogs.innerHTML += `<div class="boot-log-line">${message}</div>`;
+            bootLogs.insertAdjacentHTML('beforeend', `<div class="boot-log-line">${message}</div>`);
             bootLogs.scrollTop = bootLogs.scrollHeight;
             await wait(350);
         }
 
         if (!bootSkipRequested) {
-            bootLogs.innerHTML += '<div class="boot-log-line boot-log-final">[READY] Sistema pronto.</div>';
+            bootLogs.insertAdjacentHTML('beforeend', '<div class="boot-log-line boot-log-final">[READY] Sistema pronto.</div>');
             await wait(450);
         }
 

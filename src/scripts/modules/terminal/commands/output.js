@@ -10,11 +10,12 @@ const secretArt = `
 `;
 
 export function showSecret(terminalOutput) {
-    terminalOutput.innerHTML += `<div class="cmd-success"><pre>${secretArt}</pre></div>`;
+    appendTerminalMessage(terminalOutput, `<div class="cmd-success"><pre>${secretArt}</pre></div>`);
 }
 
+// insertAdjacentHTML evita reserializar (e recriar) todo o histórico a cada mensagem.
 export function appendTerminalMessage(terminalOutput, content) {
-    terminalOutput.innerHTML += content;
+    terminalOutput.insertAdjacentHTML('beforeend', content);
 }
 
 export function appendErrorMessage(terminalOutput, message) {

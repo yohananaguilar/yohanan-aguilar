@@ -35,7 +35,7 @@ export function handleAutocomplete(terminalInput, terminalOutput, availableComma
             return;
         }
 
-        terminalOutput.innerHTML += `<div class="sys-msg">Sugestões: ${matches.join('  ')}</div>`;
+        terminalOutput.insertAdjacentHTML('beforeend', `<div class="sys-msg">Sugestões: ${matches.join('  ')}</div>`);
         terminalOutput.scrollTop = terminalOutput.scrollHeight;
     }
 }
