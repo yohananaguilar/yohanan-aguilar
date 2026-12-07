@@ -2,35 +2,27 @@
 
 Portfólio web interativo estilo terminal, focado em Engenharia de Software e DevSecOps.
 
-## Estrutura atual
+## Como executar
 
-```text
-src/
-	index.html
-	scripts/
-		app.js
-		modules/
-			core/
-				boot.js
-				effects.js
-				router.js
-				state.js
-			terminal/
-				index.js
-				commands.js
-				history.js
-				autocomplete.js
-				mode.js
-			services/
-				github.js
-	styles/
-		index.css
-		modules/
-			base.css
-			main.css
-			terminal.css
-			effects.css
+O projeto é estático (ES Modules), sem etapa de build. Sirva a pasta `src` com qualquer servidor HTTP local, por exemplo:
+
+```bash
+python -m http.server 8000 --directory src
 ```
+
+Depois acesse http://localhost:8000.
+
+## Testes
+
+Requer Node.js 20 ou superior.
+
+```bash
+npm test
+```
+
+## Estrutura
+
+A árvore completa de pastas e o funcionamento de cada módulo estão em [TECHNICAL_DOCS.md](TECHNICAL_DOCS.md).
 
 ## Organização por responsabilidade
 
