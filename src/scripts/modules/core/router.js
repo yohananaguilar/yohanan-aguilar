@@ -9,11 +9,6 @@ const BASE_TITLE = 'Yohanan Aguilar | Portfólio SecOS';
 
 let currentView = null;
 let transitionTimer = null;
-let navigationVersion = 0;
-
-export function isCurrentView(viewKey, version) {
-    return currentView === viewKey && navigationVersion === version;
-}
 
 export function getCurrentView() {
     return currentView;
@@ -38,7 +33,6 @@ export function navigateToView(viewKey, viewTemplate = views[viewKey]) {
     if (!viewTemplate) return;
 
     currentView = viewKey;
-    navigationVersion += 1;
     syncLocation(viewKey);
     clearTimeout(transitionTimer);
     mainDisplay.style.opacity = 0;
@@ -63,5 +57,4 @@ export function navigateToView(viewKey, viewTemplate = views[viewKey]) {
             heading.focus({ preventScroll: true });
         }
     }, 200);
-    return navigationVersion;
 }

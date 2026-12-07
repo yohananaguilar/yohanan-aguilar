@@ -9,13 +9,8 @@ function escapeHtml(value) {
         .replaceAll("'", '&#039;');
 }
 
-export function renderProjectCards(repositories = []) {
+export function renderProjectCards() {
     return projects.map(project => {
-        const fullName = `${project.owner}/${project.name}`.toLowerCase();
-        const repository = repositories.find(item => item.fullName.toLowerCase() === fullName);
-        const updated = repository
-            ? `<p class="project-updated">Atualizado no GitHub: ${escapeHtml(new Date(repository.updatedAt).toLocaleDateString('pt-BR'))}</p>`
-            : '';
         const tags = project.technologies.map(technology => `<span class="tech-tag">${escapeHtml(technology)}</span>`).join('');
 
         return `
@@ -25,7 +20,6 @@ export function renderProjectCards(repositories = []) {
                 <p>${escapeHtml(project.description)}</p>
                 <p class="project-detail">${escapeHtml(project.detail)}</p>
                 <div>${tags}</div>
-                ${updated}
                 <div class="cta-group project-links">
                     <a href="https://github.com/${project.owner}/${project.name}" target="_blank" rel="noopener noreferrer" class="btn-cyber btn-secondary">Ver código no GitHub</a>
                     ${project.demoUrl ? `<a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" class="btn-cyber">Acessar aplicação</a>` : ''}

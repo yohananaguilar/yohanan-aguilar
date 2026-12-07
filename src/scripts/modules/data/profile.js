@@ -33,7 +33,7 @@ export const projects = [
         title: 'Portfólio SecOS',
         context: 'Projeto web',
         description: 'Portfólio interativo com interface de terminal e navegação por comandos ou atalhos.',
-        detail: 'O projeto utiliza módulos JavaScript, temas e integração com a API do GitHub.',
+        detail: 'O projeto utiliza módulos JavaScript, temas, roteamento por URL e testes automatizados.',
         technologies: ['JavaScript', 'HTML', 'CSS']
     },
     {

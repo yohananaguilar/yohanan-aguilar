@@ -110,8 +110,7 @@
     font-size: 0.8rem;
     margin-bottom: 10px;
 }
-.project-detail, .project-updated { margin-top: 12px; }
-.project-updated { font-size: 0.8rem; }
+.project-detail { margin-top: 12px; }
 
 .contact-link {
     color: var(--neon-blue);

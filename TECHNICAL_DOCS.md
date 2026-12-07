@@ -20,20 +20,16 @@ src/
             terminal/
                 index.js
                 commands/
-                    github.js
                     help.js
                     index.js
                     output.js
                 features/
                     filesystem.js
                     mode.js
-                    projects.js
                     theme.js
                 input/
                     autocomplete.js
                     history.js
-            services/
-                github.js
     styles/
         index.css
         modules/
@@ -80,14 +76,14 @@ Fluxo macro:
 
 - `state.js`: referências de DOM e flag de posição do terminal.
 - `views.js`: catálogo de templates HTML das seções.
-- `projects.js`: renderiza os cards a partir de `data/profile.js`; os cards também funcionam sem a API.
+- `projects.js`: renderiza os cards de projeto a partir de `data/profile.js`.
 - `router.js`: troca de views com fade, atualização do breadcrumb e rota na URL (`#/<view>`). `navigateToView` cria uma entrada no histórico (ou substitui a entrada quando a URL ainda não tem rota válida); o botão voltar/avançar dispara `hashchange`, tratado em `terminal/index.js`, que reabre a seção sem nova entrada. O `document.title` acompanha a seção.
+- `boot.js`: sequência de logs com skip via botão, `Enter` ou `Esc`; aparece só na primeira visita da sessão (`sessionStorage`, chave `boot-seen`) e não bloqueia a entrada quando movimento reduzido está ativado.
+- `effects.js`: decrypt effect nos títulos e render de partículas no canvas.
 
 ## 🗃️ Dados (`scripts/modules/data`)
 
-- `profile.js`: fonte única de nome, e-mail, links (GitHub e LinkedIn) e do catálogo de projetos. Views, cards, arquivos virtuais e o serviço do GitHub leem daqui; para atualizar contatos ou projetos, edite apenas este arquivo.
-- `boot.js`: sequência de logs com skip via botão, `Enter` ou `Esc`; aparece só na primeira visita da sessão (`sessionStorage`, chave `boot-seen`) e não bloqueia a entrada quando movimento reduzido está ativado.
-- `effects.js`: decrypt effect nos títulos e render de partículas no canvas.
+- `profile.js`: fonte única de nome, e-mail, links (GitHub e LinkedIn) e do catálogo de projetos. Views, cards e arquivos virtuais leem daqui; para atualizar contatos ou projetos, edite apenas este arquivo. O site é 100% estático e não consulta APIs externas.
 
 ## ⌨️ Terminal (`scripts/modules/terminal`)
 
@@ -110,7 +106,6 @@ Os atalhos clicáveis (`[data-command]`, na barra do terminal e nos botões das 
 - utilitários: `help`, `clear`, `mode`, `theme` (inclui o tema `hacker`)
 - sistema virtual: `ls`, `cd`, `cat`, `pwd`
 - visuais: `swap-terminal`, `secret`
-- GitHub: atualização opcional dos dados dos projetos selecionados (`projects`); em falha, os cards locais continuam disponíveis
 
 ### Modos de operação
 
@@ -129,20 +124,6 @@ Os atalhos clicáveis (`[data-command]`, na barra do terminal e nos botões das 
 - `.` e `..`
 - proteção de raiz (não sobe acima de `/root`)
 - sincronização do breadcrumb sem navegação forçada (`syncVirtualPath`)
-
-## 🌐 Serviço GitHub (`scripts/modules/services/github.js`)
-
-Responsabilidades principais:
-
-- resolver usuário alvo e repositórios (`owner/name` de cada projeto) a partir de `data/profile.js`
-- buscar dados da API com timeout e tratamento de erro
-- cache em `sessionStorage` com TTL
-
-Regras importantes:
-
-- se há projetos no catálogo, eles têm prioridade sobre lista de recentes
-- forks são filtrados para priorizar projetos autorais
-- `404` de repo fixado não derruba a sincronização inteira
 
 ## 🎨 Efeitos visuais (`core/effects.js` + `styles/modules/effects.css`)
 
@@ -171,7 +152,7 @@ app.js -> initBoot(...) -> rota da URL (padrão: home) -> navigateToView / openS
 ```text
 keydown Enter -> processCommand(raw)
 -> parse command + args
--> execute handler (view/system/github/etc)
+-> execute handler (seção/sistema virtual/etc)
 -> update terminal output + scroll
 ```
 
@@ -186,7 +167,6 @@ navigateToView(key)
 
 ## ✅ Observações de manutenção
 
-- Testes dos projetos e da integração GitHub: `node --experimental-default-type=module --test tests\*.test.mjs`.
+- Testes: `npm test` (`node --test`); o helper `tests/helpers/fake-dom.mjs` simula o DOM mínimo para importar os módulos do terminal.
 - Ao mover arquivos de `terminal`, revisar imports relativos entre `commands`, `features` e `input`.
 - Ao alterar mensagens do terminal, manter consistência entre modo `basic` e `pro`.
-- Ao ajustar GitHub API, preservar validações e estratégia de fallback/cache.

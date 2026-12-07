@@ -14,18 +14,6 @@ test('projetos locais permanecem disponíveis sem dados da API', () => {
     assert.doesNotMatch(view, /Estudos de Python/);
     assert.doesNotMatch(view, /href="#"/);
     assert.doesNotMatch(view, /WAF Autogerenciado/);
-});
-
-test('dados do GitHub enriquecem somente os projetos selecionados', () => {
-    const view = createProjectsView([
-        { fullName: 'outro/LogCoach', updatedAt: '2026-02-15T12:00:00Z' },
-        { fullName: 'JP4INBR/logcoach', updatedAt: '2026-01-15T12:00:00Z' },
-        { fullName: 'outro/nao-selecionado', updatedAt: '2026-01-15T12:00:00Z' }
-    ]);
-
-    assert.equal((view.match(/Atualizado no GitHub/g) || []).length, 1);
-    assert.match(view, /15\/01\/2026/);
-    assert.doesNotMatch(view, /15\/02\/2026/);
-    assert.doesNotMatch(view, /nao-selecionado/);
+    assert.doesNotMatch(view, /Atualizado no GitHub/);
     assert.match(view, /História do Android/);
 });

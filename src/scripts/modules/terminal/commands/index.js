@@ -25,17 +25,11 @@ import {
     escapeHtml,
     showSecret
 } from './output.js';
-import { loadProjectsFromGitHub } from './github.js';
 
 initTerminalFileSystem();
 
 // Abre uma seção mantendo o diretório virtual em sincronia; usado por comandos, atalhos e pela URL.
-export async function openSection(viewKey) {
-    if (viewKey === 'projects') {
-        await loadProjectsFromGitHub(terminalOutput, syncVirtualPath, navigateToView);
-        return;
-    }
-
+export function openSection(viewKey) {
     syncVirtualPath(`/root/${viewKey}`);
     navigateToView(viewKey);
 }
@@ -78,7 +72,7 @@ function appendResult(result, { successClass = false } = {}) {
 const sectionDescriptions = {
     home: 'Abre a página inicial',
     about: 'Sobre mim, formação e tecnologias',
-    projects: 'Lista os projetos (atualiza dados pelo GitHub)',
+    projects: 'Lista os projetos e estudos',
     contact: 'E-mail e redes'
 };
 
@@ -87,11 +81,9 @@ const sectionCommands = Object.keys(views).map(viewKey => ({
     aliases: viewKey === 'about' ? ['whoami'] : [],
     description: sectionDescriptions[viewKey] ?? `Abre a seção ${viewKey}`,
     basic: true,
-    run: async () => {
-        if (viewKey !== 'projects') {
-            appendSuccessMessage(terminalOutput, `Carregando seção ${viewKey}...`);
-        }
-        await openSection(viewKey);
+    run: () => {
+        appendSuccessMessage(terminalOutput, `Carregando seção ${viewKey}...`);
+        openSection(viewKey);
     }
 }));
 

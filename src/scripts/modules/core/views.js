@@ -2,11 +2,11 @@
 import { renderProjectCards } from './projects.js';
 import { profile } from '../data/profile.js';
 
-export function createProjectsView(repositories = []) {
+export function createProjectsView() {
     return `
         <h1 class="view-title decrypt-effect" data-value="Projetos">Projetos</h1>
         <p class="view-text">Uma seleção de projetos e estudos, com contexto e código disponível no GitHub.</p>
-        <div class="grid">${renderProjectCards(repositories)}</div>
+        <div class="grid">${renderProjectCards()}</div>
     `;
 }
 
