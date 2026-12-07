@@ -26,6 +26,12 @@ terminalInput.addEventListener('keydown', async (event) => {
         return;
     }
 
+    if (event.ctrlKey && event.key.toLowerCase() === 'l') {
+        event.preventDefault();
+        terminalOutput.innerHTML = '';
+        return;
+    }
+
     if (event.key === 'Enter') {
         const command = terminalInput.value.trim();
         terminalInput.value = '';
@@ -44,6 +50,13 @@ document.addEventListener('click', async (event) => {
     commandHistory.save(command);
     await processCommand(command);
 
+});
+
+// Clique em área vazia do terminal devolve o foco ao input, sem atrapalhar seleção de texto nem controles.
+terminalOutput.closest('.sidebar-terminal').addEventListener('click', (event) => {
+    if (event.target.closest('button, a, input')) return;
+    if (window.getSelection().toString() !== '') return;
+    terminalInput.focus();
 });
 
 // Botão voltar/avançar e edição manual da URL: abre a seção correspondente sem criar nova entrada no histórico.

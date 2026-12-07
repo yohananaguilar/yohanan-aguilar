@@ -97,6 +97,7 @@ Fluxo macro:
 
 - `Tab` → autocomplete de comandos e de argumentos (`input/autocomplete.js`): `theme dr`, `mode p`, `cd do` e `cat docs/a`. As sugestões de cada comando vêm do campo `completions` do registro; `cd`/`cat` usam `listPathCompletions` (`features/filesystem.js`)
 - `ArrowUp/ArrowDown` → histórico (`input/history.js`)
+- `Ctrl+L` → limpa a saída do terminal; clicar em área livre do painel devolve o foco ao input
 - `Enter` → execução (`commands/index.js`)
 
 Os atalhos clicáveis (`[data-command]`, na barra do terminal e nos botões das views) são tratados por um listener de clique delegado; a barra inclui `[home]` para retornar à página inicial.
