@@ -1,7 +1,8 @@
-// Autocomplete de comandos com TAB e sugestão de prefixo comum.
-function getMatches(currentValue, availableCommands) {
-    if (!currentValue) return [];
-    return availableCommands.filter(command => command.startsWith(currentValue));
+// Autocomplete com TAB: nomes de comandos, argumentos e prefixo comum.
+import { appendTerminalMessage, escapeHtml } from '../commands/output.js';
+
+function startsWithIgnoreCase(text, prefix) {
+    return text.toLowerCase().startsWith(prefix.toLowerCase());
 }
 
 function getCommonPrefix(words) {
@@ -18,24 +19,52 @@ function getCommonPrefix(words) {
     return prefix;
 }
 
-export function handleAutocomplete(terminalInput, terminalOutput, availableCommands) {
-    const rawValue = terminalInput.value;
-    const currentValue = rawValue.trim().toLowerCase();
-    const matches = getMatches(currentValue, availableCommands);
+// Calcula o novo valor do input e as sugestões a listar, sem tocar no DOM.
+export function resolveCompletion(rawValue, availableCommands, getArgumentCompletions = () => []) {
+    const value = rawValue.trimStart();
+    if (!value) return { value: rawValue, suggestions: [] };
 
-    if (matches.length === 1) {
-        terminalInput.value = matches[0];
-        return;
+    const separatorIndex = value.search(/\s/);
+    let prefix;
+    let candidates;
+    let buildValue;
+    let displayOffset = 0;
+
+    if (separatorIndex === -1) {
+        prefix = value;
+        candidates = availableCommands.filter(command => startsWithIgnoreCase(command, prefix));
+        buildValue = candidate => candidate;
+    } else {
+        const commandName = value.slice(0, separatorIndex).toLowerCase();
+        prefix = value.slice(separatorIndex).trimStart();
+        candidates = getArgumentCompletions(commandName, prefix)
+            .filter(candidate => startsWithIgnoreCase(candidate, prefix));
+        buildValue = candidate => `${commandName} ${candidate}`;
+        // Em caminhos, lista só o último segmento de cada sugestão.
+        displayOffset = prefix.lastIndexOf('/') + 1;
     }
 
-    if (matches.length > 1) {
-        const commonPrefix = getCommonPrefix(matches);
-        if (commonPrefix.length > currentValue.length) {
-            terminalInput.value = commonPrefix;
-            return;
-        }
+    if (candidates.length === 0) return { value: rawValue, suggestions: [] };
+    if (candidates.length === 1) return { value: buildValue(candidates[0]), suggestions: [] };
 
-        terminalOutput.insertAdjacentHTML('beforeend', `<div class="sys-msg">Sugestões: ${matches.join('  ')}</div>`);
+    const commonPrefix = getCommonPrefix(candidates);
+    if (commonPrefix.length > prefix.length) {
+        return { value: buildValue(commonPrefix), suggestions: [] };
+    }
+
+    return {
+        value: rawValue,
+        suggestions: candidates.map(candidate => candidate.slice(displayOffset))
+    };
+}
+
+export function handleAutocomplete(terminalInput, terminalOutput, availableCommands, getArgumentCompletions) {
+    const result = resolveCompletion(terminalInput.value, availableCommands, getArgumentCompletions);
+    terminalInput.value = result.value;
+
+    if (result.suggestions.length > 0) {
+        const list = result.suggestions.map(escapeHtml).join('  ');
+        appendTerminalMessage(terminalOutput, `<div class="sys-msg">Sugestões: ${list}</div>`);
         terminalOutput.scrollTop = terminalOutput.scrollHeight;
     }
 }

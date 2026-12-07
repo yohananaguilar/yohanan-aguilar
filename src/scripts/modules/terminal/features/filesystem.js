@@ -150,6 +150,21 @@ export function changeDirectory(pathInput, options = {}) {
     };
 }
 
+// Sugestões de caminho para o autocomplete de cd/cat, relativas ao diretório atual ou absolutas.
+export function listPathCompletions(pathPrefix, { dirsOnly = false } = {}) {
+    const separatorIndex = pathPrefix.lastIndexOf('/');
+    const directoryPart = pathPrefix.slice(0, separatorIndex + 1);
+    const namePrefix = pathPrefix.slice(separatorIndex + 1).toLowerCase();
+
+    const directory = getNodeFromSegments(resolvePathSegments(directoryPart || '.'));
+    if (!directory || directory.type !== 'dir') return [];
+
+    return Object.entries(directory.children ?? {})
+        .filter(([name, node]) => name.toLowerCase().startsWith(namePrefix) && (!dirsOnly || node.type === 'dir'))
+        .map(([name, node]) => `${directoryPart}${name}${node.type === 'dir' ? '/' : ''}`)
+        .sort();
+}
+
 export function syncVirtualPath(pathInput) {
     // Sincroniza breadcrumb sem disparar navegação de view (uso interno por comandos).
     const resolvedSegments = resolvePathSegments(pathInput);

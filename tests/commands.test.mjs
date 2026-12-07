@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { installFakeDom } from './helpers/fake-dom.mjs';
 
 const dom = installFakeDom();
-const { processCommand, getAutocompleteCommands } = await import('../src/scripts/modules/terminal/commands/index.js');
+const { processCommand, getAutocompleteCommands, getArgumentCompletions } = await import('../src/scripts/modules/terminal/commands/index.js');
 
 async function run(command) {
     dom.reset();
@@ -54,6 +54,20 @@ test('comandos do sistema de arquivos virtual', async () => {
     assert.match(await run('cat about.txt'), /Estudante de tecnologia/);
     assert.match(await run('cd ../..'), /Diretório atual: \/root/);
     assert.match(await run('cd inexistente'), /diretório inexistente/);
+});
+
+test('autocomplete de argumentos respeita o modo e navega pelo diretório virtual', async () => {
+    localStorage.setItem('terminal-mode', 'basic');
+    assert.deepEqual(getArgumentCompletions('cd', ''), []);
+    assert.deepEqual(getArgumentCompletions('theme', ''), ['green', 'dracula', 'retro', 'hacker', 'list']);
+
+    localStorage.setItem('terminal-mode', 'pro');
+    await run('cd /root');
+    assert.deepEqual(getArgumentCompletions('cd', 'd'), ['docs/']);
+    assert.deepEqual(getArgumentCompletions('cd', 'docs/'), []);
+    assert.deepEqual(getArgumentCompletions('cat', 'docs/c'), ['docs/cloud-security.txt']);
+    assert.deepEqual(getArgumentCompletions('cat', '/root/docs/a'), ['/root/docs/about.txt']);
+    assert.deepEqual(getArgumentCompletions('cat', 'nada/'), []);
 });
 
 test('clear limpa a saída do terminal', async () => {

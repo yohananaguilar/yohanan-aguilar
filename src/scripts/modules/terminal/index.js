@@ -3,7 +3,7 @@ import {
     terminalInput,
     terminalOutput
 } from '../core/state.js';
-import { processCommand, getAutocompleteCommands, openSection } from './commands/index.js';
+import { processCommand, getAutocompleteCommands, getArgumentCompletions, openSection } from './commands/index.js';
 import { getCurrentView, getRouteFromLocation } from '../core/router.js';
 import { createCommandHistory } from './input/history.js';
 import { handleAutocomplete } from './input/autocomplete.js';
@@ -16,7 +16,7 @@ initTheme();
 terminalInput.addEventListener('keydown', async (event) => {
     if (event.key === 'Tab') {
         event.preventDefault();
-        handleAutocomplete(terminalInput, terminalOutput, getAutocompleteCommands());
+        handleAutocomplete(terminalInput, terminalOutput, getAutocompleteCommands(), getArgumentCompletions);
         return;
     }
 

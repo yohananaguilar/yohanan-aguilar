@@ -12,10 +12,11 @@ import {
     changeDirectory,
     readVirtualFile,
     printWorkingDirectory,
-    syncVirtualPath
+    syncVirtualPath,
+    listPathCompletions
 } from '../features/filesystem.js';
 import { applyTheme, getCurrentTheme, listThemes } from '../features/theme.js';
-import { isProMode } from '../features/mode.js';
+import { isProMode, listTerminalModes } from '../features/mode.js';
 import { showHelp, handleModeCommand } from './help.js';
 import {
     appendTerminalMessage,
@@ -96,6 +97,7 @@ const sectionCommands = Object.keys(views).map(viewKey => ({
 
 // Fonte única de comandos: execução, ajuda e autocomplete leem desta lista.
 // `basic: true` marca os comandos listados no modo básico; os demais aparecem só no modo pro.
+// `completions(prefixo)` (opcional) devolve sugestões de argumento para o autocomplete.
 const commandRegistry = [
     {
         name: 'help',
@@ -113,12 +115,14 @@ const commandRegistry = [
         name: 'cd',
         usage: 'cd <dir>',
         description: 'Navega entre diretórios (ex.: cd docs)',
+        completions: prefix => listPathCompletions(prefix, { dirsOnly: true }),
         run: argument => appendResult(changeDirectory(argument || '/root'), { successClass: true })
     },
     {
         name: 'cat',
         usage: 'cat <arquivo>',
         description: 'Lê arquivo de texto (ex.: cat docs/about.txt)',
+        completions: prefix => listPathCompletions(prefix),
         run: argument => appendResult(readVirtualFile(argument))
     },
     {
@@ -131,6 +135,7 @@ const commandRegistry = [
         usage: 'theme <nome>',
         description: `Troca o tema (${listThemes().join('/')})`,
         basic: true,
+        completions: () => [...listThemes(), 'list'],
         run: argument => handleThemeCommand(argument.toLowerCase())
     },
     {
@@ -138,6 +143,7 @@ const commandRegistry = [
         usage: 'mode basic|pro',
         description: 'Alterna o nível de comandos',
         basic: true,
+        completions: () => [...listTerminalModes(), 'list'],
         run: argument => handleModeCommand(terminalOutput, argument)
     },
     {
@@ -175,6 +181,12 @@ export function getAutocompleteCommands() {
     return listCommands()
         .flatMap(command => [command.name, ...(command.aliases ?? [])])
         .sort();
+}
+
+export function getArgumentCompletions(commandName, prefix) {
+    const entry = commandLookup.get(commandName);
+    if (!entry?.completions || !(entry.basic || isProMode())) return [];
+    return entry.completions(prefix);
 }
 
 export async function processCommand(rawCommand) {
