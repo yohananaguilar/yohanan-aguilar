@@ -19,7 +19,9 @@ export const projects = [
         description: 'Aplicação que analisa logs de combate de World of Warcraft e apresenta diagnósticos em português.',
         detail: 'O projeto combina interface web, API e análise de dados do Warcraft Logs.',
         technologies: ['React', 'Python', 'FastAPI'],
-        demoUrl: 'https://logcoach.vercel.app/'
+        demoUrl: 'https://logcoach.vercel.app/',
+        image: 'assets/projects/logcoach.jpg',
+        imageAlt: 'Página inicial do LogCoach com o campo para colar o link do relatório do Warcraft Logs'
     },
     {
         owner: profile.githubUsername,

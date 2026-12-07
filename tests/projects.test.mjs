@@ -20,18 +20,24 @@ test('projetos locais permanecem disponíveis', () => {
 });
 
 test('cards exibem a captura de tela apenas quando o projeto define uma imagem', () => {
-    const [firstProject] = projects;
-    assert.doesNotMatch(createProjectsView(), /project-image/);
+    const countImages = () => (createProjectsView().match(/class="project-image"/g) || []).length;
+    const withoutImage = projects.find(project => !project.image);
+    const before = countImages();
 
-    firstProject.image = 'assets/projects/logcoach.png';
-    firstProject.imageAlt = 'Tela inicial do <LogCoach>';
+    withoutImage.image = 'assets/projects/exemplo.png';
+    withoutImage.imageAlt = 'Tela inicial do <Exemplo>';
     try {
         const view = createProjectsView();
-        assert.equal((view.match(/class="project-image"/g) || []).length, 1);
-        assert.match(view, /src="assets\/projects\/logcoach\.png"/);
-        assert.match(view, /alt="Tela inicial do &lt;LogCoach&gt;"/);
+        assert.equal(countImages(), before + 1);
+        assert.match(view, /src="assets\/projects\/exemplo\.png"/);
+        assert.match(view, /alt="Tela inicial do &lt;Exemplo&gt;"/);
     } finally {
-        delete firstProject.image;
-        delete firstProject.imageAlt;
+        delete withoutImage.image;
+        delete withoutImage.imageAlt;
     }
+    assert.equal(countImages(), before);
+});
+
+test('o card do LogCoach usa a captura de tela do repositório', () => {
+    assert.match(createProjectsView(), /src="assets\/projects\/logcoach\.jpg"/);
 });
