@@ -5,7 +5,7 @@ import { resolveCompletion } from '../src/scripts/modules/terminal/input/autocom
 const commands = ['about', 'cat', 'cd', 'clear', 'help'];
 const argumentCompletions = (name, prefix) => {
     if (name === 'theme') return ['green', 'dracula', 'retro', 'hacker', 'list'];
-    if (name === 'cat') return ['docs/about.txt', 'docs/cloud-security.txt', 'docs/devsecops.txt'].filter(item => item.startsWith(prefix));
+    if (name === 'cat') return ['docs/about.txt', 'docs/interesses.txt', 'docs/stack.txt'].filter(item => item.startsWith(prefix));
     return [];
 };
 
@@ -33,9 +33,9 @@ test('completa caminhos usando o prefixo comum e lista só o último segmento', 
     assert.equal(resolveCompletion('cat docs/a', commands, argumentCompletions).value, 'cat docs/about.txt');
     assert.equal(resolveCompletion('cat docs/', commands, argumentCompletions).value, 'cat docs/');
     assert.deepEqual(resolveCompletion('cat docs/', commands, argumentCompletions).suggestions, [
-        'about.txt', 'cloud-security.txt', 'devsecops.txt'
+        'about.txt', 'interesses.txt', 'stack.txt'
     ]);
-    assert.equal(resolveCompletion('cat docs/c', commands, argumentCompletions).value, 'cat docs/cloud-security.txt');
+    assert.equal(resolveCompletion('cat docs/i', commands, argumentCompletions).value, 'cat docs/interesses.txt');
 });
 
 test('comando sem sugestões de argumento mantém a entrada', () => {

@@ -52,6 +52,8 @@ test('comandos do sistema de arquivos virtual', async () => {
     assert.match(await run('pwd'), /\/root\/docs/);
     assert.match(await run('ls'), /\[FILE\] about\.txt/);
     assert.match(await run('cat about.txt'), /Estudante de tecnologia/);
+    assert.match(await run('cat stack.txt'), /- C\+\+/);
+    assert.doesNotMatch(await run('ls'), /devsecops|cloud-security/);
     assert.match(await run('cd ../..'), /Diretório atual: \/root/);
     assert.match(await run('cd inexistente'), /diretório inexistente/);
 });
@@ -65,7 +67,7 @@ test('autocomplete de argumentos respeita o modo e navega pelo diretório virtua
     await run('cd /root');
     assert.deepEqual(getArgumentCompletions('cd', 'd'), ['docs/']);
     assert.deepEqual(getArgumentCompletions('cd', 'docs/'), []);
-    assert.deepEqual(getArgumentCompletions('cat', 'docs/c'), ['docs/cloud-security.txt']);
+    assert.deepEqual(getArgumentCompletions('cat', 'docs/s'), ['docs/stack.txt']);
     assert.deepEqual(getArgumentCompletions('cat', '/root/docs/a'), ['/root/docs/about.txt']);
     assert.deepEqual(getArgumentCompletions('cat', 'nada/'), []);
 });

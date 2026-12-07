@@ -1,6 +1,6 @@
 # yohanan-aguilar
 
-Portfólio web interativo estilo terminal, focado em Engenharia de Software e DevSecOps.
+Portfólio web interativo estilo terminal, com projetos de desenvolvimento de software, automação e segurança digital.
 
 ## Como executar
 

@@ -1,8 +1,11 @@
 import { breadcrumb } from '../../core/state.js';
 import { navigateToView } from '../../core/router.js';
-import { profile } from '../../data/profile.js';
+import { profile, projects } from '../../data/profile.js';
 
 const ROOT_SEGMENT = 'root';
+
+// Tecnologias vêm do catálogo de projetos para o conteúdo virtual não divergir das views.
+const projectTechnologies = [...new Set(projects.flatMap(project => project.technologies))];
 
 // Sistema de arquivos virtual usado pelos comandos ls/cd/cat/pwd.
 const fileSystemTree = {
@@ -16,17 +19,17 @@ const fileSystemTree = {
             docs: {
                 type: 'dir',
                 children: {
-                    'devsecops.txt': {
-                        type: 'file',
-                        content: `Pipeline DevSecOps:\n- SAST no pull request\n- Scan de containers com Trivy\n- Policy check de IaC\n- Deploy com gates de segurança`
-                    },
-                    'cloud-security.txt': {
-                        type: 'file',
-                        content: `Cloud Security Focus:\n- Hardening de workloads\n- IAM mínimo privilégio\n- Monitoramento e resposta\n- Automação de compliance`
-                    },
                     'about.txt': {
                         type: 'file',
                         content: `${profile.name}\nEstudante de tecnologia com interesse em desenvolvimento de software, automação e segurança digital.`
+                    },
+                    'interesses.txt': {
+                        type: 'file',
+                        content: `Áreas de interesse:\n- Desenvolvimento de software\n- Automação\n- Segurança digital\n- Robótica (projeto acadêmico em equipe)`
+                    },
+                    'stack.txt': {
+                        type: 'file',
+                        content: `Tecnologias presentes nos projetos e estudos:\n${projectTechnologies.map(technology => `- ${technology}`).join('\n')}\n\nSem indicação de nível de domínio.`
                     }
                 }
             }
