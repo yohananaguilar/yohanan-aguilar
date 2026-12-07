@@ -86,7 +86,7 @@ Fluxo macro:
 ## 🗃️ Dados (`scripts/modules/data`)
 
 - `profile.js`: fonte única de nome, e-mail, links (GitHub e LinkedIn) e do catálogo de projetos. Views, cards, arquivos virtuais e o serviço do GitHub leem daqui; para atualizar contatos ou projetos, edite apenas este arquivo.
-- `boot.js`: sequência de logs com skip via botão, `Enter` ou `Esc`; não bloqueia a entrada quando movimento reduzido está ativado.
+- `boot.js`: sequência de logs com skip via botão, `Enter` ou `Esc`; aparece só na primeira visita da sessão (`sessionStorage`, chave `boot-seen`) e não bloqueia a entrada quando movimento reduzido está ativado.
 - `effects.js`: decrypt effect nos títulos e render de partículas no canvas.
 
 ## ⌨️ Terminal (`scripts/modules/terminal`)

@@ -1,4 +1,23 @@
 // Sequência de boot inicial com opção de pulo por teclado.
+const BOOT_SEEN_KEY = 'boot-seen';
+
+// Boot completo só na primeira visita da sessão; falha de storage apenas repete a animação.
+function wasBootSeen() {
+    try {
+        return sessionStorage.getItem(BOOT_SEEN_KEY) === '1';
+    } catch {
+        return false;
+    }
+}
+
+function markBootSeen() {
+    try {
+        sessionStorage.setItem(BOOT_SEEN_KEY, '1');
+    } catch {
+        // Sem storage disponível, o boot volta a aparecer na próxima carga.
+    }
+}
+
 export function initBoot(onReady) {
     const bootScreen = document.getElementById('boot-screen');
     const bootLogs = document.getElementById('boot-logs');
@@ -21,6 +40,7 @@ export function initBoot(onReady) {
         // Garante finalização única, mesmo com corrida entre sequência e tecla de skip.
         if (bootFinished) return;
         bootFinished = true;
+        markBootSeen();
 
         bootScreen.classList.add('boot-hidden');
         osContainer.classList.remove('is-hidden-before-boot');
@@ -71,7 +91,7 @@ export function initBoot(onReady) {
         }
     });
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (wasBootSeen() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         finishBoot();
     } else {
         startBootSequence();
