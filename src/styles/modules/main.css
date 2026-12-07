@@ -110,6 +110,15 @@
     font-size: 0.8rem;
     margin-bottom: 10px;
 }
+.project-card .project-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
 .project-detail { margin-top: 12px; }
 
 .contact-link {

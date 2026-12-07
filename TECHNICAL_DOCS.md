@@ -84,6 +84,8 @@ Fluxo macro:
 ## 🗃️ Dados (`scripts/modules/data`)
 
 - `profile.js`: fonte única de nome, e-mail, links (GitHub e LinkedIn) e do catálogo de projetos. Views, cards e arquivos virtuais leem daqui; para atualizar contatos ou projetos, edite apenas este arquivo. O site é 100% estático e não consulta APIs externas.
+- Imagens de projeto: coloque o arquivo em `src/assets/projects/` e preencha `image` (e, opcionalmente, `imageAlt`) no projeto em `profile.js`. O card exibe a imagem em 16:9; se o arquivo não existir, a imagem é removida.
+- Currículo: o botão aponta para `resumeUrl`; coloque o PDF em `src/assets/curriculo-yohanan-aguilar.pdf`.
 
 ## ⌨️ Terminal (`scripts/modules/terminal`)
 

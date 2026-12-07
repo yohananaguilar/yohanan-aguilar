@@ -10,6 +10,7 @@ export const profile = {
 };
 
 export const projects = [
+    // Campos opcionais: demoUrl, image (caminho relativo a src/, ex.: 'assets/projects/logcoach.png') e imageAlt.
     {
         owner: 'jp4inbr',
         name: 'LogCoach',
