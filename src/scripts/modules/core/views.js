@@ -22,7 +22,7 @@ export const views = {
         </div>
 
         <div class="card card-highlight">
-            <h2>> Aprender construindo</h2>
+            <h2>Aprender construindo</h2>
             <p>
                 Desenvolvo meus conhecimentos em estudos e projetos práticos, incluindo aplicações web
                 e iniciativas acadêmicas em equipe.

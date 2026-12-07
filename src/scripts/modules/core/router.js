@@ -1,4 +1,4 @@
-import { mainDisplay, breadcrumb } from './state.js';
+import { mainDisplay, breadcrumb, routeAnnouncer } from './state.js';
 import { applyDecryptEffect } from './effects.js';
 import { views } from './views.js';
 
@@ -30,8 +30,11 @@ export function navigateToView(viewKey, viewTemplate = views[viewKey]) {
         mainDisplay.style.opacity = 1;
         mainDisplay.style.transform = 'translateY(0)';
         applyDecryptEffect();
+
+        const heading = mainDisplay.querySelector('h1');
+        // Anuncia só o título; o foco permanece no terminal para quem digita comandos em sequência.
+        routeAnnouncer.textContent = `Seção: ${heading.dataset.value || heading.textContent}`;
         if (focusWasInDisplay) {
-            const heading = mainDisplay.querySelector('h1');
             heading.tabIndex = -1;
             heading.focus({ preventScroll: true });
         }

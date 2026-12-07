@@ -5,7 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="github-username" content="yohananaguilar">
     <meta name="github-pinned-repos" content="jp4inbr/LogCoach,soccer-robots,yohanan-aguilar,projeto-android">
-    <title>SecOS Dashboard | Yohanan Aguilar</title>
+    <meta name="description" content="Portfólio interativo de Yohanan Aguilar, estudante de tecnologia: projetos de desenvolvimento de software, automação e segurança digital, navegáveis por um terminal.">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Yohanan Aguilar | Portfólio">
+    <meta property="og:description" content="Projetos de desenvolvimento de software, automação e segurança digital em um portfólio com interface de terminal.">
+    <meta name="twitter:card" content="summary">
+    <title>Yohanan Aguilar | Portfólio SecOS</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0b0c'/%3E%3Ctext x='32' y='42' font-size='30' font-weight='700' text-anchor='middle' fill='%234ade80' font-family='monospace'%3E%3E_%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/index.css">
 </head>
@@ -27,7 +37,7 @@
         
         <aside class="sidebar-terminal">
             <div class="terminal-header">
-                <div class="buttons">
+                <div class="buttons" aria-hidden="true">
                     <span class="dot red"></span>
                     <span class="dot yellow"></span>
                     <span class="dot green"></span>
@@ -35,7 +45,7 @@
                 <span class="terminal-title">sec-admin@os:~</span>
             </div>
             
-            <div class="terminal-output" id="term-output">
+            <div class="terminal-output" id="term-output" role="log" aria-label="Saída do terminal">
                 <div class="sys-msg">SecOS v2.0 carregado.</div>
                 <div class="sys-msg">Conexão segura estabelecida.</div>
                 <div class="sys-msg">Dica: digite <span class="highlight">help</span> para listar os comandos disponíveis.</div>
@@ -61,8 +71,9 @@
                 <span class="status-online">STATUS: SECURE</span>
             </div>
             
-            <div id="display-screen" class="screen-content" aria-live="polite">
+            <div id="display-screen" class="screen-content">
             </div>
+            <div id="route-announcer" class="sr-only" role="status" aria-live="polite"></div>
         </main>
 
     </div>

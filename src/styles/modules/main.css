@@ -124,6 +124,10 @@
     background: color-mix(in srgb, var(--neon-green) 6%, rgba(20, 21, 25, 0.72));
 }
 .card-highlight h2 { color: var(--neon-green); }
+.card-highlight h2::before {
+    content: '> ';
+    content: '> ' / '';
+}
 .card-highlight p { color: var(--text-main); font-size: 0.95rem; }
 
 .tech-tag { 
