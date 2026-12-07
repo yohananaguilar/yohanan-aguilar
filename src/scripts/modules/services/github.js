@@ -1,41 +1,16 @@
 // Serviço de integração com GitHub API (cache, validação e fallback).
+import { profile, projects } from '../data/profile.js';
+
 const CACHE_KEY = 'github-repos-cache-v2';
 const CACHE_TTL_MS = 1000 * 60 * 30;
 const REQUEST_TIMEOUT_MS = 8000;
 
-const FALLBACK_GITHUB_USERNAME = 'yohananaguilar';
-const FALLBACK_PINNED_REPOSITORIES = [];
-
-function getMetaGitHubUsername() {
-    const meta = document.querySelector('meta[name="github-username"]');
-    return (meta?.content || '').trim();
-}
-
-function getMetaPinnedRepositories() {
-    const meta = document.querySelector('meta[name="github-pinned-repos"]');
-    const raw = (meta?.content || '').trim();
-    if (!raw) return [];
-
-    return raw
-        .split(',')
-        .map(item => item.trim())
-        .filter(Boolean)
-        .filter(item => /^[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)?$/.test(item));
-}
-
 export function getGitHubUsername() {
-    // Ordem de prioridade: meta do HTML > fallback fixo.
-    const fromMeta = getMetaGitHubUsername();
-    if (fromMeta) return fromMeta;
-
-    return FALLBACK_GITHUB_USERNAME;
+    return profile.githubUsername;
 }
 
 export function getPinnedRepositories() {
-    const fromMeta = getMetaPinnedRepositories();
-    if (fromMeta.length > 0) return fromMeta;
-
-    return [...FALLBACK_PINNED_REPOSITORIES];
+    return projects.map(project => `${project.owner}/${project.name}`);
 }
 
 function buildCacheKey(username, limit) {

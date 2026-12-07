@@ -4,7 +4,9 @@ import { views } from './views.js';
 
 export { views };
 
-// Roteador de views com transição visual do painel principal.
+// Roteador de views com transição visual do painel principal e rota na URL (#/secao).
+const BASE_TITLE = 'Yohanan Aguilar | Portfólio SecOS';
+
 let currentView = null;
 let transitionTimer = null;
 let navigationVersion = 0;
@@ -13,11 +15,31 @@ export function isCurrentView(viewKey, version) {
     return currentView === viewKey && navigationVersion === version;
 }
 
+export function getCurrentView() {
+    return currentView;
+}
+
+// Aceita #/about e #about; hashes desconhecidos não são rotas.
+export function getRouteFromLocation() {
+    const viewKey = window.location.hash.replace(/^#\/?/, '');
+    return Object.hasOwn(views, viewKey) ? viewKey : null;
+}
+
+function syncLocation(viewKey) {
+    const current = getRouteFromLocation();
+    if (current === viewKey) return;
+
+    // Sem rota válida (primeiro acesso), substitui a entrada para o botão voltar não cair numa URL vazia.
+    const updateHistory = current === null ? history.replaceState : history.pushState;
+    updateHistory.call(history, null, '', `#/${viewKey}`);
+}
+
 export function navigateToView(viewKey, viewTemplate = views[viewKey]) {
     if (!viewTemplate) return;
 
     currentView = viewKey;
     navigationVersion += 1;
+    syncLocation(viewKey);
     clearTimeout(transitionTimer);
     mainDisplay.style.opacity = 0;
     mainDisplay.style.transform = 'translateY(6px)';
@@ -32,16 +54,14 @@ export function navigateToView(viewKey, viewTemplate = views[viewKey]) {
         applyDecryptEffect();
 
         const heading = mainDisplay.querySelector('h1');
+        const headingText = heading.dataset.value || heading.textContent;
+        document.title = viewKey === 'home' ? BASE_TITLE : `${headingText} | ${BASE_TITLE}`;
         // Anuncia só o título; o foco permanece no terminal para quem digita comandos em sequência.
-        routeAnnouncer.textContent = `Seção: ${heading.dataset.value || heading.textContent}`;
+        routeAnnouncer.textContent = `Seção: ${headingText}`;
         if (focusWasInDisplay) {
             heading.tabIndex = -1;
             heading.focus({ preventScroll: true });
         }
     }, 200);
     return navigationVersion;
-}
-
-export function initRouter() {
-    navigateToView('home');
 }

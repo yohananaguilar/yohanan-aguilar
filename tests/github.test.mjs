@@ -2,25 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fetchRecentGitHubRepositories } from '../src/scripts/modules/services/github.js';
 
-test('consulta repositórios de contas diferentes e mantém os nomes completos', async t => {
-    const originalDocument = globalThis.document;
+test('consulta os repositórios dos projetos selecionados e mantém os nomes completos', async t => {
     const originalStorage = globalThis.sessionStorage;
     const originalFetch = globalThis.fetch;
     t.after(() => {
-        globalThis.document = originalDocument;
         globalThis.sessionStorage = originalStorage;
         globalThis.fetch = originalFetch;
     });
 
-    globalThis.document = {
-        querySelector(selector) {
-            if (selector === 'meta[name="github-username"]') return { content: 'yohananaguilar' };
-            if (selector === 'meta[name="github-pinned-repos"]') {
-                return { content: 'jp4inbr/LogCoach,projeto-android,invalid/path/extra' };
-            }
-            return null;
-        }
-    };
     const cache = new Map();
     globalThis.sessionStorage = {
         getItem: key => cache.get(key) ?? null,
@@ -43,12 +32,12 @@ test('consulta repositórios de contas diferentes e mantém os nomes completos',
     };
 
     const result = await fetchRecentGitHubRepositories();
-    assert.deepEqual(urls, [
-        'https://api.github.com/repos/jp4inbr/LogCoach',
-        'https://api.github.com/repos/yohananaguilar/projeto-android'
-    ]);
-    assert.deepEqual(result.repositories.map(repository => repository.fullName), [
+    const expected = [
         'jp4inbr/LogCoach',
+        'yohananaguilar/soccer-robots',
+        'yohananaguilar/yohanan-aguilar',
         'yohananaguilar/projeto-android'
-    ]);
+    ];
+    assert.deepEqual(urls, expected.map(fullName => `https://api.github.com/repos/${fullName}`));
+    assert.deepEqual(result.repositories.map(repository => repository.fullName), expected);
 });

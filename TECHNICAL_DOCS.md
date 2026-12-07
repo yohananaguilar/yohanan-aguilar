@@ -15,6 +15,8 @@ src/
                 state.js
                 views.js
                 projects.js
+            data/
+                profile.js
             terminal/
                 index.js
                 commands/
@@ -71,15 +73,19 @@ Fluxo macro:
 
 1. `app.js` inicializa estado, efeitos e terminal.
 2. `core/boot.js` executa a sequência de boot.
-3. Ao terminar boot, `core/router.js` renderiza a view inicial (`home`).
+3. Ao terminar boot, `app.js` abre a seção indicada pela URL (`#/about`, `#/projects`...) ou, sem rota válida, a view inicial (`home`).
 4. `terminal/index.js` escuta teclado e delega comandos para `terminal/commands/index.js`.
 
 ## 📦 Núcleo (`scripts/modules/core`)
 
 - `state.js`: referências de DOM e flag de posição do terminal.
 - `views.js`: catálogo de templates HTML das seções.
-- `projects.js`: projetos selecionados, contexto e links públicos; os cards também funcionam sem a API.
-- `router.js`: troca de views com fade e atualização do breadcrumb.
+- `projects.js`: renderiza os cards a partir de `data/profile.js`; os cards também funcionam sem a API.
+- `router.js`: troca de views com fade, atualização do breadcrumb e rota na URL (`#/<view>`). `navigateToView` cria uma entrada no histórico (ou substitui a entrada quando a URL ainda não tem rota válida); o botão voltar/avançar dispara `hashchange`, tratado em `terminal/index.js`, que reabre a seção sem nova entrada. O `document.title` acompanha a seção.
+
+## 🗃️ Dados (`scripts/modules/data`)
+
+- `profile.js`: fonte única de nome, e-mail, links (GitHub e LinkedIn) e do catálogo de projetos. Views, cards, arquivos virtuais e o serviço do GitHub leem daqui; para atualizar contatos ou projetos, edite apenas este arquivo.
 - `boot.js`: sequência de logs com skip via botão, `Enter` ou `Esc`; não bloqueia a entrada quando movimento reduzido está ativado.
 - `effects.js`: decrypt effect nos títulos e render de partículas no canvas.
 
@@ -127,19 +133,15 @@ Os atalhos clicáveis (`[data-command]`, na barra do terminal e nos botões das 
 
 Responsabilidades principais:
 
-- resolver usuário alvo (meta tag > fallback)
-- resolver repositórios fixados (meta tag)
-- validar nomes de repositórios fixados
+- resolver usuário alvo e repositórios (`owner/name` de cada projeto) a partir de `data/profile.js`
 - buscar dados da API com timeout e tratamento de erro
 - cache em `sessionStorage` com TTL
 
 Regras importantes:
 
-- se há repositórios fixados, eles têm prioridade sobre lista de recentes
-- repositórios fixados aceitam `nome` para o usuário configurado ou `proprietário/nome` para outra conta
+- se há projetos no catálogo, eles têm prioridade sobre lista de recentes
 - forks são filtrados para priorizar projetos autorais
 - `404` de repo fixado não derruba a sincronização inteira
-- manter os nomes fixados em `index.html` alinhados ao catálogo em `core/projects.js`
 
 ## 🎨 Efeitos visuais (`core/effects.js` + `styles/modules/effects.css`)
 
@@ -160,7 +162,7 @@ const POINTER_FORCE = 0.014;
 ### Inicialização
 
 ```text
-app.js -> initBoot(...) -> initRouter() -> view home
+app.js -> initBoot(...) -> rota da URL (padrão: home) -> navigateToView / openSection
 ```
 
 ### Comando no terminal

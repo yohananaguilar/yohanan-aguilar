@@ -1,5 +1,6 @@
 import { breadcrumb } from '../../core/state.js';
 import { navigateToView } from '../../core/router.js';
+import { profile } from '../../data/profile.js';
 
 const ROOT_SEGMENT = 'root';
 
@@ -25,7 +26,7 @@ const fileSystemTree = {
                     },
                     'about.txt': {
                         type: 'file',
-                        content: `Yohanan Aguilar\nEstudante de tecnologia com interesse em desenvolvimento de software, automação e segurança digital.`
+                        content: `${profile.name}\nEstudante de tecnologia com interesse em desenvolvimento de software, automação e segurança digital.`
                     }
                 }
             }

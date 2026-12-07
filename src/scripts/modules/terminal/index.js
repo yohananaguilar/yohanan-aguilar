@@ -3,7 +3,8 @@ import {
     terminalInput,
     terminalOutput
 } from '../core/state.js';
-import { processCommand, getAutocompleteCommands } from './commands/index.js';
+import { processCommand, getAutocompleteCommands, openSection } from './commands/index.js';
+import { getCurrentView, getRouteFromLocation } from '../core/router.js';
 import { createCommandHistory } from './input/history.js';
 import { handleAutocomplete } from './input/autocomplete.js';
 import { initTheme } from './features/theme.js';
@@ -43,4 +44,10 @@ document.addEventListener('click', async (event) => {
     commandHistory.save(command);
     await processCommand(command);
 
+});
+
+// Botão voltar/avançar e edição manual da URL: abre a seção correspondente sem criar nova entrada no histórico.
+window.addEventListener('hashchange', () => {
+    const viewKey = getRouteFromLocation();
+    if (viewKey && viewKey !== getCurrentView()) openSection(viewKey);
 });

@@ -83,6 +83,17 @@ function handleThemeCommand(themeArg) {
     appendSuccessMessage(terminalOutput, `Tema <b>${themeArg}</b> aplicado com sucesso.`);
 }
 
+// Abre uma seção mantendo o diretório virtual em sincronia; usado por comandos, atalhos e pela URL.
+export async function openSection(viewKey) {
+    if (viewKey === 'projects') {
+        await loadProjectsFromGitHub(terminalOutput, syncVirtualPath, navigateToView);
+        return;
+    }
+
+    syncVirtualPath(`/root/${viewKey}`);
+    navigateToView(viewKey);
+}
+
 export async function processCommand(rawCommand) {
     const command = rawCommand.trim();
     const safeCommand = escapeHtml(command);
@@ -133,7 +144,7 @@ export async function processCommand(rawCommand) {
         handleModeCommand(terminalOutput, commandArgument);
     }
     else if (normalizedCommand === 'projects') {
-        await loadProjectsFromGitHub(terminalOutput, syncVirtualPath, navigateToView);
+        await openSection('projects');
     }
     else if (normalizedCommand === 'swap-terminal') {
         toggleTerminalPosition();
@@ -144,9 +155,8 @@ export async function processCommand(rawCommand) {
         showSecret(terminalOutput);
     }
     else if (views[normalizedCommand]) {
-        syncVirtualPath(`/root/${normalizedCommand}`);
         appendSuccessMessage(terminalOutput, `Carregando seção ${normalizedCommand}...`);
-        navigateToView(normalizedCommand);
+        await openSection(normalizedCommand);
     }
     else if (normalizedCommand === 'clear') {
         terminalOutput.innerHTML = '';

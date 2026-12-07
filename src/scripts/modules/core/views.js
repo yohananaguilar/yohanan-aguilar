@@ -1,5 +1,6 @@
 // Catálogo de templates HTML das views da aplicação.
 import { renderProjectCards } from './projects.js';
+import { profile } from '../data/profile.js';
 
 export function createProjectsView(repositories = []) {
     return `
@@ -12,7 +13,7 @@ export function createProjectsView(repositories = []) {
 export const views = {
     home: `
         <p class="view-kicker">Terminal SecOS // Portfólio</p>
-        <h1 class="view-title decrypt-effect" data-value="Yohanan Aguilar">Yohanan Aguilar</h1>
+        <h1 class="view-title decrypt-effect" data-value="${profile.name}">${profile.name}</h1>
         <p class="view-text">Estudante de tecnologia interessado em desenvolvimento de software, automação e segurança digital.</p>
         <div class="hero-badges">
             <span>Python</span>
@@ -33,8 +34,8 @@ export const views = {
             <button type="button" class="btn-cyber" data-command="projects">Ver Projetos</button>
             <button type="button" class="btn-cyber btn-secondary" data-command="about">Sobre mim</button>
             <button type="button" class="btn-cyber btn-secondary" data-command="contact">Contato</button>
-            <a class="btn-cyber btn-secondary" href="https://www.linkedin.com/in/yohanan-aguilar-772350277" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="btn-cyber btn-secondary" href="https://github.com/yohananaguilar" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn-cyber btn-secondary" href="${profile.linkedinUrl}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn-cyber btn-secondary" href="${profile.githubUrl}" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
 
         <p class="view-text view-hint">Use os atalhos para navegar ou explore o terminal com <span class="highlight">help</span>.</p>
@@ -42,7 +43,7 @@ export const views = {
 
     about: `
         <h1 class="view-title decrypt-effect" data-value="Sobre mim">Sobre mim</h1>
-        <p class="view-text">Sou Yohanan Aguilar, estudante de tecnologia interessado em desenvolvimento de software, automação e segurança digital.</p>
+        <p class="view-text">Sou ${profile.name}, estudante de tecnologia interessado em desenvolvimento de software, automação e segurança digital.</p>
         <p class="view-text">Meus projetos incluem estudos de programação, aplicações web e uma iniciativa acadêmica de robótica em equipe.</p>
         <h2 class="view-subtitle">Formação</h2>
         <div class="card">
@@ -74,10 +75,10 @@ export const views = {
         <h1 class="view-title decrypt-effect" data-value="Contato">Contato</h1>
         <p class="view-text">Entre em contato ou acompanhe meus projetos pelos canais abaixo.</p>
         <div class="card">
-            <p>E-mail: <a class="contact-link" href="mailto:yohan007aguilar@gmail.com">yohan007aguilar@gmail.com</a></p>
+            <p>E-mail: <a class="contact-link" href="mailto:${profile.email}">${profile.email}</a></p>
             <div class="cta-group">
-                <a href="https://www.linkedin.com/in/yohanan-aguilar-772350277" target="_blank" rel="noopener noreferrer" class="btn-cyber">LinkedIn</a>
-                <a href="https://github.com/yohananaguilar" target="_blank" rel="noopener noreferrer" class="btn-cyber btn-secondary">GitHub</a>
+                <a href="${profile.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="btn-cyber">LinkedIn</a>
+                <a href="${profile.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn-cyber btn-secondary">GitHub</a>
             </div>
         </div>
     `
