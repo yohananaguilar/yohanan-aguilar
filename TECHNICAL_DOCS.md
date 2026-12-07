@@ -103,7 +103,7 @@ Os atalhos clicáveis (`[data-command]`, na barra do terminal e nos botões das 
 
 ### Dispatcher de comandos
 
-`commands/index.js` centraliza parsing e roteamento de comandos:
+`commands/index.js` mantém o **registro de comandos** (`commandRegistry`): cada entrada define `name`, `aliases`, `usage`, `description`, `basic` e `run`. Dispatch, `help` e autocomplete leem desta lista; para criar um comando, adicione uma entrada. `basic: true` lista o comando no modo básico (todos continuam executáveis em qualquer modo). As seções (`home`, `about`, `projects`, `contact`) são geradas a partir das views.
 
 - navegação: `about` (alias `whoami`; inclui a stack tecnológica), `projects`, `contact`
 - utilitários: `help`, `clear`, `mode`, `theme` (inclui o tema `hacker`)

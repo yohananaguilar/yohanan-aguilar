@@ -1,4 +1,4 @@
-// Dispatcher principal dos comandos de terminal.
+// Registro e dispatcher dos comandos do terminal.
 import {
     terminalOutput,
     terminalOnLeft,
@@ -16,11 +16,7 @@ import {
 } from '../features/filesystem.js';
 import { applyTheme, getCurrentTheme, listThemes } from '../features/theme.js';
 import { isProMode } from '../features/mode.js';
-import {
-    showHelp,
-    handleModeCommand,
-    getAutocompleteCommands as getModeAwareAutocompleteCommands
-} from './help.js';
+import { showHelp, handleModeCommand } from './help.js';
 import {
     appendTerminalMessage,
     appendErrorMessage,
@@ -30,32 +26,17 @@ import {
 } from './output.js';
 import { loadProjectsFromGitHub } from './github.js';
 
-export const terminalCommandCatalog = [
-    'help',
-    'ls',
-    'cd',
-    'cat',
-    'pwd',
-    'theme',
-    'mode',
-    'whoami',
-    'about',
-    'projects',
-    'contact',
-    'swap-terminal',
-    'secret',
-    'clear'
-];
-
-// Aliases resolvidos antes do dispatch; whoami abre a mesma seção que about.
-const commandAliases = {
-    whoami: 'about'
-};
-
 initTerminalFileSystem();
 
-export function getAutocompleteCommands() {
-    return getModeAwareAutocompleteCommands(terminalCommandCatalog, views);
+// Abre uma seção mantendo o diretório virtual em sincronia; usado por comandos, atalhos e pela URL.
+export async function openSection(viewKey) {
+    if (viewKey === 'projects') {
+        await loadProjectsFromGitHub(terminalOutput, syncVirtualPath, navigateToView);
+        return;
+    }
+
+    syncVirtualPath(`/root/${viewKey}`);
+    navigateToView(viewKey);
 }
 
 function handleThemeCommand(themeArg) {
@@ -75,97 +56,147 @@ function handleThemeCommand(themeArg) {
     if (!applied) {
         appendErrorMessage(
             terminalOutput,
-            `theme: ${themeArg}: tema inválido. Use <span class="highlight">theme list</span>.`
+            `theme: ${escapeHtml(themeArg)}: tema inválido. Use <span class="highlight">theme list</span>.`
         );
         return;
     }
 
-    appendSuccessMessage(terminalOutput, `Tema <b>${themeArg}</b> aplicado com sucesso.`);
+    appendSuccessMessage(terminalOutput, `Tema <b>${escapeHtml(themeArg)}</b> aplicado com sucesso.`);
 }
 
-// Abre uma seção mantendo o diretório virtual em sincronia; usado por comandos, atalhos e pela URL.
-export async function openSection(viewKey) {
-    if (viewKey === 'projects') {
-        await loadProjectsFromGitHub(terminalOutput, syncVirtualPath, navigateToView);
-        return;
+function appendResult(result, { successClass = false } = {}) {
+    if (!result.ok) {
+        appendErrorMessage(terminalOutput, result.message);
+    } else if (successClass) {
+        appendSuccessMessage(terminalOutput, result.message);
+    } else {
+        appendTerminalMessage(terminalOutput, result.message);
     }
+}
 
-    syncVirtualPath(`/root/${viewKey}`);
-    navigateToView(viewKey);
+const sectionDescriptions = {
+    home: 'Abre a página inicial',
+    about: 'Sobre mim, formação e tecnologias',
+    projects: 'Lista os projetos (atualiza dados pelo GitHub)',
+    contact: 'E-mail e redes'
+};
+
+const sectionCommands = Object.keys(views).map(viewKey => ({
+    name: viewKey,
+    aliases: viewKey === 'about' ? ['whoami'] : [],
+    description: sectionDescriptions[viewKey] ?? `Abre a seção ${viewKey}`,
+    basic: true,
+    run: async () => {
+        if (viewKey !== 'projects') {
+            appendSuccessMessage(terminalOutput, `Carregando seção ${viewKey}...`);
+        }
+        await openSection(viewKey);
+    }
+}));
+
+// Fonte única de comandos: execução, ajuda e autocomplete leem desta lista.
+// `basic: true` marca os comandos listados no modo básico; os demais aparecem só no modo pro.
+const commandRegistry = [
+    {
+        name: 'help',
+        description: 'Lista os comandos disponíveis',
+        basic: true,
+        run: () => showHelp(terminalOutput, listCommands())
+    },
+    ...sectionCommands,
+    {
+        name: 'ls',
+        description: 'Lista arquivos e diretórios do terminal virtual',
+        run: () => appendResult(listDirectory())
+    },
+    {
+        name: 'cd',
+        usage: 'cd <dir>',
+        description: 'Navega entre diretórios (ex.: cd docs)',
+        run: argument => appendResult(changeDirectory(argument || '/root'), { successClass: true })
+    },
+    {
+        name: 'cat',
+        usage: 'cat <arquivo>',
+        description: 'Lê arquivo de texto (ex.: cat docs/about.txt)',
+        run: argument => appendResult(readVirtualFile(argument))
+    },
+    {
+        name: 'pwd',
+        description: 'Mostra o caminho atual',
+        run: () => appendTerminalMessage(terminalOutput, `<div class="sys-msg">${printWorkingDirectory()}</div>`)
+    },
+    {
+        name: 'theme',
+        usage: 'theme <nome>',
+        description: `Troca o tema (${listThemes().join('/')})`,
+        basic: true,
+        run: argument => handleThemeCommand(argument.toLowerCase())
+    },
+    {
+        name: 'mode',
+        usage: 'mode basic|pro',
+        description: 'Alterna o nível de comandos',
+        basic: true,
+        run: argument => handleModeCommand(terminalOutput, argument)
+    },
+    {
+        name: 'swap-terminal',
+        description: 'Inverte a posição do terminal (esquerda/direita)',
+        run: () => {
+            toggleTerminalPosition();
+            const side = terminalOnLeft ? 'esquerdo' : 'direito';
+            appendSuccessMessage(terminalOutput, `Terminal movido para o lado ${side}.`);
+        }
+    },
+    {
+        name: 'secret',
+        description: 'Exibe uma mensagem oculta',
+        run: () => showSecret(terminalOutput)
+    },
+    {
+        name: 'clear',
+        description: 'Limpa o terminal',
+        basic: true,
+        run: () => { terminalOutput.innerHTML = ''; }
+    }
+];
+
+const commandLookup = new Map(
+    commandRegistry.flatMap(command => [command.name, ...(command.aliases ?? [])].map(name => [name, command]))
+);
+
+// O modo básico reduz a superfície de comandos listados; todos continuam executáveis.
+export function listCommands() {
+    return commandRegistry.filter(command => command.basic || isProMode());
+}
+
+export function getAutocompleteCommands() {
+    return listCommands()
+        .flatMap(command => [command.name, ...(command.aliases ?? [])])
+        .sort();
 }
 
 export async function processCommand(rawCommand) {
     const command = rawCommand.trim();
-    const safeCommand = escapeHtml(command);
 
     appendTerminalMessage(
         terminalOutput,
-        `<div class="cmd-entry"><span class="prompt">$&gt;</span> ${safeCommand}</div>`
+        `<div class="cmd-entry"><span class="prompt">$&gt;</span> ${escapeHtml(command)}</div>`
     );
 
     const [commandName, ...rawArguments] = command.split(/\s+/);
-    const normalizedCommand = commandAliases[commandName.toLowerCase()] ?? commandName.toLowerCase();
-    const commandArgument = rawArguments.join(' ').trim();
+    const name = commandName.toLowerCase();
+    const argument = rawArguments.join(' ').trim();
+    const entry = commandLookup.get(name);
 
-    if (normalizedCommand === 'help') {
-        showHelp(terminalOutput);
-    }
-    else if (normalizedCommand === 'ls') {
-        const result = listDirectory();
-        if (!result.ok) {
-            appendErrorMessage(terminalOutput, result.message);
-        } else {
-            appendTerminalMessage(terminalOutput, result.message);
-        }
-    }
-    else if (normalizedCommand === 'cd') {
-        const result = changeDirectory(commandArgument || '/root');
-        if (!result.ok) {
-            appendErrorMessage(terminalOutput, result.message);
-        } else {
-            appendSuccessMessage(terminalOutput, result.message);
-        }
-    }
-    else if (normalizedCommand === 'cat') {
-        const result = readVirtualFile(commandArgument);
-        if (!result.ok) {
-            appendErrorMessage(terminalOutput, result.message);
-        } else {
-            appendTerminalMessage(terminalOutput, result.message);
-        }
-    }
-    else if (normalizedCommand === 'pwd') {
-        appendTerminalMessage(terminalOutput, `<div class="sys-msg">${printWorkingDirectory()}</div>`);
-    }
-    else if (normalizedCommand === 'theme') {
-        handleThemeCommand(commandArgument.toLowerCase());
-    }
-    else if (normalizedCommand === 'mode') {
-        handleModeCommand(terminalOutput, commandArgument);
-    }
-    else if (normalizedCommand === 'projects') {
-        await openSection('projects');
-    }
-    else if (normalizedCommand === 'swap-terminal') {
-        toggleTerminalPosition();
-        const side = terminalOnLeft ? 'esquerdo' : 'direito';
-        appendSuccessMessage(terminalOutput, `Terminal movido para o lado ${side}.`);
-    }
-    else if (normalizedCommand === 'secret') {
-        showSecret(terminalOutput);
-    }
-    else if (views[normalizedCommand]) {
-        appendSuccessMessage(terminalOutput, `Carregando seção ${normalizedCommand}...`);
-        await openSection(normalizedCommand);
-    }
-    else if (normalizedCommand === 'clear') {
-        terminalOutput.innerHTML = '';
-    }
-    else if (normalizedCommand !== '') {
+    if (entry) {
+        await entry.run(argument, name);
+    } else if (name !== '') {
         if (isProMode()) {
             appendErrorMessage(
                 terminalOutput,
-                `bash: ${escapeHtml(normalizedCommand)}: comando não encontrado. Use <span class="highlight">help</span> para ver as opções.`
+                `bash: ${escapeHtml(name)}: comando não encontrado. Use <span class="highlight">help</span> para ver as opções.`
             );
         } else {
             appendErrorMessage(
