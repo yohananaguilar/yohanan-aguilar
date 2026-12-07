@@ -1,33 +1,40 @@
 // Efeitos visuais globais: decrypt nos títulos e canvas animado.
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-export function applyDecryptEffect() {
-    const charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&";
-    
-    document.querySelectorAll(".decrypt-effect").forEach(element => {
-        element.onmouseover = (event) => {
-            if (reducedMotion.matches) return;
-            let progress = 0;
-            const targetText = event.target.dataset.value;
-            
-            const animationInterval = setInterval(() => {
-                if (reducedMotion.matches) {
-                    event.target.innerText = targetText;
-                    clearInterval(animationInterval);
-                    return;
-                }
-                event.target.innerText = event.target.innerText
-                    .split("")
-                    .map((char, index) => {
-                        if (index < progress) return targetText[index];
-                        return charset[Math.floor(Math.random() * 26)];
-                    })
-                    .join("");
+const DECRYPT_CHARSET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&';
+const decryptTimers = new WeakMap();
 
-                progress += 1 / 3;
-                if (progress >= targetText.length) clearInterval(animationInterval);
-            }, 30);
+function runDecryptEffect(element) {
+    if (reducedMotion.matches) return;
+
+    // Reiniciar o efeito cancela o intervalo anterior para que passagens repetidas do mouse não se acumulem.
+    clearInterval(decryptTimers.get(element));
+
+    const targetText = element.dataset.value;
+    let progress = 0;
+
+    const animationInterval = setInterval(() => {
+        if (progress >= targetText.length || reducedMotion.matches) {
+            clearInterval(animationInterval);
+            decryptTimers.delete(element);
+            element.textContent = targetText;
+            return;
         }
+
+        element.textContent = Array.from(targetText, (char, index) => {
+            if (index < progress || char === ' ') return char;
+            return DECRYPT_CHARSET[Math.floor(Math.random() * DECRYPT_CHARSET.length)];
+        }).join('');
+
+        progress += 1 / 3;
+    }, 30);
+
+    decryptTimers.set(element, animationInterval);
+}
+
+export function applyDecryptEffect() {
+    document.querySelectorAll('.decrypt-effect').forEach(element => {
+        element.onmouseover = () => runDecryptEffect(element);
     });
 }
 
