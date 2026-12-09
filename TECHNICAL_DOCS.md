@@ -24,11 +24,16 @@ src/
                 commands/
                     help.js
                     index.js
+                    navigation.js
                     output.js
+                    registry.js
+                    sections.js
+                    theme.js
                 features/
                     filesystem.js
                     mode.js
                     theme.js
+                    virtual-tree.js
                 input/
                     autocomplete.js
                     history.js
@@ -107,7 +112,7 @@ Os atalhos clicáveis (`[data-command]`, na barra do terminal e nos botões das 
 
 ### Dispatcher de comandos
 
-`commands/index.js` mantém o **registro de comandos** (`commandRegistry`): cada entrada define `name`, `aliases`, `usage`, `description`, `basic` e `run`. Dispatch, `help` e autocomplete leem desta lista; para criar um comando, adicione uma entrada. `basic: true` lista o comando no modo básico (todos continuam executáveis em qualquer modo). As seções (`home`, `about`, `projects`, `contact`) são geradas a partir das views.
+`commands/registry.js` mantém o **registro de comandos** (`commandRegistry`): cada entrada define `name`, `aliases`, `usage`, `description`, `basic` e `run`. Dispatch, `help` e autocomplete leem desta lista; para criar um comando, adicione uma entrada. `basic: true` lista o comando no modo básico (todos continuam executáveis em qualquer modo). `commands/sections.js` gera os comandos de seção (`home`, `about`, `projects`, `contact`) a partir das views; `commands/navigation.js` tem `openSection`; `commands/theme.js` trata o comando `theme`. `commands/index.js` é a fachada: `processCommand` (parsing e dispatch) e reexporta `openSection`, `listCommands`, `getAutocompleteCommands` e `getArgumentCompletions`.
 
 - navegação: `about` (alias `whoami`; inclui a stack tecnológica), `projects`, `contact`
 - utilitários: `help`, `clear`, `mode`, `theme` (inclui o tema `hacker`)
@@ -125,7 +130,7 @@ Os atalhos clicáveis (`[data-command]`, na barra do terminal e nos botões das 
 
 ### Sistema de arquivos virtual
 
-`features/filesystem.js` mantém uma árvore virtual e o caminho atual, com suporte a:
+`features/filesystem.js` mantém o caminho atual e os comandos sobre a árvore virtual (dados em `features/virtual-tree.js`), com suporte a:
 
 - caminhos absolutos e relativos
 - `.` e `..`
