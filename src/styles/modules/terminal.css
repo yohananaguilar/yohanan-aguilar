@@ -25,6 +25,31 @@
 .green { background: #27c93f; }
 .terminal-title { margin-left: auto; color: var(--text-muted); font-size: 0.82rem; }
 
+/* Só aparece no layout mobile (ver media query em main.css). */
+.terminal-toggle {
+    display: none;
+    margin-left: 12px;
+    font-family: var(--font-code);
+    font-size: 0.8rem;
+    color: var(--neon-blue);
+    background: rgba(229, 231, 235, 0.06);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    padding: 4px 12px;
+    cursor: pointer;
+}
+
+.terminal-toggle:hover,
+.terminal-toggle:focus-visible {
+    color: var(--neon-green);
+    border-color: var(--accent-green-border);
+}
+
+.terminal-toggle:focus-visible {
+    outline: 2px solid var(--text-main);
+    outline-offset: 2px;
+}
+
 .terminal-output {
     flex: 1;
     padding: 20px;

@@ -10,8 +10,23 @@ import { handleAutocomplete } from './input/autocomplete.js';
 import { initTheme } from './features/theme.js';
 
 const commandHistory = createCommandHistory(terminalInput);
+const terminalPanel = terminalOutput.closest('.sidebar-terminal');
+const terminalToggle = document.getElementById('terminal-toggle');
+const mobileLayout = window.matchMedia('(max-width: 900px)');
 
 initTheme();
+
+// No layout mobile a saída fica recolhida para dar espaço ao conteúdo; no desktop a classe não tem efeito.
+function setOutputCollapsed(collapsed) {
+    terminalPanel.classList.toggle('is-collapsed', collapsed);
+    terminalToggle.setAttribute('aria-expanded', String(!collapsed));
+    terminalToggle.textContent = collapsed ? 'Mostrar saída' : 'Ocultar saída';
+    if (!collapsed) terminalOutput.scrollTop = terminalOutput.scrollHeight;
+}
+
+terminalToggle.addEventListener('click', () => {
+    setOutputCollapsed(!terminalPanel.classList.contains('is-collapsed'));
+});
 
 terminalInput.addEventListener('keydown', async (event) => {
     if (event.key === 'Tab') {
@@ -37,6 +52,8 @@ terminalInput.addEventListener('keydown', async (event) => {
         terminalInput.value = '';
         if (command === '') return;
         commandHistory.save(command);
+        // Comando digitado precisa mostrar a resposta; os atalhos clicáveis só navegam e mantêm a saída recolhida.
+        if (mobileLayout.matches) setOutputCollapsed(false);
         await processCommand(command);
     }
 });
@@ -53,7 +70,7 @@ document.addEventListener('click', async (event) => {
 });
 
 // Clique em área vazia do terminal devolve o foco ao input, sem atrapalhar seleção de texto nem controles.
-terminalOutput.closest('.sidebar-terminal').addEventListener('click', (event) => {
+terminalPanel.addEventListener('click', (event) => {
     if (event.target.closest('button, a, input')) return;
     if (window.getSelection().toString() !== '') return;
     terminalInput.focus();

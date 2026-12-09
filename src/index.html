@@ -36,7 +36,7 @@
 
     <div class="os-container glass-panel is-hidden-before-boot">
         
-        <aside class="sidebar-terminal">
+        <aside class="sidebar-terminal is-collapsed">
             <div class="terminal-header">
                 <div class="buttons" aria-hidden="true">
                     <span class="dot red"></span>
@@ -44,6 +44,7 @@
                     <span class="dot green"></span>
                 </div>
                 <span class="terminal-title">sec-admin@os:~</span>
+                <button type="button" id="terminal-toggle" class="terminal-toggle" aria-expanded="false" aria-controls="term-output">Mostrar saída</button>
             </div>
             
             <div class="terminal-output" id="term-output" role="log" aria-label="Saída do terminal">

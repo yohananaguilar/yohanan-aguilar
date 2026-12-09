@@ -96,6 +96,7 @@ Fluxo macro:
 - `Tab` → autocomplete de comandos e de argumentos (`input/autocomplete.js`): `theme dr`, `mode p`, `cd do` e `cat docs/a`. As sugestões de cada comando vêm do campo `completions` do registro; `cd`/`cat` usam `listPathCompletions` (`features/filesystem.js`)
 - `ArrowUp/ArrowDown` → histórico (`input/history.js`)
 - `Ctrl+L` → limpa a saída do terminal; clicar em área livre do painel devolve o foco ao input
+- Layout mobile (≤ 900 px): a saída do terminal começa recolhida (`.is-collapsed`) e o botão `#terminal-toggle` do cabeçalho a mostra/oculta. Comandos digitados expandem a saída para mostrar a resposta; os atalhos clicáveis mantêm o estado. No desktop o botão fica oculto.
 - `Enter` → execução (`commands/index.js`)
 
 Os atalhos clicáveis (`[data-command]`, na barra do terminal e nos botões das views) são tratados por um listener de clique delegado; a barra inclui `[home]` para retornar à página inicial.
