@@ -12,9 +12,9 @@ function escapeHtml(value) {
 export function renderProjectCards() {
     return projects.map(project => {
         const tags = project.technologies.map(technology => `<span class="tech-tag">${escapeHtml(technology)}</span>`).join('');
-        // Se o arquivo não existir, a imagem é removida para não deixar um ícone quebrado no card.
+        // Imagem ausente é removida pelo roteador (core/router.js).
         const image = project.image
-            ? `<img class="project-image" src="${escapeHtml(project.image)}" alt="${escapeHtml(project.imageAlt ?? `Captura de tela de ${project.title}`)}" loading="lazy" onerror="this.remove()">`
+            ? `<img class="project-image" src="${escapeHtml(project.image)}" alt="${escapeHtml(project.imageAlt ?? `Captura de tela de ${project.title}`)}" loading="lazy">`
             : '';
 
         return `

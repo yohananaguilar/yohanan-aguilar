@@ -172,3 +172,5 @@ navigateToView(key)
 - Testes: `npm test` (`node --test`); o helper `tests/helpers/fake-dom.mjs` simula o DOM mínimo para importar os módulos do terminal.
 - Ao mover arquivos de `terminal`, revisar imports relativos entre `commands`, `features` e `input`.
 - Ao alterar mensagens do terminal, manter consistência entre modo `basic` e `pro`.
+- CSP (`<meta http-equiv="Content-Security-Policy">` em `index.html`): só scripts e estilos do próprio site, fontes do Google, `connect-src 'none'`. Não use `<script>` inline, atributos `style=`/`on*=` em HTML ou templates; para novos domínios externos (fontes, imagens, APIs), ajuste a política. A diretiva `frame-ancestors` não funciona em `<meta>`, só como cabeçalho HTTP do host.
+- CI: `.github/workflows/test.yml` roda `npm test` em push para `main` e em pull requests.

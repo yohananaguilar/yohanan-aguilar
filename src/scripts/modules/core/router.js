@@ -10,6 +10,12 @@ const BASE_TITLE = 'Yohanan Aguilar | Portfólio SecOS';
 let currentView = null;
 let transitionTimer = null;
 
+// Imagem de projeto ausente é removida para não deixar um ícone quebrado no card.
+// O evento error não propaga, então usa captura; handler inline violaria a CSP.
+mainDisplay.addEventListener('error', (event) => {
+    if (event.target.matches?.('img.project-image')) event.target.remove();
+}, true);
+
 export function getCurrentView() {
     return currentView;
 }
