@@ -1,42 +1,10 @@
 import { breadcrumb } from '../../core/state.js';
 import { navigateToView } from '../../core/router.js';
-import { profile, projects } from '../../data/profile.js';
+import { fileSystemTree } from './virtual-tree.js';
 
 const ROOT_SEGMENT = 'root';
 
-// Tecnologias vêm do catálogo de projetos para o conteúdo virtual não divergir das views.
-const projectTechnologies = [...new Set(projects.flatMap(project => project.technologies))];
-
-// Sistema de arquivos virtual usado pelos comandos ls/cd/cat/pwd.
-const fileSystemTree = {
-    root: {
-        type: 'dir',
-        children: {
-            home: { type: 'dir', view: 'home' },
-            about: { type: 'dir', view: 'about' },
-            projects: { type: 'dir', view: 'projects' },
-            contact: { type: 'dir', view: 'contact' },
-            docs: {
-                type: 'dir',
-                children: {
-                    'about.txt': {
-                        type: 'file',
-                        content: `${profile.name}\nEstudante de tecnologia com interesse em desenvolvimento de software, automação e segurança digital.`
-                    },
-                    'interesses.txt': {
-                        type: 'file',
-                        content: `Áreas de interesse:\n- Desenvolvimento de software\n- Automação\n- Segurança digital\n- Robótica (projeto acadêmico em equipe)`
-                    },
-                    'stack.txt': {
-                        type: 'file',
-                        content: `Tecnologias presentes nos projetos e estudos:\n${projectTechnologies.map(technology => `- ${technology}`).join('\n')}\n\nSem indicação de nível de domínio.`
-                    }
-                }
-            }
-        }
-    }
-};
-
+// Comandos ls/cd/cat/pwd operam sobre a árvore definida em virtual-tree.js.
 const currentPathSegments = [ROOT_SEGMENT];
 
 function toAbsolutePath(pathSegments) {
