@@ -11,6 +11,8 @@ src/
             core/
                 boot.js
                 effects.js
+                motion.js
+                particles.js
                 router.js
                 state.js
                 views.js
@@ -79,7 +81,9 @@ Fluxo macro:
 - `projects.js`: renderiza os cards de projeto a partir de `data/profile.js`.
 - `router.js`: troca de views com fade, atualização do breadcrumb e rota na URL (`#/<view>`). `navigateToView` cria uma entrada no histórico (ou substitui a entrada quando a URL ainda não tem rota válida); o botão voltar/avançar dispara `hashchange`, tratado em `terminal/index.js`, que reabre a seção sem nova entrada. O `document.title` acompanha a seção.
 - `boot.js`: sequência de logs com skip via botão, `Enter` ou `Esc`; aparece só na primeira visita da sessão (`sessionStorage`, chave `boot-seen`) e não bloqueia a entrada quando movimento reduzido está ativado.
-- `effects.js`: decrypt effect nos títulos e render de partículas no canvas.
+- `effects.js`: efeito decrypt nos títulos.
+- `particles.js`: canvas de partículas de fundo (inicializa ao ser importado por `app.js`).
+- `motion.js`: `reducedMotion` compartilhado pelos efeitos.
 
 ## 🗃️ Dados (`scripts/modules/data`)
 
@@ -128,7 +132,7 @@ Os atalhos clicáveis (`[data-command]`, na barra do terminal e nos botões das 
 - proteção de raiz (não sobe acima de `/root`)
 - sincronização do breadcrumb sem navegação forçada (`syncVirtualPath`)
 
-## 🎨 Efeitos visuais (`core/effects.js` + `styles/modules/effects.css`)
+## 🎨 Efeitos visuais (`core/effects.js`, `core/particles.js` + `styles/modules/effects.css`)
 
 - `applyDecryptEffect()`: animação de "revelação" de títulos com charset randômico.
 - `animateParticles()`: loop de partículas e conexões a 30 fps, pausado durante scroll e com a aba oculta. Com movimento reduzido, as partículas ficam estáticas e o efeito de título é desativado.
