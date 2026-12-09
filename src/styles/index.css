@@ -2,4 +2,7 @@
 @import url('modules/base.css');
 @import url('modules/terminal.css');
 @import url('modules/main.css');
+@import url('modules/cards.css');
+@import url('modules/buttons.css');
+@import url('modules/responsive.css');
 @import url('modules/effects.css');

@@ -1,0 +1,17 @@
+/* Layout mobile: importado depois dos demais módulos para sobrescrevê-los. */
+
+@media (max-width: 900px) {
+    body { padding: 0; }
+    .os-container { flex-direction: column; border-radius: 0; border: none; }
+    .sidebar-terminal { width: 100%; flex: 0 1 34%; min-height: 0; border-right: none; border-bottom: 1px solid var(--border-color); }
+    .sidebar-terminal.is-collapsed { flex: 0 0 auto; }
+    .sidebar-terminal.is-collapsed .terminal-output { display: none; }
+    .terminal-toggle { display: inline-block; }
+    .terminal-header { padding: 8px 15px; }
+    .terminal-output { min-height: 0; padding: 8px 15px; }
+    .quick-actions { gap: 5px; padding: 6px 15px; }
+    .terminal-input-line { padding: 8px 15px; }
+    .main-display { flex: 1 1 66%; }
+    .screen-content { padding: 20px; }
+    .view-title { font-size: 1.8rem; }
+}

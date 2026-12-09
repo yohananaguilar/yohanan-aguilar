@@ -41,8 +41,11 @@ src/
         index.css
         modules/
             base.css
+            buttons.css
+            cards.css
             effects.css
             main.css
+            responsive.css
             terminal.css
 ```
 
@@ -178,6 +181,9 @@ navigateToView(key)
 ```
 
 ## ✅ Observações de manutenção
+
+- **Modularização:** cada arquivo de código tem uma responsabilidade e no máximo 200 linhas (JS, CSS e HTML em `src/`). Ao se aproximar do limite, divida em módulos e mantenha o arquivo original como fachada com as mesmas exportações, para não quebrar importadores. `tests/structure.test.mjs` falha se algum arquivo passar do limite.
+- CSS: a ordem dos `@import` em `styles/index.css` define a cascata; `responsive.css` vem depois dos demais módulos para sobrescrevê-los.
 
 - Testes: `npm test` (`node --test`); o helper `tests/helpers/fake-dom.mjs` simula o DOM mínimo para importar os módulos do terminal.
 - Ao mover arquivos de `terminal`, revisar imports relativos entre `commands`, `features` e `input`.
