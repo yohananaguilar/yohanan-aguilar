@@ -24,8 +24,17 @@ function createPipeline() {
 const FULL = { width: 960, height: 540 };
 const SMALL = { width: 480, height: 270 };
 
-await createPipeline().resize({ ...FULL, fit: 'cover' }).webp({ quality: 80 }).toFile(`${outputDirectory}${name}-960.webp`);
-await createPipeline().resize({ ...SMALL, fit: 'cover' }).webp({ quality: 78 }).toFile(`${outputDirectory}${name}-480.webp`);
-await createPipeline().resize({ ...FULL, fit: 'cover' }).jpeg({ quality: 80, mozjpeg: true }).toFile(`${outputDirectory}${name}-960.jpg`);
+await createPipeline()
+    .resize({ ...FULL, fit: 'cover' })
+    .webp({ quality: 80 })
+    .toFile(`${outputDirectory}${name}-960.webp`);
+await createPipeline()
+    .resize({ ...SMALL, fit: 'cover' })
+    .webp({ quality: 78 })
+    .toFile(`${outputDirectory}${name}-480.webp`);
+await createPipeline()
+    .resize({ ...FULL, fit: 'cover' })
+    .jpeg({ quality: 80, mozjpeg: true })
+    .toFile(`${outputDirectory}${name}-960.jpg`);
 
 console.log(`Geradas: ${name}-480.webp, ${name}-960.webp e ${name}-960.jpg em src/assets/projects/`);

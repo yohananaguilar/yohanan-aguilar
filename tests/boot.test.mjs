@@ -10,12 +10,16 @@ test('com movimento reduzido o boot termina imediatamente e é lembrado na sess�
     dom.setReducedMotion(true);
     let ready = 0;
 
-    initBoot(() => { ready += 1; });
+    initBoot(() => {
+        ready += 1;
+    });
 
     assert.equal(ready, 1);
     assert.equal(sessionStorage.getItem('boot-seen'), '1');
     assert.ok(dom.element('boot-screen').classes.has('boot-hidden'));
-    assert.ok(dom.element('os-container').classes.has('boot-ready') || dom.element('.os-container').classes.has('boot-ready'));
+    assert.ok(
+        dom.element('os-container').classes.has('boot-ready') || dom.element('.os-container').classes.has('boot-ready')
+    );
 });
 
 test('depois da primeira visita da sessão o boot é pulado', () => {
@@ -23,7 +27,9 @@ test('depois da primeira visita da sessão o boot é pulado', () => {
     dom.setReducedMotion(false);
     let ready = 0;
 
-    initBoot(() => { ready += 1; });
+    initBoot(() => {
+        ready += 1;
+    });
 
     assert.equal(ready, 1);
 });
@@ -33,7 +39,9 @@ test('Escape pula a animação e finaliza o boot uma única vez', async () => {
     dom.setReducedMotion(false);
     let ready = 0;
 
-    initBoot(() => { ready += 1; });
+    initBoot(() => {
+        ready += 1;
+    });
     assert.equal(ready, 0);
 
     dom.dispatchWindowEvent('keydown', { key: 'Escape' });

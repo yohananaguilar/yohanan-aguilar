@@ -12,12 +12,7 @@ import { isProMode, listTerminalModes } from '../features/mode.js';
 import { showHelp, handleModeCommand } from './help.js';
 import { handleThemeCommand } from './theme.js';
 import { sectionCommands } from './sections.js';
-import {
-    appendTerminalMessage,
-    appendErrorMessage,
-    appendSuccessMessage,
-    showSecret
-} from './output.js';
+import { appendTerminalMessage, appendErrorMessage, appendSuccessMessage, showSecret } from './output.js';
 
 function appendResult(result, { successClass = false } = {}) {
     if (!result.ok) {
@@ -97,7 +92,9 @@ const commandRegistry = [
         name: 'clear',
         description: 'Limpa o terminal',
         basic: true,
-        run: () => { terminalOutput.innerHTML = ''; }
+        run: () => {
+            terminalOutput.innerHTML = '';
+        }
     }
 ];
 

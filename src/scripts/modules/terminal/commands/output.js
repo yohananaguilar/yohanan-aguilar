@@ -2,7 +2,7 @@
 
 export { escapeHtml } from '../../core/html.js';
 
-const secretArt = `
+const secretArt = String.raw`
      _____ _                 _       _   
     / ____| |               | |     | |  
    | (___ | |__   ___   ___ | |_ ___| |__

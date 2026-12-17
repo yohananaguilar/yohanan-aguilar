@@ -29,7 +29,7 @@ export function initPanel({ terminalInput, terminalOutput }) {
     });
 
     // Clique em área vazia do terminal devolve o foco ao input, sem atrapalhar seleção de texto nem controles.
-    panel.addEventListener('click', (event) => {
+    panel.addEventListener('click', event => {
         if (event.target.closest('button, a, input')) return;
         if (window.getSelection().toString() !== '') return;
         terminalInput.focus();

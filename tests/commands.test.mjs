@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { installFakeDom } from './helpers/fake-dom.mjs';
 
 const dom = installFakeDom();
-const { processCommand, getAutocompleteCommands, getArgumentCompletions } = await import('../src/scripts/modules/terminal/commands/index.js');
+const { processCommand, getAutocompleteCommands, getArgumentCompletions } =
+    await import('../src/scripts/modules/terminal/commands/index.js');
 
 async function run(command) {
     dom.reset();

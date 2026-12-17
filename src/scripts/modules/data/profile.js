@@ -17,7 +17,8 @@ export const projects = [
         name: 'LogCoach',
         title: 'LogCoach',
         context: 'Projeto acadêmico em equipe',
-        description: 'Aplicação que analisa logs de combate de World of Warcraft e apresenta diagnósticos em português.',
+        description:
+            'Aplicação que analisa logs de combate de World of Warcraft e apresenta diagnósticos em português.',
         detail: 'O projeto combina interface web, API e análise de dados do Warcraft Logs.',
         technologies: ['React', 'Python', 'FastAPI'],
         demoUrl: 'https://logcoach.vercel.app/',
@@ -33,7 +34,8 @@ export const projects = [
         detail: 'O repositório reúne atividades de formação, controle de motores e comunicação serial.',
         technologies: ['C++', 'ESP32', 'Robótica'],
         image: 'assets/projects/soccer-robots',
-        imageAlt: 'Três robôs móveis com as capas Voldemort, Capitão JS e Pac-Man, ao lado de um celular com o aplicativo de controle'
+        imageAlt:
+            'Três robôs móveis com as capas Voldemort, Capitão JS e Pac-Man, ao lado de um celular com o aplicativo de controle'
     },
     {
         owner: profile.githubUsername,
@@ -49,7 +51,8 @@ export const projects = [
         name: 'projeto-android',
         title: 'História do Android',
         context: 'Projeto de curso',
-        description: 'Página sobre a história do mascote Android, desenvolvida como desafio de HTML e CSS do Curso em Vídeo.',
+        description:
+            'Página sobre a história do mascote Android, desenvolvida como desafio de HTML e CSS do Curso em Vídeo.',
         detail: 'O projeto apresenta conteúdo em formato de artigo com imagens e vídeo.',
         technologies: ['HTML', 'CSS']
     }

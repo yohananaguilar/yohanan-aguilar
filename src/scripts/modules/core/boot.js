@@ -69,7 +69,10 @@ export function initBoot(onReady) {
         }
 
         if (!bootSkipRequested) {
-            bootLogs.insertAdjacentHTML('beforeend', '<div class="boot-log-line boot-log-final">[READY] Sistema pronto.</div>');
+            bootLogs.insertAdjacentHTML(
+                'beforeend',
+                '<div class="boot-log-line boot-log-final">[READY] Sistema pronto.</div>'
+            );
             await wait(450);
         }
 
@@ -83,7 +86,7 @@ export function initBoot(onReady) {
     }
 
     bootSkip.addEventListener('click', skipBoot);
-    window.addEventListener('keydown', (event) => {
+    window.addEventListener('keydown', event => {
         if (bootFinished) return;
 
         if (event.key === 'Escape' || event.key === 'Enter') {

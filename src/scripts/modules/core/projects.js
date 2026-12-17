@@ -3,10 +3,13 @@ import { escapeHtml } from './html.js';
 import { renderProjectImage } from './project-image.js';
 
 export function renderProjectCards() {
-    return projects.map(project => {
-        const tags = project.technologies.map(technology => `<span class="tech-tag">${escapeHtml(technology)}</span>`).join('');
+    return projects
+        .map(project => {
+            const tags = project.technologies
+                .map(technology => `<span class="tech-tag">${escapeHtml(technology)}</span>`)
+                .join('');
 
-        return `
+            return `
             <article class="card project-card">
                 ${renderProjectImage(project)}
                 <p class="project-context">${escapeHtml(project.context)}</p>
@@ -20,5 +23,6 @@ export function renderProjectCards() {
                 </div>
             </article>
         `;
-    }).join('');
+        })
+        .join('');
 }

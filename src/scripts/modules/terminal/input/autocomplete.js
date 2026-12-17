@@ -37,8 +37,9 @@ export function resolveCompletion(rawValue, availableCommands, getArgumentComple
     } else {
         const commandName = value.slice(0, separatorIndex).toLowerCase();
         prefix = value.slice(separatorIndex).trimStart();
-        candidates = getArgumentCompletions(commandName, prefix)
-            .filter(candidate => startsWithIgnoreCase(candidate, prefix));
+        candidates = getArgumentCompletions(commandName, prefix).filter(candidate =>
+            startsWithIgnoreCase(candidate, prefix)
+        );
         buildValue = candidate => `${commandName} ${candidate}`;
         // Em caminhos, lista só o último segmento de cada sugestão.
         displayOffset = prefix.lastIndexOf('/') + 1;

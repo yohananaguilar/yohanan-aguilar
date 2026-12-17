@@ -57,7 +57,14 @@ test('ignora dados corrompidos e storage indisponível', () => {
     createCommandHistory(input, corrupted).navigate('ArrowUp');
     assert.equal(input.value, '');
 
-    const broken = { getItem: () => { throw new Error('bloqueado'); }, setItem: () => { throw new Error('cheio'); } };
+    const broken = {
+        getItem: () => {
+            throw new Error('bloqueado');
+        },
+        setItem: () => {
+            throw new Error('cheio');
+        }
+    };
     const history = createCommandHistory(input, broken);
     assert.doesNotThrow(() => history.save('help'));
     history.navigate('ArrowUp');

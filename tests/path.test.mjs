@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resolvePathSegments, getNodeFromSegments, toAbsolutePath } from '../src/scripts/modules/terminal/features/path.js';
+import {
+    resolvePathSegments,
+    getNodeFromSegments,
+    toAbsolutePath
+} from '../src/scripts/modules/terminal/features/path.js';
 
 test('resolve caminhos relativos, absolutos, "." e ".."', () => {
     const docs = ['root', 'docs'];

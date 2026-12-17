@@ -1,12 +1,7 @@
 // Comando theme: lista e aplica temas visuais.
 import { terminalOutput } from '../../core/state.js';
 import { applyTheme, getCurrentTheme, listThemes } from '../features/theme.js';
-import {
-    appendTerminalMessage,
-    appendErrorMessage,
-    appendSuccessMessage,
-    escapeHtml
-} from './output.js';
+import { appendTerminalMessage, appendErrorMessage, appendSuccessMessage, escapeHtml } from './output.js';
 
 export function handleThemeCommand(themeArg) {
     if (!themeArg || themeArg === 'list') {

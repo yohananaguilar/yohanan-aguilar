@@ -1,16 +1,25 @@
 /* Efeitos visuais: modos, brilho, scanlines e ajustes de interface. */
 
 /* Tema hacker */
-body[data-theme="hacker"] {
+body[data-theme='hacker'] {
     background-color: #09090b;
     color: #e5e7eb;
 }
-body[data-theme="hacker"] .terminal-output { color: #e5e7eb; }
-body[data-theme="hacker"] .prompt { color: #f5f7fa; }
+body[data-theme='hacker'] .terminal-output {
+    color: #e5e7eb;
+}
+body[data-theme='hacker'] .prompt {
+    color: #f5f7fa;
+}
 
 /* Terminal à direita */
-.os-container.terminal-right { flex-direction: row-reverse; }
-.os-container.terminal-right .sidebar-terminal { border-right: none; border-left: 1px solid var(--border-color); }
+.os-container.terminal-right {
+    flex-direction: row-reverse;
+}
+.os-container.terminal-right .sidebar-terminal {
+    border-right: none;
+    border-left: 1px solid var(--border-color);
+}
 
 /* Scrollbar */
 ::-webkit-scrollbar {
@@ -34,12 +43,18 @@ body[data-theme="hacker"] .prompt { color: #f5f7fa; }
     margin-left: 2px;
 }
 @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
 }
 
 /* Glow */
-.cmd-success, .status-online { 
+.cmd-success,
+.status-online {
     text-shadow: 0 0 4px rgba(229, 231, 235, 0.2);
 }
 .view-title {
@@ -52,10 +67,13 @@ body[data-theme="hacker"] .prompt { color: #f5f7fa; }
 }
 
 .os-container::after {
-    content: " ";
+    content: ' ';
     display: block;
     position: absolute;
-    top: 0; left: 0; bottom: 0; right: 0;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
     background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.06) 50%);
     background-size: 100% 6px;
     z-index: 10;

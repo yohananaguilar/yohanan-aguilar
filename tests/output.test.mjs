@@ -20,7 +20,10 @@ test('erro e sucesso usam classes próprias', () => {
 });
 
 test('escapeHtml neutraliza marcação e aspas', () => {
-    assert.equal(output.escapeHtml(`<img src="x" onerror='y'>&`), '&lt;img src=&quot;x&quot; onerror=&#039;y&#039;&gt;&amp;');
+    assert.equal(
+        output.escapeHtml(`<img src="x" onerror='y'>&`),
+        '&lt;img src=&quot;x&quot; onerror=&#039;y&#039;&gt;&amp;'
+    );
     assert.equal(output.escapeHtml(42), '42');
 });
 
@@ -28,4 +31,14 @@ test('o comando secret imprime a arte em um bloco pre', () => {
     dom.reset();
     output.showSecret(dom.output());
     assert.match(dom.output().innerHTML, /<pre>[\s\S]*<\/pre>/);
+});
+
+test('a arte do secret preserva as barras invertidas, uma linha por linha do desenho', () => {
+    dom.reset();
+    output.showSecret(dom.output());
+    const art = dom.output().innerHTML.match(/<pre>([\s\S]*)<\/pre>/)[1];
+    const lines = art.split('\n').filter(line => line.trim() !== '');
+
+    assert.equal(lines.length, 6);
+    assert.match(lines[3], /\\___ \\\| '_ \\ \/ _ \\ \/ _ \\\|/);
 });

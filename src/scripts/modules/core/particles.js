@@ -53,14 +53,18 @@ function animateParticles(timestamp = performance.now()) {
 
 function bindEvents() {
     // O evento scroll não propaga; a captura pega qualquer contêiner rolável.
-    window.addEventListener('scroll', () => {
-        isScrolling = true;
-        clearTimeout(scrollIdleTimer);
-        scrollIdleTimer = setTimeout(() => {
-            isScrolling = false;
-            scheduleFrame();
-        }, SCROLL_IDLE_MS);
-    }, { capture: true, passive: true });
+    window.addEventListener(
+        'scroll',
+        () => {
+            isScrolling = true;
+            clearTimeout(scrollIdleTimer);
+            scrollIdleTimer = setTimeout(() => {
+                isScrolling = false;
+                scheduleFrame();
+            }, SCROLL_IDLE_MS);
+        },
+        { capture: true, passive: true }
+    );
 
     document.addEventListener('visibilitychange', scheduleFrame);
 
@@ -74,7 +78,7 @@ function bindEvents() {
         }
     });
 
-    window.addEventListener('mousemove', (event) => {
+    window.addEventListener('mousemove', event => {
         pointer.x = event.clientX;
         pointer.y = event.clientY;
         pointer.active = true;

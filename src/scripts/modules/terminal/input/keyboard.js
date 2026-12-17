@@ -13,7 +13,7 @@ function hasSelection(terminalInput) {
 }
 
 export function bindKeyboard({ terminalInput, terminalOutput, history, onSubmit }) {
-    terminalInput.addEventListener('keydown', async (event) => {
+    terminalInput.addEventListener('keydown', async event => {
         if (event.key === 'Tab') {
             event.preventDefault();
             runAutocomplete(terminalInput, terminalOutput);

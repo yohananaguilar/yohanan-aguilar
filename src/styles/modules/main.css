@@ -18,23 +18,28 @@
     background: rgba(20, 21, 25, 0.75);
 }
 
-.status-online { color: var(--neon-green); letter-spacing: 1px; }
+.status-online {
+    color: var(--neon-green);
+    letter-spacing: 1px;
+}
 
 .screen-content {
     flex: 1;
     padding: 40px;
-    overflow-y: auto; 
+    overflow-y: auto;
     contain: paint;
     transform: translateY(0);
-    transition: opacity 220ms ease-out, transform 220ms ease-out;
+    transition:
+        opacity 220ms ease-out,
+        transform 220ms ease-out;
 }
 
-.view-title { 
-    font-family: var(--font-tech); 
-    font-size: 2.5rem; 
-    color: #e2e8f0; 
+.view-title {
+    font-family: var(--font-tech);
+    font-size: 2.5rem;
+    color: #e2e8f0;
     margin-bottom: 14px;
-    text-transform: uppercase; 
+    text-transform: uppercase;
     letter-spacing: 2px;
 }
 .view-subtitle {
@@ -45,7 +50,12 @@
     text-transform: uppercase;
     letter-spacing: 1px;
 }
-.view-text { color: var(--text-main); line-height: 1.8; margin-bottom: 20px; font-size: 1.05rem; }
+.view-text {
+    color: var(--text-main);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+}
 
 .view-kicker {
     color: var(--neon-green);
@@ -55,4 +65,8 @@
     margin-bottom: 14px;
 }
 
-.view-hint { margin-top: 28px; font-size: 0.9rem; color: var(--text-muted); }
+.view-hint {
+    margin-top: 28px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}

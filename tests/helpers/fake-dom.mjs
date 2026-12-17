@@ -10,13 +10,16 @@ function createStorage() {
 }
 
 function createCanvasContext() {
-    return new Proxy({}, {
-        get: (target, property) => (property in target ? target[property] : () => {}),
-        set: (target, property, value) => {
-            target[property] = value;
-            return true;
+    return new Proxy(
+        {},
+        {
+            get: (target, property) => (property in target ? target[property] : () => {}),
+            set: (target, property, value) => {
+                target[property] = value;
+                return true;
+            }
         }
-    });
+    );
 }
 
 // Extrai o <h1> do HTML renderizado para o roteador poder ler título e data-value.
@@ -73,7 +76,14 @@ export function installFakeDom({ reducedMotion = true } = {}) {
         querySelector: selector => getElement(selector),
         querySelectorAll: () => [],
         addEventListener() {},
-        documentElement: { style: { properties: {}, setProperty(name, value) { this.properties[name] = value; } } },
+        documentElement: {
+            style: {
+                properties: {},
+                setProperty(name, value) {
+                    this.properties[name] = value;
+                }
+            }
+        },
         body: { dataset: {} },
         activeElement: null,
         hidden: false,
@@ -101,7 +111,12 @@ export function installFakeDom({ reducedMotion = true } = {}) {
         (windowListeners[type] ??= []).push(listener);
     };
     // Movimento reduzido (padrão) evita o laço de animação do canvas e o boot demorado.
-    globalThis.matchMedia = () => ({ get matches() { return motion.matches; }, addEventListener() {} });
+    globalThis.matchMedia = () => ({
+        get matches() {
+            return motion.matches;
+        },
+        addEventListener() {}
+    });
 
     return {
         element: getElement,

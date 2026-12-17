@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { installFakeDom } from './helpers/fake-dom.mjs';
 
 installFakeDom();
-const { applyTheme, getCurrentTheme, initTheme, listThemes } = await import('../src/scripts/modules/terminal/features/theme.js');
+const { applyTheme, getCurrentTheme, initTheme, listThemes } =
+    await import('../src/scripts/modules/terminal/features/theme.js');
 
 test('aplica um tema, grava a escolha e atualiza o data-theme', () => {
     assert.equal(applyTheme('dracula'), true);

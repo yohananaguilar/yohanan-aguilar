@@ -1,13 +1,21 @@
 /* Botões e grupos de chamadas para ação. */
 
 .btn-cyber {
-    display: inline-block; padding: 12px 24px;
+    display: inline-block;
+    padding: 12px 24px;
     background: linear-gradient(135deg, var(--neon-green), var(--accent-green-soft));
     color: #0b0b0c;
-    font-family: inherit; font-size: 1rem;
-    font-weight: 600; text-decoration: none; border: none; cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
     clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
-    transition: transform 220ms ease-out, box-shadow 220ms ease-out, filter 220ms ease-out;
+    transition:
+        transform 220ms ease-out,
+        box-shadow 220ms ease-out,
+        filter 220ms ease-out;
     margin-top: 20px;
 }
 .btn-cyber:hover,
@@ -34,4 +42,6 @@
     gap: 12px;
     margin-top: 16px;
 }
-.cta-group .btn-cyber { margin-top: 0; }
+.cta-group .btn-cyber {
+    margin-top: 0;
+}

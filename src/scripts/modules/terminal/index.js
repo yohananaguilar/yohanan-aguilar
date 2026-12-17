@@ -23,7 +23,7 @@ export function initTerminal() {
     });
 
     // Atalhos clicáveis (barra do terminal e botões das views): executam o comando como se tivesse sido digitado.
-    document.addEventListener('click', async (event) => {
+    document.addEventListener('click', async event => {
         const trigger = event.target.closest('[data-command]');
         if (!trigger) return;
 

@@ -31,7 +31,10 @@ test('cards exibem a captura de tela apenas quando o projeto define uma imagem',
         const view = createProjectsView();
         assert.equal(countImages(), before + 1);
         assert.match(view, /src="assets\/projects\/exemplo-960\.jpg"/);
-        assert.match(view, /srcset="assets\/projects\/exemplo-480\.webp 480w, assets\/projects\/exemplo-960\.webp 960w"/);
+        assert.match(
+            view,
+            /srcset="assets\/projects\/exemplo-480\.webp 480w, assets\/projects\/exemplo-960\.webp 960w"/
+        );
         assert.match(view, /alt="Tela inicial do &lt;Exemplo&gt;"/);
     } finally {
         delete withoutImage.image;
@@ -53,7 +56,10 @@ test('todos os arquivos de imagem referenciados no catálogo existem', () => {
 
     for (const project of imageProjects) {
         for (const suffix of ['-480.webp', '-960.webp', '-960.jpg']) {
-            assert.ok(existsSync(new URL(`${project.image}${suffix}`, sourceRoot)), `${project.image}${suffix} não existe`);
+            assert.ok(
+                existsSync(new URL(`${project.image}${suffix}`, sourceRoot)),
+                `${project.image}${suffix} não existe`
+            );
         }
     }
 });

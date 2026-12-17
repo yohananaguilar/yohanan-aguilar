@@ -34,7 +34,7 @@ export class Particle {
 
             if (distance > 0 && distance < POINTER_INFLUENCE_RADIUS) {
                 // Força proporcional à proximidade para efeito responsivo sem "saltos" bruscos.
-                const intensity = 1 - (distance / POINTER_INFLUENCE_RADIUS);
+                const intensity = 1 - distance / POINTER_INFLUENCE_RADIUS;
                 this.velocityX += (dx / distance) * POINTER_FORCE * intensity;
                 this.velocityY += (dy / distance) * POINTER_FORCE * intensity;
             }
@@ -63,7 +63,7 @@ export class Particle {
         const dy = this.y - otherParticle.y;
         const distance = Math.sqrt(dx * dx + dy * dy);
         if (distance < CONNECTION_DISTANCE) {
-            const opacity = 0.45 - (distance / (CONNECTION_DISTANCE * 1.3));
+            const opacity = 0.45 - distance / (CONNECTION_DISTANCE * 1.3);
             context.strokeStyle = `rgba(203, 213, 225, ${Math.max(opacity, 0.05)})`;
             context.lineWidth = 0.5;
             context.beginPath();
