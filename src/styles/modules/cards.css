@@ -53,9 +53,11 @@
     font-size: 0.8rem;
     margin-bottom: 10px;
 }
+.project-card picture { display: block; }
 .project-card .project-image {
     display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
     border: 1px solid var(--border-color);

@@ -10,7 +10,8 @@ export const profile = {
 };
 
 export const projects = [
-    // Campos opcionais: demoUrl, image (caminho relativo a src/, ex.: 'assets/projects/logcoach.png') e imageAlt.
+    // Campos opcionais: demoUrl, image (caminho base sem extensão, ex.: 'assets/projects/logcoach') e imageAlt.
+    // Gere as imagens com: node tools/optimize-image.mjs <foto> <nome>
     {
         owner: 'jp4inbr',
         name: 'LogCoach',
@@ -20,7 +21,7 @@ export const projects = [
         detail: 'O projeto combina interface web, API e análise de dados do Warcraft Logs.',
         technologies: ['React', 'Python', 'FastAPI'],
         demoUrl: 'https://logcoach.vercel.app/',
-        image: 'assets/projects/logcoach.jpg',
+        image: 'assets/projects/logcoach',
         imageAlt: 'Página inicial do LogCoach com o campo para colar o link do relatório do Warcraft Logs'
     },
     {
@@ -30,7 +31,9 @@ export const projects = [
         context: 'Projeto acadêmico em equipe',
         description: 'Extensão universitária de robótica com firmware, eletrônica e robôs móveis para futebol.',
         detail: 'O repositório reúne atividades de formação, controle de motores e comunicação serial.',
-        technologies: ['C++', 'ESP32', 'Robótica']
+        technologies: ['C++', 'ESP32', 'Robótica'],
+        image: 'assets/projects/soccer-robots',
+        imageAlt: 'Três robôs móveis com as capas Voldemort, Capitão JS e Pac-Man, ao lado de um celular com o aplicativo de controle'
     },
     {
         owner: profile.githubUsername,

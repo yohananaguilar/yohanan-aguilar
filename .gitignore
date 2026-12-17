@@ -175,3 +175,6 @@ $RECYCLE.BIN/
 *.7z
 *.tar
 *.gz
+
+# Fotos originais (podem incluir pessoas); só as versões otimizadas em src/assets são versionadas
+/fotos robos/

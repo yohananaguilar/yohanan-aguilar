@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { createProjectsView } from '../src/scripts/modules/core/views.js';
 import { projects } from '../src/scripts/modules/data/profile.js';
 
@@ -24,12 +25,13 @@ test('cards exibem a captura de tela apenas quando o projeto define uma imagem',
     const withoutImage = projects.find(project => !project.image);
     const before = countImages();
 
-    withoutImage.image = 'assets/projects/exemplo.png';
+    withoutImage.image = 'assets/projects/exemplo';
     withoutImage.imageAlt = 'Tela inicial do <Exemplo>';
     try {
         const view = createProjectsView();
         assert.equal(countImages(), before + 1);
-        assert.match(view, /src="assets\/projects\/exemplo\.png"/);
+        assert.match(view, /src="assets\/projects\/exemplo-960\.jpg"/);
+        assert.match(view, /srcset="assets\/projects\/exemplo-480\.webp 480w, assets\/projects\/exemplo-960\.webp 960w"/);
         assert.match(view, /alt="Tela inicial do &lt;Exemplo&gt;"/);
     } finally {
         delete withoutImage.image;
@@ -38,6 +40,20 @@ test('cards exibem a captura de tela apenas quando o projeto define uma imagem',
     assert.equal(countImages(), before);
 });
 
-test('o card do LogCoach usa a captura de tela do repositório', () => {
-    assert.match(createProjectsView(), /src="assets\/projects\/logcoach\.jpg"/);
+test('os cards do LogCoach e dos robôs usam as imagens do catálogo', () => {
+    const view = createProjectsView();
+    assert.match(view, /src="assets\/projects\/logcoach-960\.jpg"/);
+    assert.match(view, /src="assets\/projects\/soccer-robots-960\.jpg"/);
+});
+
+test('todos os arquivos de imagem referenciados no catálogo existem', () => {
+    const sourceRoot = new URL('../src/', import.meta.url);
+    const imageProjects = projects.filter(project => project.image);
+    assert.ok(imageProjects.length >= 2);
+
+    for (const project of imageProjects) {
+        for (const suffix of ['-480.webp', '-960.webp', '-960.jpg']) {
+            assert.ok(existsSync(new URL(`${project.image}${suffix}`, sourceRoot)), `${project.image}${suffix} não existe`);
+        }
+    }
 });

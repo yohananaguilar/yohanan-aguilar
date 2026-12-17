@@ -1,5 +1,7 @@
 // Utilitários de renderização e sanitização de saída no terminal.
 
+export { escapeHtml } from '../../core/html.js';
+
 const secretArt = `
      _____ _                 _       _   
     / ____| |               | |     | |  
@@ -24,13 +26,4 @@ export function appendErrorMessage(terminalOutput, message) {
 
 export function appendSuccessMessage(terminalOutput, message) {
     appendTerminalMessage(terminalOutput, `<div class="cmd-success">${message}</div>`);
-}
-
-export function escapeHtml(text) {
-    return String(text)
-        .replaceAll('&', '&amp;')
-        .replaceAll('<', '&lt;')
-        .replaceAll('>', '&gt;')
-        .replaceAll('"', '&quot;')
-        .replaceAll("'", '&#039;');
 }
