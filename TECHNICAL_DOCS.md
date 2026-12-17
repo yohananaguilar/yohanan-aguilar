@@ -11,8 +11,11 @@ src/
             core/
                 boot.js
                 effects.js
+                html.js
                 motion.js
+                particle.js
                 particles.js
+                project-image.js
                 router.js
                 state.js
                 views.js
@@ -21,6 +24,7 @@ src/
                 profile.js
             terminal/
                 index.js
+                panel.js
                 commands/
                     help.js
                     index.js
@@ -33,11 +37,13 @@ src/
                 features/
                     filesystem.js
                     mode.js
+                    path.js
                     theme.js
                     virtual-tree.js
                 input/
                     autocomplete.js
                     history.js
+                    keyboard.js
     styles/
         index.css
         modules/
@@ -78,10 +84,10 @@ O Terminal SecOS é um portfólio interativo em JavaScript modular. A navegaçã
 
 Fluxo macro:
 
-1. `app.js` inicializa estado, efeitos e terminal.
+1. `app.js` chama `initParticles()` e `initTerminal()` (nenhum módulo registra listeners ou toca o DOM só por ser importado, exceto `core/state.js`, que apenas guarda as referências de DOM).
 2. `core/boot.js` executa a sequência de boot.
 3. Ao terminar boot, `app.js` abre a seção indicada pela URL (`#/about`, `#/projects`...) ou, sem rota válida, a view inicial (`home`).
-4. `terminal/index.js` escuta teclado e delega comandos para `terminal/commands/index.js`.
+4. `terminal/index.js` (`initTerminal`) liga teclado (`input/keyboard.js`), painel (`panel.js`) e atalhos, e delega comandos para `terminal/commands/index.js`.
 
 ## 📦 Núcleo (`scripts/modules/core`)
 
@@ -91,7 +97,7 @@ Fluxo macro:
 - `router.js`: troca de views com fade, atualização do breadcrumb e rota na URL (`#/<view>`). `navigateToView` cria uma entrada no histórico (ou substitui a entrada quando a URL ainda não tem rota válida); o botão voltar/avançar dispara `hashchange`, tratado em `terminal/index.js`, que reabre a seção sem nova entrada. O `document.title` acompanha a seção.
 - `boot.js`: sequência de logs com skip via botão, `Enter` ou `Esc`; aparece só na primeira visita da sessão (`sessionStorage`, chave `boot-seen`) e não bloqueia a entrada quando movimento reduzido está ativado.
 - `effects.js`: efeito decrypt nos títulos.
-- `particles.js`: canvas de partículas de fundo (inicializa ao ser importado por `app.js`).
+- `particles.js`: laço de animação e eventos do canvas de fundo (`initParticles()`, chamada por `app.js`); `particle.js` tem a classe `Particle` e o estado do ponteiro.
 - `motion.js`: `reducedMotion` compartilhado pelos efeitos.
 
 ## 🗃️ Dados (`scripts/modules/data`)
@@ -136,7 +142,7 @@ Os dois modos só mudam o que é **listado** (e o formato da mensagem de comando
 
 ### Sistema de arquivos virtual
 
-`features/filesystem.js` mantém o caminho atual e os comandos sobre a árvore virtual (dados em `features/virtual-tree.js`), com suporte a:
+`features/filesystem.js` mantém o caminho atual e os comandos sobre a árvore virtual (dados em `features/virtual-tree.js`, resolução de caminhos pura em `features/path.js`), com suporte a:
 
 - caminhos absolutos e relativos
 - `.` e `..`

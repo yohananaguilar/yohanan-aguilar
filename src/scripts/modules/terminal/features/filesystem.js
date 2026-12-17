@@ -1,67 +1,22 @@
+// Estado e comandos do sistema de arquivos virtual (ls/cd/cat/pwd); a árvore está em virtual-tree.js.
 import { breadcrumb } from '../../core/state.js';
 import { navigateToView } from '../../core/router.js';
-import { fileSystemTree } from './virtual-tree.js';
+import { escapeHtml } from '../../core/html.js';
+import { ROOT_SEGMENT, toAbsolutePath, resolvePathSegments, getNodeFromSegments } from './path.js';
 
-const ROOT_SEGMENT = 'root';
-
-// Comandos ls/cd/cat/pwd operam sobre a árvore definida em virtual-tree.js.
 const currentPathSegments = [ROOT_SEGMENT];
-
-function toAbsolutePath(pathSegments) {
-    return `/${pathSegments.join('/')}`;
-}
-
-function getCurrentNode() {
-    let node = fileSystemTree.root;
-
-    for (let i = 1; i < currentPathSegments.length; i++) {
-        const segment = currentPathSegments[i];
-        node = node?.children?.[segment];
-        if (!node || node.type !== 'dir') return null;
-    }
-
-    return node;
-}
-
-function normalizePathInput(pathInput) {
-    return pathInput.trim().replace(/^\/+|\/+$/g, '');
-}
 
 function updateBreadcrumb() {
     breadcrumb.innerText = toAbsolutePath(currentPathSegments);
 }
 
-function resolvePathSegments(pathInput) {
-    const isAbsolute = pathInput.startsWith('/');
-    // Caminho absoluto reinicia da raiz; relativo continua do diretório atual.
-    const base = isAbsolute ? [] : [...currentPathSegments];
-    const chunks = normalizePathInput(pathInput).split('/').filter(Boolean);
-
-    for (const chunk of chunks) {
-        if (chunk === '.') continue;
-
-        if (chunk === '..') {
-            // Evita "subir" acima da raiz virtual.
-            if (base.length > 1) base.pop();
-            continue;
-        }
-
-        base.push(chunk);
-    }
-
-    return base.length === 0 ? [ROOT_SEGMENT] : base;
+function resolve(pathInput) {
+    return resolvePathSegments(pathInput, currentPathSegments);
 }
 
-function getNodeFromSegments(segments) {
-    if (segments[0] !== ROOT_SEGMENT) return null;
-
-    let node = fileSystemTree.root;
-    for (let i = 1; i < segments.length; i++) {
-        node = node?.children?.[segments[i]];
-        if (!node) return null;
-    }
-
-    return node;
+function setCurrentPath(segments) {
+    currentPathSegments.splice(0, currentPathSegments.length, ...segments);
+    updateBreadcrumb();
 }
 
 export function initTerminalFileSystem() {
@@ -73,8 +28,8 @@ export function printWorkingDirectory() {
 }
 
 export function listDirectory() {
-    const currentNode = getCurrentNode();
-    if (!currentNode) {
+    const currentNode = getNodeFromSegments(currentPathSegments);
+    if (!currentNode || currentNode.type !== 'dir') {
         return { ok: false, message: 'Não foi possível ler o diretório atual.' };
     }
 
@@ -101,15 +56,14 @@ export function changeDirectory(pathInput, options = {}) {
         return { ok: false, message: 'Uso: cd <diretório>' };
     }
 
-    const resolvedSegments = resolvePathSegments(pathInput);
+    const resolvedSegments = resolve(pathInput);
     const targetNode = getNodeFromSegments(resolvedSegments);
 
     if (!targetNode || targetNode.type !== 'dir') {
-        return { ok: false, message: `cd: ${pathInput}: diretório inexistente` };
+        return { ok: false, message: `cd: ${escapeHtml(pathInput)}: diretório inexistente` };
     }
 
-    currentPathSegments.splice(0, currentPathSegments.length, ...resolvedSegments);
-    updateBreadcrumb();
+    setCurrentPath(resolvedSegments);
 
     if (targetNode.view && !options.skipViewNavigation) {
         navigateToView(targetNode.view);
@@ -127,7 +81,7 @@ export function listPathCompletions(pathPrefix, { dirsOnly = false } = {}) {
     const directoryPart = pathPrefix.slice(0, separatorIndex + 1);
     const namePrefix = pathPrefix.slice(separatorIndex + 1).toLowerCase();
 
-    const directory = getNodeFromSegments(resolvePathSegments(directoryPart || '.'));
+    const directory = getNodeFromSegments(resolve(directoryPart || '.'));
     if (!directory || directory.type !== 'dir') return [];
 
     return Object.entries(directory.children ?? {})
@@ -136,15 +90,14 @@ export function listPathCompletions(pathPrefix, { dirsOnly = false } = {}) {
         .sort();
 }
 
+// Sincroniza o breadcrumb sem disparar navegação de view (uso interno por comandos).
 export function syncVirtualPath(pathInput) {
-    // Sincroniza breadcrumb sem disparar navegação de view (uso interno por comandos).
-    const resolvedSegments = resolvePathSegments(pathInput);
+    const resolvedSegments = resolve(pathInput);
     const targetNode = getNodeFromSegments(resolvedSegments);
 
     if (!targetNode || targetNode.type !== 'dir') return false;
 
-    currentPathSegments.splice(0, currentPathSegments.length, ...resolvedSegments);
-    updateBreadcrumb();
+    setCurrentPath(resolvedSegments);
     return true;
 }
 
@@ -153,11 +106,10 @@ export function readVirtualFile(pathInput) {
         return { ok: false, message: 'Uso: cat <arquivo>' };
     }
 
-    const resolvedSegments = resolvePathSegments(pathInput);
-    const targetNode = getNodeFromSegments(resolvedSegments);
+    const targetNode = getNodeFromSegments(resolve(pathInput));
 
     if (!targetNode || targetNode.type !== 'file') {
-        return { ok: false, message: `cat: ${pathInput}: arquivo não encontrado` };
+        return { ok: false, message: `cat: ${escapeHtml(pathInput)}: arquivo não encontrado` };
     }
 
     return {

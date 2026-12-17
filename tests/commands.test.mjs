@@ -103,3 +103,8 @@ test('clear limpa a saída do terminal', async () => {
 test('nome de tema inválido é escapado na mensagem de erro', async () => {
     assert.match(await run('theme <b>x</b>'), /&lt;b&gt;x&lt;\/b&gt;/);
 });
+
+test('caminhos digitados em cd e cat são escapados nas mensagens de erro', async () => {
+    assert.match(await run('cd <i>x</i>'), /cd: &lt;i&gt;x&lt;\/i&gt;: diretório inexistente/);
+    assert.match(await run('cat <i>x</i>'), /cat: &lt;i&gt;x&lt;\/i&gt;: arquivo não encontrado/);
+});
