@@ -1,5 +1,5 @@
 // Catálogo de templates HTML das views da aplicação.
-import { renderProjectCards } from './projects.js';
+import { renderProjectCards, renderFeaturedProject } from './projects.js';
 import { profile } from '../data/profile.js';
 
 export function createProjectsView() {
@@ -29,6 +29,8 @@ export const views = {
                 e iniciativas acadêmicas em equipe.
             </p>
         </div>
+
+        ${renderFeaturedProject()}
 
         <div class="cta-group">
             <button type="button" class="btn-cyber" data-command="projects">Ver Projetos</button>

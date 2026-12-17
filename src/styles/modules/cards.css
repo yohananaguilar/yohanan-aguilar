@@ -90,6 +90,12 @@
     margin-top: 12px;
 }
 
+/* Destaque na home: um card só, sem esticar a imagem por toda a largura. */
+.featured-project {
+    max-width: 520px;
+    margin-top: 20px;
+}
+
 .contact-link {
     color: var(--neon-blue);
     overflow-wrap: anywhere;

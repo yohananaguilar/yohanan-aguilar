@@ -10,7 +10,7 @@ export const profile = {
 };
 
 export const projects = [
-    // Campos opcionais: demoUrl, image (caminho base sem extensão, ex.: 'assets/projects/logcoach') e imageAlt.
+    // Campos opcionais: demoUrl, featured (aparece na home), image (caminho base sem extensão, ex.: 'assets/projects/logcoach') e imageAlt.
     // Gere as imagens com: node tools/optimize-image.mjs <foto> <nome>
     {
         owner: 'jp4inbr',
@@ -22,6 +22,7 @@ export const projects = [
         detail: 'O projeto combina interface web, API e análise de dados do Warcraft Logs.',
         technologies: ['React', 'Python', 'FastAPI'],
         demoUrl: 'https://logcoach.vercel.app/',
+        featured: true,
         image: 'assets/projects/logcoach',
         imageAlt: 'Página inicial do LogCoach com o campo para colar o link do relatório do Warcraft Logs'
     },

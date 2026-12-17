@@ -2,18 +2,18 @@ import { projects } from '../data/profile.js';
 import { escapeHtml } from './html.js';
 import { renderProjectImage } from './project-image.js';
 
-export function renderProjectCards() {
-    return projects
-        .map(project => {
-            const tags = project.technologies
-                .map(technology => `<span class="tech-tag">${escapeHtml(technology)}</span>`)
-                .join('');
+// `headingLevel` mantém a hierarquia de títulos correta quando o card aparece sob um subtítulo (ex.: destaque na home).
+export function renderProjectCard(project, { headingLevel = 2 } = {}) {
+    const tags = project.technologies
+        .map(technology => `<span class="tech-tag">${escapeHtml(technology)}</span>`)
+        .join('');
+    const heading = `h${headingLevel}`;
 
-            return `
+    return `
             <article class="card project-card">
                 ${renderProjectImage(project)}
                 <p class="project-context">${escapeHtml(project.context)}</p>
-                <h2>${escapeHtml(project.title)}</h2>
+                <${heading}>${escapeHtml(project.title)}</${heading}>
                 <p>${escapeHtml(project.description)}</p>
                 <p class="project-detail">${escapeHtml(project.detail)}</p>
                 <div>${tags}</div>
@@ -23,6 +23,19 @@ export function renderProjectCards() {
                 </div>
             </article>
         `;
-        })
-        .join('');
+}
+
+export function renderProjectCards() {
+    return projects.map(project => renderProjectCard(project)).join('');
+}
+
+// Projeto marcado com `featured: true` no catálogo; sem nenhum marcado, a home não mostra a seção.
+export function renderFeaturedProject() {
+    const featured = projects.find(project => project.featured);
+    if (!featured) return '';
+
+    return `
+        <h2 class="view-subtitle">Projeto em destaque</h2>
+        <div class="featured-project">${renderProjectCard(featured, { headingLevel: 3 })}</div>
+    `;
 }
