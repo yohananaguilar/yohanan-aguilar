@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yohananaguilar.github.io/yohanan-aguilar/sitemap.xml

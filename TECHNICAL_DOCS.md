@@ -5,6 +5,15 @@
 ```text
 src/
     index.html
+    404.html
+    manifest.webmanifest
+    robots.txt
+    sitemap.xml
+    sw.js
+    assets/
+        fonts/ (Fira Code, Orbitron)
+        projects/ (imagens dos cards)
+        favicon.svg, icon-*.png, og-image.png
     scripts/
         app.js
         modules/
@@ -16,6 +25,7 @@ src/
                 particle.js
                 particles.js
                 project-image.js
+                pwa.js
                 router.js
                 state.js
                 views.js
@@ -51,6 +61,7 @@ src/
             buttons.css
             cards.css
             effects.css
+            fonts.css
             main.css
             responsive.css
             terminal.css
@@ -197,5 +208,9 @@ navigateToView(key)
 - Testes: `npm test` (`node --test`); o helper `tests/helpers/fake-dom.mjs` simula o DOM mínimo para importar os módulos do terminal.
 - Ao mover arquivos de `terminal`, revisar imports relativos entre `commands`, `features` e `input`.
 - Ao alterar mensagens do terminal, manter consistência entre modo `basic` e `pro`.
-- CSP (`<meta http-equiv="Content-Security-Policy">` em `index.html`): só scripts e estilos do próprio site, fontes do Google, `connect-src 'none'`. Não use `<script>` inline, atributos `style=`/`on*=` em HTML ou templates; para novos domínios externos (fontes, imagens, APIs), ajuste a política. A diretiva `frame-ancestors` não funciona em `<meta>`, só como cabeçalho HTTP do host.
-- CI: `.github/workflows/test.yml` roda `npm test` em push para `main` e em pull requests.
+- CSP (`<meta http-equiv="Content-Security-Policy">` em `index.html`): tudo `'self'` (scripts, estilos, fontes, imagens e `data:` para imagens), `connect-src 'none'`. O site não carrega nada de domínios externos: as fontes Fira Code e Orbitron ficam em `src/assets/fonts/` (variáveis, subconjuntos latin e latin-ext, licença OFL) e são declaradas em `styles/modules/fonts.css`. Não use `<script>` inline, atributos `style=`/`on*=` em HTML ou templates; para novos domínios externos, ajuste a política. A diretiva `frame-ancestors` não funciona em `<meta>`, só como cabeçalho HTTP do host.
+- Ferramentas (`tools/`): `npm run images -- <foto> <nome>` gera as variantes de imagem 16:9 dos cards (WebP 480/960 + JPEG); `node tools/generate-icons.mjs` regenera os ícones PNG e `og-image.png` a partir de `assets/favicon.svg`.
+- PWA: `manifest.webmanifest` + `sw.js` (rede primeiro, cache como reserva offline). O registro (`core/pwa.js`) só ocorre em HTTPS; ao publicar mudanças, incremente `CACHE_VERSION` em `sw.js`.
+- SEO: `canonical`, `og:*`, `robots.txt` e `sitemap.xml` apontam para `https://yohananaguilar.github.io/yohanan-aguilar/`; se o endereço de publicação mudar, atualize esses quatro lugares. `404.html` serve a página de erro do GitHub Pages.
+- Qualidade: `npm run check` roda ESLint, Prettier (`format:check`) e os testes; o CI executa o mesmo. Use `npm run format` para corrigir a formatação.
+- CI: `.github/workflows/test.yml` roda `npm ci`, lint, formatação e testes em push para `main` e em pull requests.
