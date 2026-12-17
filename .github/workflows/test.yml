@@ -1,8 +1,7 @@
 name: Tests
 
+# Em push para main a verificação roda dentro do workflow Deploy; aqui cobre pull requests.
 on:
-  push:
-    branches: [main]
   pull_request:
 
 permissions:
@@ -18,6 +17,4 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run lint
-      - run: npm run format:check
-      - run: npm test
+      - run: npm run check
