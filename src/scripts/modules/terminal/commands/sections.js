@@ -11,9 +11,16 @@ const sectionDescriptions = {
     contact: 'E-mail e redes'
 };
 
+const sectionAliases = {
+    home: ['inicio'],
+    about: ['whoami', 'sobre'],
+    projects: ['projetos'],
+    contact: ['contato']
+};
+
 export const sectionCommands = Object.keys(views).map(viewKey => ({
     name: viewKey,
-    aliases: viewKey === 'about' ? ['whoami'] : [],
+    aliases: sectionAliases[viewKey] ?? [],
     description: sectionDescriptions[viewKey] ?? `Abre a seção ${viewKey}`,
     basic: true,
     run: () => {

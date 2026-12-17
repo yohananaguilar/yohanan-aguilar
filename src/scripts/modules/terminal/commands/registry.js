@@ -74,7 +74,7 @@ const commandRegistry = [
     {
         name: 'mode',
         usage: 'mode basic|pro',
-        description: 'Alterna o nível de comandos',
+        description: 'Define o que o help lista: basic (essenciais) ou pro (todos os comandos)',
         basic: true,
         completions: () => [...listTerminalModes(), 'list'],
         run: argument => handleModeCommand(terminalOutput, argument)

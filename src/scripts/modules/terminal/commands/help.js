@@ -28,7 +28,10 @@ export function showHelp(terminalOutput, commands) {
             ${rows}
         </div>
     `);
-    appendTerminalMessage(terminalOutput, `<div class="sys-msg">Modo atual: <span class="highlight">${getTerminalMode()}</span></div>`);
+    const modeHint = isProMode()
+        ? 'Use <b>mode basic</b> para ver só os comandos essenciais.'
+        : 'Lista resumida: os demais comandos (ls, cd, cat…) funcionam, mas só aparecem no <b>mode pro</b>.';
+    appendTerminalMessage(terminalOutput, `<div class="sys-msg">Modo atual: <span class="highlight">${getTerminalMode()}</span>. ${modeHint}</div>`);
 }
 
 export function handleModeCommand(terminalOutput, modeArg) {

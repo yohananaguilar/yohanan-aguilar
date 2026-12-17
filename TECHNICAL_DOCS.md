@@ -28,6 +28,7 @@ src/
                     output.js
                     registry.js
                     sections.js
+                    suggest.js
                     theme.js
                 features/
                     filesystem.js
@@ -117,7 +118,7 @@ Os atalhos clicáveis (`[data-command]`, na barra do terminal e nos botões das 
 
 `commands/registry.js` mantém o **registro de comandos** (`commandRegistry`): cada entrada define `name`, `aliases`, `usage`, `description`, `basic` e `run`. Dispatch, `help` e autocomplete leem desta lista; para criar um comando, adicione uma entrada. `basic: true` lista o comando no modo básico (todos continuam executáveis em qualquer modo). `commands/sections.js` gera os comandos de seção (`home`, `about`, `projects`, `contact`) a partir das views; `commands/navigation.js` tem `openSection`; `commands/theme.js` trata o comando `theme`. `commands/index.js` é a fachada: `processCommand` (parsing e dispatch) e reexporta `openSection`, `listCommands`, `getAutocompleteCommands` e `getArgumentCompletions`.
 
-- navegação: `about` (alias `whoami`; inclui a stack tecnológica), `projects`, `contact`
+- navegação: `home` (alias `inicio`), `about` (aliases `whoami`, `sobre`; inclui a stack tecnológica), `projects` (alias `projetos`), `contact` (alias `contato`)
 - utilitários: `help`, `clear`, `mode`, `theme` (inclui o tema `hacker`)
 - sistema virtual: `ls`, `cd`, `cat`, `pwd`
 - visuais: `swap-terminal`, `secret`
@@ -126,8 +127,10 @@ Os atalhos clicáveis (`[data-command]`, na barra do terminal e nos botões das 
 
 `features/mode.js` define dois níveis:
 
-- `basic`: experiência simplificada
-- `pro`: comandos avançados de terminal
+- `basic`: o `help` e o autocomplete listam só os comandos essenciais
+- `pro`: o `help` e o autocomplete listam todos os comandos
+
+Os dois modos só mudam o que é **listado** (e o formato da mensagem de comando desconhecido): todo comando continua executável em qualquer modo. O `help` explica isso ao usuário. Comandos desconhecidos recebem uma sugestão "Você quis dizer…?" calculada por `commands/suggest.js` (distância de Damerau-Levenshtein, sobre todos os nomes e aliases).
 
 `commands/help.js` e autocomplete adaptam-se dinamicamente ao modo.
 

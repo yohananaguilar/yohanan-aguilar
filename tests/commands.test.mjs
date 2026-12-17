@@ -38,12 +38,33 @@ test('alias whoami abre a seção about', async () => {
     assert.match(output, /Carregando seção about/);
 });
 
+test('aliases em português abrem as mesmas seções', async () => {
+    assert.match(await run('sobre'), /Carregando seção about/);
+    assert.match(await run('projetos'), /Carregando seção projects/);
+    assert.match(await run('Contato'), /Carregando seção contact/);
+    assert.match(await run('inicio'), /Carregando seção home/);
+});
+
+test('o help explica a diferença entre os modos', async () => {
+    localStorage.setItem('terminal-mode', 'basic');
+    assert.match(await run('help'), /só aparecem no <b>mode pro<\/b>/);
+
+    localStorage.setItem('terminal-mode', 'pro');
+    assert.match(await run('help'), /mode basic<\/b> para ver só os comandos essenciais/);
+});
+
 test('comando desconhecido usa a mensagem do modo atual', async () => {
     localStorage.setItem('terminal-mode', 'basic');
     assert.match(await run('xyz'), /Comando inválido/);
 
     localStorage.setItem('terminal-mode', 'pro');
     assert.match(await run('xyz'), /bash: xyz: comando não encontrado/);
+});
+
+test('comando desconhecido parecido com um existente sugere a correção', async () => {
+    localStorage.setItem('terminal-mode', 'basic');
+    assert.match(await run('hepl'), /Você quis dizer <span class="highlight">help<\/span>\?/);
+    assert.match(await run('<b>x</b>'), /&lt;b&gt;x&lt;\/b&gt;/);
 });
 
 test('comandos do sistema de arquivos virtual', async () => {

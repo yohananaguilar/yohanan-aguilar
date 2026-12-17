@@ -3,12 +3,25 @@ import { terminalOutput } from '../../core/state.js';
 import { initTerminalFileSystem } from '../features/filesystem.js';
 import { isProMode } from '../features/mode.js';
 import { commandLookup } from './registry.js';
+import { suggestCommand } from './suggest.js';
 import { appendTerminalMessage, appendErrorMessage, escapeHtml } from './output.js';
 
 export { openSection } from './navigation.js';
 export { listCommands, getAutocompleteCommands, getArgumentCompletions } from './registry.js';
 
 initTerminalFileSystem();
+
+function reportUnknownCommand(name) {
+    const suggestion = suggestCommand(name, [...commandLookup.keys()]);
+    const hint = suggestion
+        ? ` Você quis dizer <span class="highlight">${escapeHtml(suggestion)}</span>?`
+        : ' Use <span class="highlight">help</span> para ver as opções.';
+
+    const message = isProMode()
+        ? `bash: ${escapeHtml(name)}: comando não encontrado.${hint}`
+        : `Comando inválido.${hint}`;
+    appendErrorMessage(terminalOutput, message);
+}
 
 export async function processCommand(rawCommand) {
     const command = rawCommand.trim();
@@ -26,17 +39,7 @@ export async function processCommand(rawCommand) {
     if (entry) {
         await entry.run(argument, name);
     } else if (name !== '') {
-        if (isProMode()) {
-            appendErrorMessage(
-                terminalOutput,
-                `bash: ${escapeHtml(name)}: comando não encontrado. Use <span class="highlight">help</span> para ver as opções.`
-            );
-        } else {
-            appendErrorMessage(
-                terminalOutput,
-                `Comando inválido. Digite <span class="highlight">help</span>.`
-            );
-        }
+        reportUnknownCommand(name);
     }
 
     terminalOutput.scrollTop = terminalOutput.scrollHeight;
