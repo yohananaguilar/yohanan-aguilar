@@ -83,7 +83,7 @@ test('comandos do sistema de arquivos virtual', async () => {
 test('autocomplete de argumentos respeita o modo e navega pelo diretório virtual', async () => {
     localStorage.setItem('terminal-mode', 'basic');
     assert.deepEqual(getArgumentCompletions('cd', ''), []);
-    assert.deepEqual(getArgumentCompletions('theme', ''), ['green', 'dracula', 'retro', 'hacker', 'list']);
+    assert.deepEqual(getArgumentCompletions('theme', ''), ['green', 'dracula', 'retro', 'hacker', 'light', 'list']);
 
     localStorage.setItem('terminal-mode', 'pro');
     await run('cd /root');

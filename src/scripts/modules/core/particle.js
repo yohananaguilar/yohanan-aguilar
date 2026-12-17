@@ -1,4 +1,6 @@
 // Partícula do canvas de fundo: movimento, reação ao ponteiro e desenho das conexões.
+import { palette } from './palette.js';
+
 export const PARTICLE_COUNT = 36;
 
 // Ajustes finos de densidade e interação (equilíbrio entre estética e custo de render).
@@ -52,7 +54,7 @@ export class Particle {
     }
 
     draw(context) {
-        context.fillStyle = 'rgba(226, 232, 240, 0.18)';
+        context.fillStyle = palette.dot;
         context.beginPath();
         context.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
         context.fill();
@@ -64,7 +66,7 @@ export class Particle {
         const distance = Math.sqrt(dx * dx + dy * dy);
         if (distance < CONNECTION_DISTANCE) {
             const opacity = 0.45 - distance / (CONNECTION_DISTANCE * 1.3);
-            context.strokeStyle = `rgba(203, 213, 225, ${Math.max(opacity, 0.05)})`;
+            context.strokeStyle = `rgba(${palette.lineRgb}, ${Math.max(opacity, 0.05)})`;
             context.lineWidth = 0.5;
             context.beginPath();
             context.moveTo(this.x, this.y);

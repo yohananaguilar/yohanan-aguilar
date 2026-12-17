@@ -26,8 +26,8 @@
     margin-top: 20px;
 }
 .card {
-    background: rgba(20, 21, 25, 0.72);
-    border: 1px solid rgba(126, 132, 143, 0.28);
+    background: var(--surface-card);
+    border: 1px solid var(--border-card);
     padding: 25px;
     border-radius: 8px;
     transition:
@@ -40,7 +40,7 @@
 .card:hover {
     border-color: var(--accent-green-border);
     transform: translateY(-4px);
-    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 14px 28px var(--shadow-color);
 }
 .card::before {
     content: '';
@@ -98,7 +98,7 @@
 .card-highlight {
     margin-bottom: 8px;
     border-color: var(--accent-green-border);
-    background: color-mix(in srgb, var(--neon-green) 6%, rgba(20, 21, 25, 0.72));
+    background: color-mix(in srgb, var(--neon-green) 6%, var(--surface-card));
 }
 .card-highlight h2 {
     color: var(--neon-green);

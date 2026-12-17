@@ -1,11 +1,24 @@
 /* Base global: tokens visuais e estrutura primária do layout. */
 
-/* Tokens de tema */
+/* Tokens de tema (tema escuro padrão; os temas em theme.js e o tema claro sobrescrevem estas variáveis). */
 :root {
     --bg-dark: #0b0b0c;
+    --bg-gradient-top: #17181d;
+    --canvas-from: #181a1f;
+    --canvas-to: #0b0b0c;
     --panel-bg: rgba(18, 19, 22, 0.82);
     --panel-bg-strong: rgba(15, 16, 19, 0.92);
+    --surface-card: rgba(20, 21, 25, 0.72);
+    --surface-bar: rgba(20, 21, 25, 0.75);
+    --surface-terminal: rgba(14, 15, 18, 0.76);
+    --surface-terminal-header: rgba(19, 20, 24, 0.9);
+    --surface-terminal-input: rgba(18, 19, 22, 0.95);
+    --surface-terminal-focus: rgba(22, 24, 28, 0.98);
+    --surface-chip: rgba(229, 231, 235, 0.06);
+    --surface-boot: #0a0a0b;
+    --surface-boot-logs: rgba(10, 10, 12, 0.82);
     --border-color: rgba(71, 76, 87, 0.65);
+    --border-card: rgba(126, 132, 143, 0.28);
     --neon-green: #4ade80;
     --neon-blue: #e5e7eb;
     --accent-purple: #9ca3af;
@@ -13,8 +26,21 @@
     --accent-green-border: rgba(74, 222, 128, 0.35);
     --text-main: #f5f7fa;
     --text-muted: #a7afbd;
+    --text-heading: #e2e8f0;
+    --text-command: #d1d5db;
+    --text-on-accent: #0b0b0c;
+    --text-error: #fecaca;
+    --text-ready: #86efac;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+    --scrollbar-thumb: rgba(167, 175, 189, 0.5);
+    --scrollbar-thumb-hover: rgba(229, 231, 235, 0.75);
+    --glow: rgba(229, 231, 235, 0.2);
+    --scanline: rgba(0, 0, 0, 0.06);
+    --particle-dot: rgba(226, 232, 240, 0.18);
+    --particle-line: 203, 213, 225;
     --font-code: 'Fira Code', monospace;
     --font-tech: 'Orbitron', sans-serif;
+    color-scheme: dark;
 }
 
 /* Reset */
@@ -39,7 +65,7 @@
 
 /* Layout base */
 body {
-    background: radial-gradient(circle at top, #17181d 0%, var(--bg-dark) 60%);
+    background: radial-gradient(circle at top, var(--bg-gradient-top) 0%, var(--bg-dark) 60%);
     color: var(--text-main);
     font-family: var(--font-code);
     height: 100vh;
@@ -59,7 +85,7 @@ body {
     height: 100%;
     z-index: -1;
     will-change: transform;
-    background: radial-gradient(circle at center, #181a1f 0%, #0b0b0c 100%);
+    background: radial-gradient(circle at center, var(--canvas-from) 0%, var(--canvas-to) 100%);
 }
 
 /* Painel reutilizável */
@@ -68,8 +94,8 @@ body {
     border: 1px solid var(--border-color);
     border-radius: 12px;
     box-shadow:
-        0 14px 36px rgba(0, 0, 0, 0.5),
-        0 0 0 1px rgba(245, 247, 250, 0.03) inset;
+        0 14px 36px var(--shadow-color),
+        0 0 0 1px var(--surface-chip) inset;
 }
 
 /* Estrutura principal */
@@ -95,7 +121,7 @@ body {
 .boot-screen {
     position: fixed;
     inset: 0;
-    background: #0a0a0b;
+    background: var(--surface-boot);
     color: var(--neon-green);
     display: flex;
     align-items: center;
@@ -118,12 +144,12 @@ body {
     background: var(--panel-bg-strong);
     padding: 28px;
     border-radius: 8px;
-    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 18px 50px var(--shadow-color);
 }
 
 .boot-title {
     font-family: var(--font-tech);
-    color: #f5f7fa;
+    color: var(--text-main);
     font-size: 1.3rem;
     letter-spacing: 1px;
     margin-bottom: 18px;
@@ -131,7 +157,7 @@ body {
 
 .boot-logs {
     border: 1px solid var(--border-color);
-    background: rgba(10, 10, 12, 0.82);
+    background: var(--surface-boot-logs);
     min-height: 190px;
     max-height: 260px;
     overflow-y: auto;
@@ -144,7 +170,7 @@ body {
 }
 
 .boot-log-final {
-    color: #86efac;
+    color: var(--text-ready);
 }
 
 .boot-hint {

@@ -26,14 +26,14 @@ body[data-theme='hacker'] .prompt {
     width: 8px;
 }
 ::-webkit-scrollbar-track {
-    background: rgba(18, 19, 22, 0.72);
+    background: var(--surface-card);
 }
 ::-webkit-scrollbar-thumb {
-    background: rgba(167, 175, 189, 0.5);
+    background: var(--scrollbar-thumb);
     border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: rgba(229, 231, 235, 0.75);
+    background: var(--scrollbar-thumb-hover);
 }
 
 /* Cursor do prompt */
@@ -55,10 +55,10 @@ body[data-theme='hacker'] .prompt {
 /* Glow */
 .cmd-success,
 .status-online {
-    text-shadow: 0 0 4px rgba(229, 231, 235, 0.2);
+    text-shadow: 0 0 4px var(--glow);
 }
 .view-title {
-    text-shadow: 0 0 10px rgba(245, 247, 250, 0.12);
+    text-shadow: 0 0 10px var(--glow);
 }
 
 /* Scanlines */
@@ -74,7 +74,7 @@ body[data-theme='hacker'] .prompt {
     left: 0;
     bottom: 0;
     right: 0;
-    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.06) 50%);
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, var(--scanline) 50%);
     background-size: 100% 6px;
     z-index: 10;
     pointer-events: none;

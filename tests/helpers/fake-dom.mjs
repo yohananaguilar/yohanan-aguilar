@@ -69,6 +69,7 @@ export function installFakeDom({ reducedMotion = true } = {}) {
 
     const windowListeners = {};
     const motion = { matches: reducedMotion };
+    const colorScheme = { light: false, listeners: [] };
     const historyCalls = [];
 
     globalThis.document = {
@@ -81,6 +82,9 @@ export function installFakeDom({ reducedMotion = true } = {}) {
                 properties: {},
                 setProperty(name, value) {
                     this.properties[name] = value;
+                },
+                removeProperty(name) {
+                    delete this.properties[name];
                 }
             }
         },
@@ -89,6 +93,10 @@ export function installFakeDom({ reducedMotion = true } = {}) {
         hidden: false,
         title: ''
     };
+
+    globalThis.getComputedStyle = () => ({
+        getPropertyValue: name => globalThis.document.documentElement.style.properties[name] ?? ''
+    });
 
     globalThis.window = globalThis;
     globalThis.localStorage = createStorage();
@@ -111,12 +119,25 @@ export function installFakeDom({ reducedMotion = true } = {}) {
         (windowListeners[type] ??= []).push(listener);
     };
     // Movimento reduzido (padrão) evita o laço de animação do canvas e o boot demorado.
-    globalThis.matchMedia = () => ({
-        get matches() {
-            return motion.matches;
-        },
-        addEventListener() {}
-    });
+    globalThis.matchMedia = query => {
+        if (query.includes('prefers-color-scheme')) {
+            return {
+                get matches() {
+                    return colorScheme.light;
+                },
+                addEventListener(_type, listener) {
+                    colorScheme.listeners.push(listener);
+                }
+            };
+        }
+
+        return {
+            get matches() {
+                return motion.matches;
+            },
+            addEventListener() {}
+        };
+    };
 
     return {
         element: getElement,
@@ -124,6 +145,11 @@ export function installFakeDom({ reducedMotion = true } = {}) {
         history: globalThis.history,
         setReducedMotion(value) {
             motion.matches = value;
+        },
+        // Simula a preferência de tema claro do sistema e avisa quem escuta a mudança.
+        setSystemLight(value) {
+            colorScheme.light = value;
+            colorScheme.listeners.forEach(listener => listener());
         },
         // Dispara um evento registrado com window.addEventListener.
         dispatchWindowEvent(type, event = {}) {

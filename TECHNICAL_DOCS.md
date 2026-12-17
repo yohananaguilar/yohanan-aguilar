@@ -22,6 +22,7 @@ src/
                 effects.js
                 html.js
                 motion.js
+                palette.js
                 particle.js
                 particles.js
                 project-image.js
@@ -49,6 +50,7 @@ src/
                     mode.js
                     path.js
                     theme.js
+                    theme-catalog.js
                     virtual-tree.js
                 input/
                     autocomplete.js
@@ -136,7 +138,11 @@ Os atalhos clicáveis (`[data-command]`, na barra do terminal e nos botões das 
 `commands/registry.js` mantém o **registro de comandos** (`commandRegistry`): cada entrada define `name`, `aliases`, `usage`, `description`, `basic` e `run`. Dispatch, `help` e autocomplete leem desta lista; para criar um comando, adicione uma entrada. `basic: true` lista o comando no modo básico (todos continuam executáveis em qualquer modo). `commands/sections.js` gera os comandos de seção (`home`, `about`, `projects`, `contact`) a partir das views; `commands/navigation.js` tem `openSection`; `commands/theme.js` trata o comando `theme`. `commands/index.js` é a fachada: `processCommand` (parsing e dispatch) e reexporta `openSection`, `listCommands`, `getAutocompleteCommands` e `getArgumentCompletions`.
 
 - navegação: `home` (alias `inicio`), `about` (aliases `whoami`, `sobre`; inclui a stack tecnológica), `projects` (alias `projetos`), `contact` (alias `contato`)
-- utilitários: `help`, `clear`, `mode`, `theme` (inclui o tema `hacker`)
+- utilitários: `help`, `clear`, `mode`, `theme` (temas `green`, `dracula`, `retro`, `hacker` e `light`)
+
+### Temas
+
+Os estilos usam apenas variáveis CSS (tokens em `styles/modules/base.css`: `--surface-*`, `--text-*`, `--border-*` etc.); não coloque cores fixas em outros arquivos CSS. `features/theme-catalog.js` lista as variáveis que cada tema sobrescreve e `features/theme.js` aplica o tema, removendo as variáveis do anterior, e grava a escolha em `localStorage`. Sem escolha salva, o site segue `prefers-color-scheme` (e reage à mudança do sistema). O tema `light` tem contraste WCAG AA conferido (mínimo 5:1). O canvas lê suas cores por `core/palette.js`, atualizado a cada troca de tema.
 - sistema virtual: `ls`, `cd`, `cat`, `pwd`
 - visuais: `swap-terminal`, `secret`
 
