@@ -1,6 +1,5 @@
 // Dispatcher dos comandos do terminal; o registro fica em registry.js.
 import { terminalOutput } from '../../core/state.js';
-import { initTerminalFileSystem } from '../features/filesystem.js';
 import { isProMode } from '../features/mode.js';
 import { commandLookup } from './registry.js';
 import { suggestCommand } from './suggest.js';
@@ -8,8 +7,6 @@ import { appendTerminalMessage, appendErrorMessage, escapeHtml } from './output.
 
 export { openSection } from './navigation.js';
 export { listCommands, getAutocompleteCommands, getArgumentCompletions } from './registry.js';
-
-initTerminalFileSystem();
 
 function reportUnknownCommand(name) {
     const suggestion = suggestCommand(name, [...commandLookup.keys()]);

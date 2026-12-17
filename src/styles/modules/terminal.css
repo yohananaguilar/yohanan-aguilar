@@ -25,8 +25,9 @@
 .green { background: #27c93f; }
 .terminal-title { margin-left: auto; color: var(--text-muted); font-size: 0.82rem; }
 
-/* Só aparece no layout mobile (ver media query em main.css). */
-.terminal-toggle {
+/* Só aparecem no layout mobile (ver responsive.css). */
+.terminal-toggle,
+.terminal-tab {
     display: none;
     margin-left: 12px;
     font-family: var(--font-code);
@@ -40,12 +41,15 @@
 }
 
 .terminal-toggle:hover,
-.terminal-toggle:focus-visible {
+.terminal-toggle:focus-visible,
+.terminal-tab:hover,
+.terminal-tab:focus-visible {
     color: var(--neon-green);
     border-color: var(--accent-green-border);
 }
 
-.terminal-toggle:focus-visible {
+.terminal-toggle:focus-visible,
+.terminal-tab:focus-visible {
     outline: 2px solid var(--text-main);
     outline-offset: 2px;
 }
@@ -146,5 +150,5 @@
 }
 
 #term-input::placeholder {
-    color: #64748b;
+    color: var(--text-muted);
 }
