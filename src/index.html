@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- O site é estático: sem scripts inline, sem conexões de dados e sem recursos externos além de links. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="Portfólio interativo de Yohanan Aguilar, estudante de tecnologia: projetos de desenvolvimento de software, automação e segurança digital, navegáveis por um terminal.">
     <meta name="theme-color" content="#0b0b0c">
@@ -30,7 +30,7 @@
     <link rel="stylesheet" href="styles/index.css">
 </head>
 <body>
-    <canvas id="cyber-canvas"></canvas>
+    <canvas id="cyber-canvas" aria-hidden="true"></canvas>
 
     <section id="boot-screen" class="boot-screen" aria-live="polite">
         <div class="boot-content">
@@ -73,7 +73,7 @@
             <div class="terminal-input-line">
                 <span class="prompt">$&gt;</span>
                 <input type="text" id="term-input" aria-label="Comando do terminal" placeholder="digite help" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
-                <button type="button" id="terminal-tab" class="terminal-tab" aria-label="Autocompletar comando">Tab</button>
+                <button type="button" id="terminal-tab" class="terminal-tab" aria-label="Tab: autocompletar comando">Tab</button>
             </div>
         </aside>
 
