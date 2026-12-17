@@ -37,13 +37,14 @@ export function listThemes() {
 }
 
 export function getCurrentTheme() {
-    return localStorage.getItem(storageKey) || 'green';
+    const saved = localStorage.getItem(storageKey);
+    return Object.hasOwn(themes, saved) ? saved : 'green';
 }
 
 export function applyTheme(themeName) {
+    // hasOwn evita aceitar chaves herdadas (ex.: "constructor") como tema válido.
+    if (!Object.hasOwn(themes, themeName)) return false;
     const selected = themes[themeName];
-    if (!selected) return false;
-
     const rootStyle = document.documentElement.style;
     Object.entries(selected).forEach(([variable, value]) => {
         rootStyle.setProperty(variable, value);

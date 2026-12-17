@@ -1,4 +1,4 @@
-// DOM mínimo para importar os módulos do terminal no Node sem navegador.
+// DOM mínimo para importar os módulos do navegador no Node sem navegador.
 function createStorage() {
     const store = new Map();
     return {
@@ -19,8 +19,14 @@ function createCanvasContext() {
     });
 }
 
+// Extrai o <h1> do HTML renderizado para o roteador poder ler título e data-value.
+function readHeading(html) {
+    const match = html.match(/<h1[^>]*?(?:data-value="([^"]*)")?[^>]*>([^<]*)<\/h1>/);
+    return { dataset: { value: match?.[1] }, textContent: match?.[2] ?? '', focus() {} };
+}
+
 function createElement(id = '') {
-    const heading = { dataset: {}, textContent: 'Seção', focus() {} };
+    const classes = new Set();
     return {
         id,
         innerHTML: '',
@@ -32,51 +38,82 @@ function createElement(id = '') {
         height: 0,
         style: {},
         dataset: {},
-        classList: { add() {}, remove() {}, contains: () => false },
+        classes,
+        classList: {
+            add: name => classes.add(name),
+            remove: name => classes.delete(name),
+            contains: name => classes.has(name)
+        },
         insertAdjacentHTML(_position, html) {
             this.innerHTML += html;
         },
         contains: () => false,
-        querySelector: () => heading,
+        querySelector(selector) {
+            return selector === 'h1' ? readHeading(this.innerHTML) : createElement(selector);
+        },
         addEventListener() {},
         focus() {},
         getContext: () => createCanvasContext()
     };
 }
 
-export function installFakeDom() {
+export function installFakeDom({ reducedMotion = true } = {}) {
     const elements = new Map();
     const getElement = id => {
         if (!elements.has(id)) elements.set(id, createElement(id));
         return elements.get(id);
     };
 
-    const documentStub = {
+    const windowListeners = {};
+    const motion = { matches: reducedMotion };
+    const historyCalls = [];
+
+    globalThis.document = {
         getElementById: getElement,
         querySelector: selector => getElement(selector),
         querySelectorAll: () => [],
         addEventListener() {},
-        documentElement: { style: { setProperty() {} } },
+        documentElement: { style: { properties: {}, setProperty(name, value) { this.properties[name] = value; } } },
         body: { dataset: {} },
         activeElement: null,
         hidden: false,
         title: ''
     };
 
-    globalThis.document = documentStub;
     globalThis.window = globalThis;
     globalThis.localStorage = createStorage();
     globalThis.sessionStorage = createStorage();
     globalThis.location = { hash: '' };
-    globalThis.history = { pushState() {}, replaceState() {} };
+    globalThis.history = {
+        calls: historyCalls,
+        pushState(_state, _title, url) {
+            historyCalls.push(['push', url]);
+            globalThis.location.hash = url.slice(url.indexOf('#'));
+        },
+        replaceState(_state, _title, url) {
+            historyCalls.push(['replace', url]);
+            globalThis.location.hash = url.slice(url.indexOf('#'));
+        }
+    };
     globalThis.innerWidth = 1024;
     globalThis.innerHeight = 768;
-    globalThis.addEventListener = () => {};
-    // Movimento reduzido evita o laço de animação do canvas.
-    globalThis.matchMedia = () => ({ matches: true, addEventListener() {} });
+    globalThis.addEventListener = (type, listener) => {
+        (windowListeners[type] ??= []).push(listener);
+    };
+    // Movimento reduzido (padrão) evita o laço de animação do canvas e o boot demorado.
+    globalThis.matchMedia = () => ({ get matches() { return motion.matches; }, addEventListener() {} });
 
     return {
+        element: getElement,
         output: () => getElement('term-output'),
+        history: globalThis.history,
+        setReducedMotion(value) {
+            motion.matches = value;
+        },
+        // Dispara um evento registrado com window.addEventListener.
+        dispatchWindowEvent(type, event = {}) {
+            (windowListeners[type] ?? []).forEach(listener => listener(event));
+        },
         reset() {
             getElement('term-output').innerHTML = '';
         }
