@@ -6,7 +6,6 @@ Pendências do portfólio. Os itens abaixo dependem de arquivos ou decisões do 
 
 - [ ] No GitHub, em Settings > Pages, escolher **Source: GitHub Actions** (o workflow `deploy.yml` publica `src/` a cada push em `main`, mas só funciona depois disso).
 - [ ] Se o endereço de publicação não for `https://yohananaguilar.github.io/yohanan-aguilar/`, atualizar `canonical`, `og:url`, `og:image`, `robots.txt` e `sitemap.xml`.
-- [ ] Ao publicar mudanças relevantes, incrementar `CACHE_VERSION` em `src/sw.js`.
 
 ## Conteúdo
 

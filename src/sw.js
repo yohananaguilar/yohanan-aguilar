@@ -1,6 +1,6 @@
 // Service worker: deixa o portfólio abrir offline depois da primeira visita.
-// Incremente CACHE_VERSION ao publicar mudanças para descartar o cache antigo.
-const CACHE_VERSION = 'v1';
+// O deploy (deploy.yml) troca 'dev' pelo SHA do commit, então cada publicação descarta o cache antigo.
+const CACHE_VERSION = 'dev';
 const CACHE_NAME = `portfolio-${CACHE_VERSION}`;
 
 self.addEventListener('install', event => {
